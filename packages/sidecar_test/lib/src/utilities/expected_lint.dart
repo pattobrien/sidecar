@@ -5,7 +5,7 @@ import 'package:test/test.dart';
 part 'expected_lint.freezed.dart';
 
 @freezed
-class ExpectedLint with _$ExpectedLint {
+abstract class ExpectedLint with _$ExpectedLint {
   const factory ExpectedLint(
     RuleCode code,
     int offset,
@@ -16,7 +16,7 @@ class ExpectedLint with _$ExpectedLint {
 }
 
 @freezed
-class ExpectedText with _$ExpectedText {
+abstract class ExpectedText with _$ExpectedText {
   factory ExpectedText(
     String text, {
     int? offset,

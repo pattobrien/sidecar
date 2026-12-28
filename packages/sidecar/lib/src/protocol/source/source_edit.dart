@@ -7,7 +7,7 @@ part 'source_edit.freezed.dart';
 part 'source_edit.g.dart';
 
 @freezed
-class SourceEdit with _$SourceEdit {
+abstract class SourceEdit with _$SourceEdit {
   const factory SourceEdit({
     @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
         required SourceSpan originalSourceSpan,

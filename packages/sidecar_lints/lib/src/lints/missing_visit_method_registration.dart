@@ -23,7 +23,7 @@ class MissingVisitMethodRegistration extends LintRule {
   void visitClassDeclaration(ClassDeclaration node) {
     if (!isSidecarRule(node)) return;
 
-    final properties = node.members.whereType<MethodDeclaration>();
+    final properties = node.methods;
 
     final initializerMethod = properties.firstWhereOrNull(
         (element) => element.name.lexeme == 'initializeVisitor');

@@ -7,7 +7,7 @@ part 'requests.freezed.dart';
 part 'requests.g.dart';
 
 @freezed
-class SidecarRequest with _$SidecarRequest {
+sealed class SidecarRequest with _$SidecarRequest {
   const factory SidecarRequest.setWorkspaceScope(
     List<Uri>? roots,
   ) = SetContextCollectionRequest;

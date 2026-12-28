@@ -1,7 +1,7 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
-// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'responses.dart';
 
@@ -9,1105 +9,593 @@ part of 'responses.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
-
-SidecarResponse _$SidecarResponseFromJson(Map<String, dynamic> json) {
-  switch (json['runtimeType']) {
-    case 'contextCollection':
-      return SetWorkspaceResponse.fromJson(json);
-    case 'assist':
-      return AssistResponse.fromJson(json);
-    case 'quickFix':
-      return QuickFixResponse.fromJson(json);
-    case 'lint':
-      return LintResponse.fromJson(json);
-    case 'updateFiles':
-      return UpdateFilesResponse.fromJson(json);
-    case 'setPriorityFiles':
-      return SetPriorityFilesResponse.fromJson(json);
-
-    default:
-      throw CheckedFromJsonException(json, 'runtimeType', 'SidecarResponse',
-          'Invalid union type "${json['runtimeType']}"!');
-  }
+SidecarResponse _$SidecarResponseFromJson(
+  Map<String, dynamic> json
+) {
+        switch (json['runtimeType']) {
+                  case 'contextCollection':
+          return SetWorkspaceResponse.fromJson(
+            json
+          );
+                case 'assist':
+          return AssistResponse.fromJson(
+            json
+          );
+                case 'quickFix':
+          return QuickFixResponse.fromJson(
+            json
+          );
+                case 'lint':
+          return LintResponse.fromJson(
+            json
+          );
+                case 'updateFiles':
+          return UpdateFilesResponse.fromJson(
+            json
+          );
+                case 'setPriorityFiles':
+          return SetPriorityFilesResponse.fromJson(
+            json
+          );
+        
+          default:
+            throw CheckedFromJsonException(
+  json,
+  'runtimeType',
+  'SidecarResponse',
+  'Invalid union type "${json['runtimeType']}"!'
+);
+        }
+      
 }
 
 /// @nodoc
 mixin _$SidecarResponse {
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() contextCollection,
-    required TResult Function(Set<AssistWithEditsResult> results) assist,
-    required TResult Function(List<LintWithEditsResult> results) quickFix,
-    required TResult Function(List<LintResult> lints) lint,
-    required TResult Function() updateFiles,
-    required TResult Function() setPriorityFiles,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? contextCollection,
-    TResult? Function(Set<AssistWithEditsResult> results)? assist,
-    TResult? Function(List<LintWithEditsResult> results)? quickFix,
-    TResult? Function(List<LintResult> lints)? lint,
-    TResult? Function()? updateFiles,
-    TResult? Function()? setPriorityFiles,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? contextCollection,
-    TResult Function(Set<AssistWithEditsResult> results)? assist,
-    TResult Function(List<LintWithEditsResult> results)? quickFix,
-    TResult Function(List<LintResult> lints)? lint,
-    TResult Function()? updateFiles,
-    TResult Function()? setPriorityFiles,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(SetWorkspaceResponse value) contextCollection,
-    required TResult Function(AssistResponse value) assist,
-    required TResult Function(QuickFixResponse value) quickFix,
-    required TResult Function(LintResponse value) lint,
-    required TResult Function(UpdateFilesResponse value) updateFiles,
-    required TResult Function(SetPriorityFilesResponse value) setPriorityFiles,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(SetWorkspaceResponse value)? contextCollection,
-    TResult? Function(AssistResponse value)? assist,
-    TResult? Function(QuickFixResponse value)? quickFix,
-    TResult? Function(LintResponse value)? lint,
-    TResult? Function(UpdateFilesResponse value)? updateFiles,
-    TResult? Function(SetPriorityFilesResponse value)? setPriorityFiles,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(SetWorkspaceResponse value)? contextCollection,
-    TResult Function(AssistResponse value)? assist,
-    TResult Function(QuickFixResponse value)? quickFix,
-    TResult Function(LintResponse value)? lint,
-    TResult Function(UpdateFilesResponse value)? updateFiles,
-    TResult Function(SetPriorityFilesResponse value)? setPriorityFiles,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+
+
+  /// Serializes this SidecarResponse to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SidecarResponse);
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'SidecarResponse()';
+}
+
+
 }
 
 /// @nodoc
-abstract class $SidecarResponseCopyWith<$Res> {
-  factory $SidecarResponseCopyWith(
-          SidecarResponse value, $Res Function(SidecarResponse) then) =
-      _$SidecarResponseCopyWithImpl<$Res, SidecarResponse>;
+class $SidecarResponseCopyWith<$Res>  {
+$SidecarResponseCopyWith(SidecarResponse _, $Res Function(SidecarResponse) __);
 }
 
-/// @nodoc
-class _$SidecarResponseCopyWithImpl<$Res, $Val extends SidecarResponse>
-    implements $SidecarResponseCopyWith<$Res> {
-  _$SidecarResponseCopyWithImpl(this._value, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+/// Adds pattern-matching-related methods to [SidecarResponse].
+extension SidecarResponsePatterns on SidecarResponse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SetWorkspaceResponse value)?  contextCollection,TResult Function( AssistResponse value)?  assist,TResult Function( QuickFixResponse value)?  quickFix,TResult Function( LintResponse value)?  lint,TResult Function( UpdateFilesResponse value)?  updateFiles,TResult Function( SetPriorityFilesResponse value)?  setPriorityFiles,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case SetWorkspaceResponse() when contextCollection != null:
+return contextCollection(_that);case AssistResponse() when assist != null:
+return assist(_that);case QuickFixResponse() when quickFix != null:
+return quickFix(_that);case LintResponse() when lint != null:
+return lint(_that);case UpdateFilesResponse() when updateFiles != null:
+return updateFiles(_that);case SetPriorityFilesResponse() when setPriorityFiles != null:
+return setPriorityFiles(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SetWorkspaceResponse value)  contextCollection,required TResult Function( AssistResponse value)  assist,required TResult Function( QuickFixResponse value)  quickFix,required TResult Function( LintResponse value)  lint,required TResult Function( UpdateFilesResponse value)  updateFiles,required TResult Function( SetPriorityFilesResponse value)  setPriorityFiles,}){
+final _that = this;
+switch (_that) {
+case SetWorkspaceResponse():
+return contextCollection(_that);case AssistResponse():
+return assist(_that);case QuickFixResponse():
+return quickFix(_that);case LintResponse():
+return lint(_that);case UpdateFilesResponse():
+return updateFiles(_that);case SetPriorityFilesResponse():
+return setPriorityFiles(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SetWorkspaceResponse value)?  contextCollection,TResult? Function( AssistResponse value)?  assist,TResult? Function( QuickFixResponse value)?  quickFix,TResult? Function( LintResponse value)?  lint,TResult? Function( UpdateFilesResponse value)?  updateFiles,TResult? Function( SetPriorityFilesResponse value)?  setPriorityFiles,}){
+final _that = this;
+switch (_that) {
+case SetWorkspaceResponse() when contextCollection != null:
+return contextCollection(_that);case AssistResponse() when assist != null:
+return assist(_that);case QuickFixResponse() when quickFix != null:
+return quickFix(_that);case LintResponse() when lint != null:
+return lint(_that);case UpdateFilesResponse() when updateFiles != null:
+return updateFiles(_that);case SetPriorityFilesResponse() when setPriorityFiles != null:
+return setPriorityFiles(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  contextCollection,TResult Function( Set<AssistWithEditsResult> results)?  assist,TResult Function( List<LintWithEditsResult> results)?  quickFix,TResult Function( List<LintResult> lints)?  lint,TResult Function()?  updateFiles,TResult Function()?  setPriorityFiles,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case SetWorkspaceResponse() when contextCollection != null:
+return contextCollection();case AssistResponse() when assist != null:
+return assist(_that.results);case QuickFixResponse() when quickFix != null:
+return quickFix(_that.results);case LintResponse() when lint != null:
+return lint(_that.lints);case UpdateFilesResponse() when updateFiles != null:
+return updateFiles();case SetPriorityFilesResponse() when setPriorityFiles != null:
+return setPriorityFiles();case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  contextCollection,required TResult Function( Set<AssistWithEditsResult> results)  assist,required TResult Function( List<LintWithEditsResult> results)  quickFix,required TResult Function( List<LintResult> lints)  lint,required TResult Function()  updateFiles,required TResult Function()  setPriorityFiles,}) {final _that = this;
+switch (_that) {
+case SetWorkspaceResponse():
+return contextCollection();case AssistResponse():
+return assist(_that.results);case QuickFixResponse():
+return quickFix(_that.results);case LintResponse():
+return lint(_that.lints);case UpdateFilesResponse():
+return updateFiles();case SetPriorityFilesResponse():
+return setPriorityFiles();}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  contextCollection,TResult? Function( Set<AssistWithEditsResult> results)?  assist,TResult? Function( List<LintWithEditsResult> results)?  quickFix,TResult? Function( List<LintResult> lints)?  lint,TResult? Function()?  updateFiles,TResult? Function()?  setPriorityFiles,}) {final _that = this;
+switch (_that) {
+case SetWorkspaceResponse() when contextCollection != null:
+return contextCollection();case AssistResponse() when assist != null:
+return assist(_that.results);case QuickFixResponse() when quickFix != null:
+return quickFix(_that.results);case LintResponse() when lint != null:
+return lint(_that.lints);case UpdateFilesResponse() when updateFiles != null:
+return updateFiles();case SetPriorityFilesResponse() when setPriorityFiles != null:
+return setPriorityFiles();case _:
+  return null;
+
+}
 }
 
-/// @nodoc
-abstract class _$$SetWorkspaceResponseCopyWith<$Res> {
-  factory _$$SetWorkspaceResponseCopyWith(_$SetWorkspaceResponse value,
-          $Res Function(_$SetWorkspaceResponse) then) =
-      __$$SetWorkspaceResponseCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$SetWorkspaceResponseCopyWithImpl<$Res>
-    extends _$SidecarResponseCopyWithImpl<$Res, _$SetWorkspaceResponse>
-    implements _$$SetWorkspaceResponseCopyWith<$Res> {
-  __$$SetWorkspaceResponseCopyWithImpl(_$SetWorkspaceResponse _value,
-      $Res Function(_$SetWorkspaceResponse) _then)
-      : super(_value, _then);
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$SetWorkspaceResponse extends SetWorkspaceResponse {
-  const _$SetWorkspaceResponse({final String? $type})
-      : $type = $type ?? 'contextCollection',
-        super._();
 
-  factory _$SetWorkspaceResponse.fromJson(Map<String, dynamic> json) =>
-      _$$SetWorkspaceResponseFromJson(json);
+class SetWorkspaceResponse extends SidecarResponse {
+  const SetWorkspaceResponse({ String? $type}): $type = $type ?? 'contextCollection',super._();
+  factory SetWorkspaceResponse.fromJson(Map<String, dynamic> json) => _$SetWorkspaceResponseFromJson(json);
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
 
-  @override
-  String toString() {
+
+@JsonKey(name: 'runtimeType')
+final String $type;
+
+
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SetWorkspaceResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SetWorkspaceResponse);
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
     return 'SidecarResponse.contextCollection()';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$SetWorkspaceResponse);
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() contextCollection,
-    required TResult Function(Set<AssistWithEditsResult> results) assist,
-    required TResult Function(List<LintWithEditsResult> results) quickFix,
-    required TResult Function(List<LintResult> lints) lint,
-    required TResult Function() updateFiles,
-    required TResult Function() setPriorityFiles,
-  }) {
-    return contextCollection();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? contextCollection,
-    TResult? Function(Set<AssistWithEditsResult> results)? assist,
-    TResult? Function(List<LintWithEditsResult> results)? quickFix,
-    TResult? Function(List<LintResult> lints)? lint,
-    TResult? Function()? updateFiles,
-    TResult? Function()? setPriorityFiles,
-  }) {
-    return contextCollection?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? contextCollection,
-    TResult Function(Set<AssistWithEditsResult> results)? assist,
-    TResult Function(List<LintWithEditsResult> results)? quickFix,
-    TResult Function(List<LintResult> lints)? lint,
-    TResult Function()? updateFiles,
-    TResult Function()? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (contextCollection != null) {
-      return contextCollection();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(SetWorkspaceResponse value) contextCollection,
-    required TResult Function(AssistResponse value) assist,
-    required TResult Function(QuickFixResponse value) quickFix,
-    required TResult Function(LintResponse value) lint,
-    required TResult Function(UpdateFilesResponse value) updateFiles,
-    required TResult Function(SetPriorityFilesResponse value) setPriorityFiles,
-  }) {
-    return contextCollection(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(SetWorkspaceResponse value)? contextCollection,
-    TResult? Function(AssistResponse value)? assist,
-    TResult? Function(QuickFixResponse value)? quickFix,
-    TResult? Function(LintResponse value)? lint,
-    TResult? Function(UpdateFilesResponse value)? updateFiles,
-    TResult? Function(SetPriorityFilesResponse value)? setPriorityFiles,
-  }) {
-    return contextCollection?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(SetWorkspaceResponse value)? contextCollection,
-    TResult Function(AssistResponse value)? assist,
-    TResult Function(QuickFixResponse value)? quickFix,
-    TResult Function(LintResponse value)? lint,
-    TResult Function(UpdateFilesResponse value)? updateFiles,
-    TResult Function(SetPriorityFilesResponse value)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (contextCollection != null) {
-      return contextCollection(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$SetWorkspaceResponseToJson(
-      this,
-    );
-  }
 }
 
-abstract class SetWorkspaceResponse extends SidecarResponse {
-  const factory SetWorkspaceResponse() = _$SetWorkspaceResponse;
-  const SetWorkspaceResponse._() : super._();
 
-  factory SetWorkspaceResponse.fromJson(Map<String, dynamic> json) =
-      _$SetWorkspaceResponse.fromJson;
 }
 
-/// @nodoc
-abstract class _$$AssistResponseCopyWith<$Res> {
-  factory _$$AssistResponseCopyWith(
-          _$AssistResponse value, $Res Function(_$AssistResponse) then) =
-      __$$AssistResponseCopyWithImpl<$Res>;
-  @useResult
-  $Res call({Set<AssistWithEditsResult> results});
-}
 
-/// @nodoc
-class __$$AssistResponseCopyWithImpl<$Res>
-    extends _$SidecarResponseCopyWithImpl<$Res, _$AssistResponse>
-    implements _$$AssistResponseCopyWith<$Res> {
-  __$$AssistResponseCopyWithImpl(
-      _$AssistResponse _value, $Res Function(_$AssistResponse) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? results = null,
-  }) {
-    return _then(_$AssistResponse(
-      null == results
-          ? _value._results
-          : results // ignore: cast_nullable_to_non_nullable
-              as Set<AssistWithEditsResult>,
-    ));
-  }
-}
 
 /// @nodoc
 @JsonSerializable()
-class _$AssistResponse extends AssistResponse {
-  const _$AssistResponse(final Set<AssistWithEditsResult> results,
-      {final String? $type})
-      : _results = results,
-        $type = $type ?? 'assist',
-        super._();
 
-  factory _$AssistResponse.fromJson(Map<String, dynamic> json) =>
-      _$$AssistResponseFromJson(json);
+class AssistResponse extends SidecarResponse {
+  const AssistResponse( Set<AssistWithEditsResult> results, { String? $type}): _results = results,$type = $type ?? 'assist',super._();
+  factory AssistResponse.fromJson(Map<String, dynamic> json) => _$AssistResponseFromJson(json);
 
-  final Set<AssistWithEditsResult> _results;
-  @override
-  Set<AssistWithEditsResult> get results {
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableSetView(_results);
-  }
+ final  Set<AssistWithEditsResult> _results;
+ Set<AssistWithEditsResult> get results {
+  if (_results is EqualUnmodifiableSetView) return _results;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_results);
+}
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
 
-  @override
-  String toString() {
+@JsonKey(name: 'runtimeType')
+final String $type;
+
+
+/// Create a copy of SidecarResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AssistResponseCopyWith<AssistResponse> get copyWith => _$AssistResponseCopyWithImpl<AssistResponse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$AssistResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AssistResponse&&const DeepCollectionEquality().equals(other.results, _results));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_results));
+}
+
+@override
+String toString() {
     return 'SidecarResponse.assist(results: $results)';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$AssistResponse &&
-            const DeepCollectionEquality().equals(other._results, _results));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_results));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$AssistResponseCopyWith<_$AssistResponse> get copyWith =>
-      __$$AssistResponseCopyWithImpl<_$AssistResponse>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() contextCollection,
-    required TResult Function(Set<AssistWithEditsResult> results) assist,
-    required TResult Function(List<LintWithEditsResult> results) quickFix,
-    required TResult Function(List<LintResult> lints) lint,
-    required TResult Function() updateFiles,
-    required TResult Function() setPriorityFiles,
-  }) {
-    return assist(results);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? contextCollection,
-    TResult? Function(Set<AssistWithEditsResult> results)? assist,
-    TResult? Function(List<LintWithEditsResult> results)? quickFix,
-    TResult? Function(List<LintResult> lints)? lint,
-    TResult? Function()? updateFiles,
-    TResult? Function()? setPriorityFiles,
-  }) {
-    return assist?.call(results);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? contextCollection,
-    TResult Function(Set<AssistWithEditsResult> results)? assist,
-    TResult Function(List<LintWithEditsResult> results)? quickFix,
-    TResult Function(List<LintResult> lints)? lint,
-    TResult Function()? updateFiles,
-    TResult Function()? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (assist != null) {
-      return assist(results);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(SetWorkspaceResponse value) contextCollection,
-    required TResult Function(AssistResponse value) assist,
-    required TResult Function(QuickFixResponse value) quickFix,
-    required TResult Function(LintResponse value) lint,
-    required TResult Function(UpdateFilesResponse value) updateFiles,
-    required TResult Function(SetPriorityFilesResponse value) setPriorityFiles,
-  }) {
-    return assist(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(SetWorkspaceResponse value)? contextCollection,
-    TResult? Function(AssistResponse value)? assist,
-    TResult? Function(QuickFixResponse value)? quickFix,
-    TResult? Function(LintResponse value)? lint,
-    TResult? Function(UpdateFilesResponse value)? updateFiles,
-    TResult? Function(SetPriorityFilesResponse value)? setPriorityFiles,
-  }) {
-    return assist?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(SetWorkspaceResponse value)? contextCollection,
-    TResult Function(AssistResponse value)? assist,
-    TResult Function(QuickFixResponse value)? quickFix,
-    TResult Function(LintResponse value)? lint,
-    TResult Function(UpdateFilesResponse value)? updateFiles,
-    TResult Function(SetPriorityFilesResponse value)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (assist != null) {
-      return assist(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$AssistResponseToJson(
-      this,
-    );
-  }
 }
 
-abstract class AssistResponse extends SidecarResponse {
-  const factory AssistResponse(final Set<AssistWithEditsResult> results) =
-      _$AssistResponse;
-  const AssistResponse._() : super._();
 
-  factory AssistResponse.fromJson(Map<String, dynamic> json) =
-      _$AssistResponse.fromJson;
-
-  Set<AssistWithEditsResult> get results;
-  @JsonKey(ignore: true)
-  _$$AssistResponseCopyWith<_$AssistResponse> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$QuickFixResponseCopyWith<$Res> {
-  factory _$$QuickFixResponseCopyWith(
-          _$QuickFixResponse value, $Res Function(_$QuickFixResponse) then) =
-      __$$QuickFixResponseCopyWithImpl<$Res>;
-  @useResult
-  $Res call({List<LintWithEditsResult> results});
+abstract mixin class $AssistResponseCopyWith<$Res> implements $SidecarResponseCopyWith<$Res> {
+  factory $AssistResponseCopyWith(AssistResponse value, $Res Function(AssistResponse) _then) = _$AssistResponseCopyWithImpl;
+@useResult
+$Res call({
+ Set<AssistWithEditsResult> results
+});
+
+
+
+
+}
+/// @nodoc
+class _$AssistResponseCopyWithImpl<$Res>
+    implements $AssistResponseCopyWith<$Res> {
+  _$AssistResponseCopyWithImpl(this._self, this._then);
+
+  final AssistResponse _self;
+  final $Res Function(AssistResponse) _then;
+
+/// Create a copy of SidecarResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? results = null,}) {
+  return _then(AssistResponse(
+null == results ? _self._results : results // ignore: cast_nullable_to_non_nullable
+as Set<AssistWithEditsResult>,
+  ));
 }
 
-/// @nodoc
-class __$$QuickFixResponseCopyWithImpl<$Res>
-    extends _$SidecarResponseCopyWithImpl<$Res, _$QuickFixResponse>
-    implements _$$QuickFixResponseCopyWith<$Res> {
-  __$$QuickFixResponseCopyWithImpl(
-      _$QuickFixResponse _value, $Res Function(_$QuickFixResponse) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? results = null,
-  }) {
-    return _then(_$QuickFixResponse(
-      null == results
-          ? _value._results
-          : results // ignore: cast_nullable_to_non_nullable
-              as List<LintWithEditsResult>,
-    ));
-  }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$QuickFixResponse extends QuickFixResponse {
-  const _$QuickFixResponse(final List<LintWithEditsResult> results,
-      {final String? $type})
-      : _results = results,
-        $type = $type ?? 'quickFix',
-        super._();
 
-  factory _$QuickFixResponse.fromJson(Map<String, dynamic> json) =>
-      _$$QuickFixResponseFromJson(json);
+class QuickFixResponse extends SidecarResponse {
+  const QuickFixResponse( List<LintWithEditsResult> results, { String? $type}): _results = results,$type = $type ?? 'quickFix',super._();
+  factory QuickFixResponse.fromJson(Map<String, dynamic> json) => _$QuickFixResponseFromJson(json);
 
-  final List<LintWithEditsResult> _results;
-  @override
-  List<LintWithEditsResult> get results {
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_results);
-  }
+ final  List<LintWithEditsResult> _results;
+ List<LintWithEditsResult> get results {
+  if (_results is EqualUnmodifiableListView) return _results;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_results);
+}
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
 
-  @override
-  String toString() {
+@JsonKey(name: 'runtimeType')
+final String $type;
+
+
+/// Create a copy of SidecarResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$QuickFixResponseCopyWith<QuickFixResponse> get copyWith => _$QuickFixResponseCopyWithImpl<QuickFixResponse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$QuickFixResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is QuickFixResponse&&const DeepCollectionEquality().equals(other.results, _results));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_results));
+}
+
+@override
+String toString() {
     return 'SidecarResponse.quickFix(results: $results)';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$QuickFixResponse &&
-            const DeepCollectionEquality().equals(other._results, _results));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_results));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$QuickFixResponseCopyWith<_$QuickFixResponse> get copyWith =>
-      __$$QuickFixResponseCopyWithImpl<_$QuickFixResponse>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() contextCollection,
-    required TResult Function(Set<AssistWithEditsResult> results) assist,
-    required TResult Function(List<LintWithEditsResult> results) quickFix,
-    required TResult Function(List<LintResult> lints) lint,
-    required TResult Function() updateFiles,
-    required TResult Function() setPriorityFiles,
-  }) {
-    return quickFix(results);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? contextCollection,
-    TResult? Function(Set<AssistWithEditsResult> results)? assist,
-    TResult? Function(List<LintWithEditsResult> results)? quickFix,
-    TResult? Function(List<LintResult> lints)? lint,
-    TResult? Function()? updateFiles,
-    TResult? Function()? setPriorityFiles,
-  }) {
-    return quickFix?.call(results);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? contextCollection,
-    TResult Function(Set<AssistWithEditsResult> results)? assist,
-    TResult Function(List<LintWithEditsResult> results)? quickFix,
-    TResult Function(List<LintResult> lints)? lint,
-    TResult Function()? updateFiles,
-    TResult Function()? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (quickFix != null) {
-      return quickFix(results);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(SetWorkspaceResponse value) contextCollection,
-    required TResult Function(AssistResponse value) assist,
-    required TResult Function(QuickFixResponse value) quickFix,
-    required TResult Function(LintResponse value) lint,
-    required TResult Function(UpdateFilesResponse value) updateFiles,
-    required TResult Function(SetPriorityFilesResponse value) setPriorityFiles,
-  }) {
-    return quickFix(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(SetWorkspaceResponse value)? contextCollection,
-    TResult? Function(AssistResponse value)? assist,
-    TResult? Function(QuickFixResponse value)? quickFix,
-    TResult? Function(LintResponse value)? lint,
-    TResult? Function(UpdateFilesResponse value)? updateFiles,
-    TResult? Function(SetPriorityFilesResponse value)? setPriorityFiles,
-  }) {
-    return quickFix?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(SetWorkspaceResponse value)? contextCollection,
-    TResult Function(AssistResponse value)? assist,
-    TResult Function(QuickFixResponse value)? quickFix,
-    TResult Function(LintResponse value)? lint,
-    TResult Function(UpdateFilesResponse value)? updateFiles,
-    TResult Function(SetPriorityFilesResponse value)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (quickFix != null) {
-      return quickFix(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$QuickFixResponseToJson(
-      this,
-    );
-  }
 }
 
-abstract class QuickFixResponse extends SidecarResponse {
-  const factory QuickFixResponse(final List<LintWithEditsResult> results) =
-      _$QuickFixResponse;
-  const QuickFixResponse._() : super._();
 
-  factory QuickFixResponse.fromJson(Map<String, dynamic> json) =
-      _$QuickFixResponse.fromJson;
-
-  List<LintWithEditsResult> get results;
-  @JsonKey(ignore: true)
-  _$$QuickFixResponseCopyWith<_$QuickFixResponse> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$LintResponseCopyWith<$Res> {
-  factory _$$LintResponseCopyWith(
-          _$LintResponse value, $Res Function(_$LintResponse) then) =
-      __$$LintResponseCopyWithImpl<$Res>;
-  @useResult
-  $Res call({List<LintResult> lints});
+abstract mixin class $QuickFixResponseCopyWith<$Res> implements $SidecarResponseCopyWith<$Res> {
+  factory $QuickFixResponseCopyWith(QuickFixResponse value, $Res Function(QuickFixResponse) _then) = _$QuickFixResponseCopyWithImpl;
+@useResult
+$Res call({
+ List<LintWithEditsResult> results
+});
+
+
+
+
+}
+/// @nodoc
+class _$QuickFixResponseCopyWithImpl<$Res>
+    implements $QuickFixResponseCopyWith<$Res> {
+  _$QuickFixResponseCopyWithImpl(this._self, this._then);
+
+  final QuickFixResponse _self;
+  final $Res Function(QuickFixResponse) _then;
+
+/// Create a copy of SidecarResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? results = null,}) {
+  return _then(QuickFixResponse(
+null == results ? _self._results : results // ignore: cast_nullable_to_non_nullable
+as List<LintWithEditsResult>,
+  ));
 }
 
-/// @nodoc
-class __$$LintResponseCopyWithImpl<$Res>
-    extends _$SidecarResponseCopyWithImpl<$Res, _$LintResponse>
-    implements _$$LintResponseCopyWith<$Res> {
-  __$$LintResponseCopyWithImpl(
-      _$LintResponse _value, $Res Function(_$LintResponse) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? lints = null,
-  }) {
-    return _then(_$LintResponse(
-      null == lints
-          ? _value._lints
-          : lints // ignore: cast_nullable_to_non_nullable
-              as List<LintResult>,
-    ));
-  }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$LintResponse extends LintResponse {
-  const _$LintResponse(final List<LintResult> lints, {final String? $type})
-      : _lints = lints,
-        $type = $type ?? 'lint',
-        super._();
 
-  factory _$LintResponse.fromJson(Map<String, dynamic> json) =>
-      _$$LintResponseFromJson(json);
+class LintResponse extends SidecarResponse {
+  const LintResponse( List<LintResult> lints, { String? $type}): _lints = lints,$type = $type ?? 'lint',super._();
+  factory LintResponse.fromJson(Map<String, dynamic> json) => _$LintResponseFromJson(json);
 
-  final List<LintResult> _lints;
-  @override
-  List<LintResult> get lints {
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_lints);
-  }
+ final  List<LintResult> _lints;
+ List<LintResult> get lints {
+  if (_lints is EqualUnmodifiableListView) return _lints;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_lints);
+}
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
 
-  @override
-  String toString() {
+@JsonKey(name: 'runtimeType')
+final String $type;
+
+
+/// Create a copy of SidecarResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LintResponseCopyWith<LintResponse> get copyWith => _$LintResponseCopyWithImpl<LintResponse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LintResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is LintResponse&&const DeepCollectionEquality().equals(other.lints, _lints));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_lints));
+}
+
+@override
+String toString() {
     return 'SidecarResponse.lint(lints: $lints)';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LintResponse &&
-            const DeepCollectionEquality().equals(other._lints, _lints));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_lints));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LintResponseCopyWith<_$LintResponse> get copyWith =>
-      __$$LintResponseCopyWithImpl<_$LintResponse>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() contextCollection,
-    required TResult Function(Set<AssistWithEditsResult> results) assist,
-    required TResult Function(List<LintWithEditsResult> results) quickFix,
-    required TResult Function(List<LintResult> lints) lint,
-    required TResult Function() updateFiles,
-    required TResult Function() setPriorityFiles,
-  }) {
-    return lint(lints);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? contextCollection,
-    TResult? Function(Set<AssistWithEditsResult> results)? assist,
-    TResult? Function(List<LintWithEditsResult> results)? quickFix,
-    TResult? Function(List<LintResult> lints)? lint,
-    TResult? Function()? updateFiles,
-    TResult? Function()? setPriorityFiles,
-  }) {
-    return lint?.call(lints);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? contextCollection,
-    TResult Function(Set<AssistWithEditsResult> results)? assist,
-    TResult Function(List<LintWithEditsResult> results)? quickFix,
-    TResult Function(List<LintResult> lints)? lint,
-    TResult Function()? updateFiles,
-    TResult Function()? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (lint != null) {
-      return lint(lints);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(SetWorkspaceResponse value) contextCollection,
-    required TResult Function(AssistResponse value) assist,
-    required TResult Function(QuickFixResponse value) quickFix,
-    required TResult Function(LintResponse value) lint,
-    required TResult Function(UpdateFilesResponse value) updateFiles,
-    required TResult Function(SetPriorityFilesResponse value) setPriorityFiles,
-  }) {
-    return lint(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(SetWorkspaceResponse value)? contextCollection,
-    TResult? Function(AssistResponse value)? assist,
-    TResult? Function(QuickFixResponse value)? quickFix,
-    TResult? Function(LintResponse value)? lint,
-    TResult? Function(UpdateFilesResponse value)? updateFiles,
-    TResult? Function(SetPriorityFilesResponse value)? setPriorityFiles,
-  }) {
-    return lint?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(SetWorkspaceResponse value)? contextCollection,
-    TResult Function(AssistResponse value)? assist,
-    TResult Function(QuickFixResponse value)? quickFix,
-    TResult Function(LintResponse value)? lint,
-    TResult Function(UpdateFilesResponse value)? updateFiles,
-    TResult Function(SetPriorityFilesResponse value)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (lint != null) {
-      return lint(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$LintResponseToJson(
-      this,
-    );
-  }
 }
 
-abstract class LintResponse extends SidecarResponse {
-  const factory LintResponse(final List<LintResult> lints) = _$LintResponse;
-  const LintResponse._() : super._();
 
-  factory LintResponse.fromJson(Map<String, dynamic> json) =
-      _$LintResponse.fromJson;
-
-  List<LintResult> get lints;
-  @JsonKey(ignore: true)
-  _$$LintResponseCopyWith<_$LintResponse> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$UpdateFilesResponseCopyWith<$Res> {
-  factory _$$UpdateFilesResponseCopyWith(_$UpdateFilesResponse value,
-          $Res Function(_$UpdateFilesResponse) then) =
-      __$$UpdateFilesResponseCopyWithImpl<$Res>;
+abstract mixin class $LintResponseCopyWith<$Res> implements $SidecarResponseCopyWith<$Res> {
+  factory $LintResponseCopyWith(LintResponse value, $Res Function(LintResponse) _then) = _$LintResponseCopyWithImpl;
+@useResult
+$Res call({
+ List<LintResult> lints
+});
+
+
+
+
+}
+/// @nodoc
+class _$LintResponseCopyWithImpl<$Res>
+    implements $LintResponseCopyWith<$Res> {
+  _$LintResponseCopyWithImpl(this._self, this._then);
+
+  final LintResponse _self;
+  final $Res Function(LintResponse) _then;
+
+/// Create a copy of SidecarResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? lints = null,}) {
+  return _then(LintResponse(
+null == lints ? _self._lints : lints // ignore: cast_nullable_to_non_nullable
+as List<LintResult>,
+  ));
 }
 
-/// @nodoc
-class __$$UpdateFilesResponseCopyWithImpl<$Res>
-    extends _$SidecarResponseCopyWithImpl<$Res, _$UpdateFilesResponse>
-    implements _$$UpdateFilesResponseCopyWith<$Res> {
-  __$$UpdateFilesResponseCopyWithImpl(
-      _$UpdateFilesResponse _value, $Res Function(_$UpdateFilesResponse) _then)
-      : super(_value, _then);
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$UpdateFilesResponse extends UpdateFilesResponse {
-  const _$UpdateFilesResponse({final String? $type})
-      : $type = $type ?? 'updateFiles',
-        super._();
 
-  factory _$UpdateFilesResponse.fromJson(Map<String, dynamic> json) =>
-      _$$UpdateFilesResponseFromJson(json);
+class UpdateFilesResponse extends SidecarResponse {
+  const UpdateFilesResponse({ String? $type}): $type = $type ?? 'updateFiles',super._();
+  factory UpdateFilesResponse.fromJson(Map<String, dynamic> json) => _$UpdateFilesResponseFromJson(json);
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
 
-  @override
-  String toString() {
+
+@JsonKey(name: 'runtimeType')
+final String $type;
+
+
+
+@override
+Map<String, dynamic> toJson() {
+  return _$UpdateFilesResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateFilesResponse);
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
     return 'SidecarResponse.updateFiles()';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$UpdateFilesResponse);
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() contextCollection,
-    required TResult Function(Set<AssistWithEditsResult> results) assist,
-    required TResult Function(List<LintWithEditsResult> results) quickFix,
-    required TResult Function(List<LintResult> lints) lint,
-    required TResult Function() updateFiles,
-    required TResult Function() setPriorityFiles,
-  }) {
-    return updateFiles();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? contextCollection,
-    TResult? Function(Set<AssistWithEditsResult> results)? assist,
-    TResult? Function(List<LintWithEditsResult> results)? quickFix,
-    TResult? Function(List<LintResult> lints)? lint,
-    TResult? Function()? updateFiles,
-    TResult? Function()? setPriorityFiles,
-  }) {
-    return updateFiles?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? contextCollection,
-    TResult Function(Set<AssistWithEditsResult> results)? assist,
-    TResult Function(List<LintWithEditsResult> results)? quickFix,
-    TResult Function(List<LintResult> lints)? lint,
-    TResult Function()? updateFiles,
-    TResult Function()? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (updateFiles != null) {
-      return updateFiles();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(SetWorkspaceResponse value) contextCollection,
-    required TResult Function(AssistResponse value) assist,
-    required TResult Function(QuickFixResponse value) quickFix,
-    required TResult Function(LintResponse value) lint,
-    required TResult Function(UpdateFilesResponse value) updateFiles,
-    required TResult Function(SetPriorityFilesResponse value) setPriorityFiles,
-  }) {
-    return updateFiles(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(SetWorkspaceResponse value)? contextCollection,
-    TResult? Function(AssistResponse value)? assist,
-    TResult? Function(QuickFixResponse value)? quickFix,
-    TResult? Function(LintResponse value)? lint,
-    TResult? Function(UpdateFilesResponse value)? updateFiles,
-    TResult? Function(SetPriorityFilesResponse value)? setPriorityFiles,
-  }) {
-    return updateFiles?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(SetWorkspaceResponse value)? contextCollection,
-    TResult Function(AssistResponse value)? assist,
-    TResult Function(QuickFixResponse value)? quickFix,
-    TResult Function(LintResponse value)? lint,
-    TResult Function(UpdateFilesResponse value)? updateFiles,
-    TResult Function(SetPriorityFilesResponse value)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (updateFiles != null) {
-      return updateFiles(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$UpdateFilesResponseToJson(
-      this,
-    );
-  }
 }
 
-abstract class UpdateFilesResponse extends SidecarResponse {
-  const factory UpdateFilesResponse() = _$UpdateFilesResponse;
-  const UpdateFilesResponse._() : super._();
 
-  factory UpdateFilesResponse.fromJson(Map<String, dynamic> json) =
-      _$UpdateFilesResponse.fromJson;
 }
 
-/// @nodoc
-abstract class _$$SetPriorityFilesResponseCopyWith<$Res> {
-  factory _$$SetPriorityFilesResponseCopyWith(_$SetPriorityFilesResponse value,
-          $Res Function(_$SetPriorityFilesResponse) then) =
-      __$$SetPriorityFilesResponseCopyWithImpl<$Res>;
-}
 
-/// @nodoc
-class __$$SetPriorityFilesResponseCopyWithImpl<$Res>
-    extends _$SidecarResponseCopyWithImpl<$Res, _$SetPriorityFilesResponse>
-    implements _$$SetPriorityFilesResponseCopyWith<$Res> {
-  __$$SetPriorityFilesResponseCopyWithImpl(_$SetPriorityFilesResponse _value,
-      $Res Function(_$SetPriorityFilesResponse) _then)
-      : super(_value, _then);
-}
+
 
 /// @nodoc
 @JsonSerializable()
-class _$SetPriorityFilesResponse extends SetPriorityFilesResponse {
-  const _$SetPriorityFilesResponse({final String? $type})
-      : $type = $type ?? 'setPriorityFiles',
-        super._();
 
-  factory _$SetPriorityFilesResponse.fromJson(Map<String, dynamic> json) =>
-      _$$SetPriorityFilesResponseFromJson(json);
+class SetPriorityFilesResponse extends SidecarResponse {
+  const SetPriorityFilesResponse({ String? $type}): $type = $type ?? 'setPriorityFiles',super._();
+  factory SetPriorityFilesResponse.fromJson(Map<String, dynamic> json) => _$SetPriorityFilesResponseFromJson(json);
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
 
-  @override
-  String toString() {
+
+@JsonKey(name: 'runtimeType')
+final String $type;
+
+
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SetPriorityFilesResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SetPriorityFilesResponse);
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
     return 'SidecarResponse.setPriorityFiles()';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$SetPriorityFilesResponse);
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() contextCollection,
-    required TResult Function(Set<AssistWithEditsResult> results) assist,
-    required TResult Function(List<LintWithEditsResult> results) quickFix,
-    required TResult Function(List<LintResult> lints) lint,
-    required TResult Function() updateFiles,
-    required TResult Function() setPriorityFiles,
-  }) {
-    return setPriorityFiles();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? contextCollection,
-    TResult? Function(Set<AssistWithEditsResult> results)? assist,
-    TResult? Function(List<LintWithEditsResult> results)? quickFix,
-    TResult? Function(List<LintResult> lints)? lint,
-    TResult? Function()? updateFiles,
-    TResult? Function()? setPriorityFiles,
-  }) {
-    return setPriorityFiles?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? contextCollection,
-    TResult Function(Set<AssistWithEditsResult> results)? assist,
-    TResult Function(List<LintWithEditsResult> results)? quickFix,
-    TResult Function(List<LintResult> lints)? lint,
-    TResult Function()? updateFiles,
-    TResult Function()? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (setPriorityFiles != null) {
-      return setPriorityFiles();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(SetWorkspaceResponse value) contextCollection,
-    required TResult Function(AssistResponse value) assist,
-    required TResult Function(QuickFixResponse value) quickFix,
-    required TResult Function(LintResponse value) lint,
-    required TResult Function(UpdateFilesResponse value) updateFiles,
-    required TResult Function(SetPriorityFilesResponse value) setPriorityFiles,
-  }) {
-    return setPriorityFiles(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(SetWorkspaceResponse value)? contextCollection,
-    TResult? Function(AssistResponse value)? assist,
-    TResult? Function(QuickFixResponse value)? quickFix,
-    TResult? Function(LintResponse value)? lint,
-    TResult? Function(UpdateFilesResponse value)? updateFiles,
-    TResult? Function(SetPriorityFilesResponse value)? setPriorityFiles,
-  }) {
-    return setPriorityFiles?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(SetWorkspaceResponse value)? contextCollection,
-    TResult Function(AssistResponse value)? assist,
-    TResult Function(QuickFixResponse value)? quickFix,
-    TResult Function(LintResponse value)? lint,
-    TResult Function(UpdateFilesResponse value)? updateFiles,
-    TResult Function(SetPriorityFilesResponse value)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (setPriorityFiles != null) {
-      return setPriorityFiles(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$SetPriorityFilesResponseToJson(
-      this,
-    );
-  }
 }
 
-abstract class SetPriorityFilesResponse extends SidecarResponse {
-  const factory SetPriorityFilesResponse() = _$SetPriorityFilesResponse;
-  const SetPriorityFilesResponse._() : super._();
 
-  factory SetPriorityFilesResponse.fromJson(Map<String, dynamic> json) =
-      _$SetPriorityFilesResponse.fromJson;
 }
+
+
+
+
+// dart format on

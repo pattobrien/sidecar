@@ -3,7 +3,6 @@
 import 'dart:async';
 import 'dart:io' as io;
 
-import 'package:analyzer/dart/analysis/context_locator.dart';
 import 'package:analyzer/file_system/file_system.dart';
 import 'package:file/file.dart';
 import 'package:path/path.dart' as p;
@@ -28,7 +27,7 @@ WorkspaceResource createWorkspace({
   ProviderContainer? container,
   String? rootPath,
 }) {
-  workspaceContainer = ProviderContainer(overrides: [
+  workspaceContainer = ProviderContainer(retry: (_, _) => null, overrides: [
     ruleConstructorProvider.overrideWithValue(constructors),
   ]);
   final fileSystem = workspaceContainer.read(fileSystemProvider);
@@ -75,9 +74,6 @@ class WorkspaceResource with ResourceMixin {
   void init() {
     folder.create();
   }
-
-  ContextLocator get locator =>
-      ContextLocator(resourceProvider: resourceProvider);
 
   // Future<void> refreshRunners() async {
   //   final runners = container.read(runnersProvider);

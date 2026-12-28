@@ -1,3 +1,4 @@
+import 'package:riverpod/misc.dart' show ProviderFamily;
 import 'package:riverpod/riverpod.dart';
 
 import '../../../context/context.dart';
@@ -13,7 +14,6 @@ import 'sidecar_spec_providers.dart';
 final ruleConstructorProvider = Provider<List<SidecarBaseConstructor>>(
   (ref) => throw UnimplementedError(),
   name: 'ruleConstructorProvider',
-  dependencies: const [],
 );
 
 final _scopedRulesForActiveProjectProvider = Provider<Set<BaseRule>>((ref) {

@@ -21,14 +21,14 @@ class PublicRules extends DataRule {
     final packageRoot = context.currentSession.analysisContext.contextRoot.root;
     final packageName = packageRoot.shortName;
     final importLibrary =
-        packageRoot.getChildAssumingFile(p.join('lib', '$packageName.dart'));
+        packageRoot.getFile(p.join('lib', '$packageName.dart'));
 
     // only analyze lib/<package_name>.dart file; otherwise, exit
     if (unit.path != importLibrary.path) return;
 
     final classes = <ClassElement>[
       ...unit.libraryElement.exportedLibraries
-          .map((e) => e.definingCompilationUnit.classes)
+          .map((e) => e.classes)
           .expand((element) => element)
     ];
     reportData(classes);

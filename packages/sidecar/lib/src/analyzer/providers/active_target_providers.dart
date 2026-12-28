@@ -36,7 +36,15 @@ final activePackageProvider = Provider<ActivePackage>((ref) {
 /// Different implementations are made for:
 /// - Plugin:
 /// - CLI / Debugger:
-final workspaceScopeProvider = StateProvider<List<Uri>>((ref) => []);
+final workspaceScopeProvider =
+    NotifierProvider<WorkspaceScope, List<Uri>>(WorkspaceScope.new);
+
+class WorkspaceScope extends Notifier<List<Uri>> {
+  @override
+  List<Uri> build() => [];
+
+  void replace(List<Uri> roots) => state = roots;
+}
 
 /// List of AnalysisContexts for the current Active Package scope.
 ///

@@ -9,7 +9,7 @@ part 'file_update_event.g.dart';
 //TODO: Delete FileUpdateEvent class in favor of SourceFileEdit union
 // (SourceFileAdd, SourceFileEdit, SourceFileDelete)
 @freezed
-class FileUpdateEvent with _$FileUpdateEvent {
+sealed class FileUpdateEvent with _$FileUpdateEvent {
   const factory FileUpdateEvent.add(
     AnalyzedFile file,
     String contents,

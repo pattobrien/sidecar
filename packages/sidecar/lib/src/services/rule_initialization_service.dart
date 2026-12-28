@@ -89,7 +89,7 @@ class RuleInitializationService {
 
           return rule;
         })
-        .whereNotNull()
+        .nonNulls
         .toSet();
   }
 
@@ -119,5 +119,4 @@ class RuleInitializationService {
 final ruleInitializationServiceProvider = Provider(
   (_) => RuleInitializationService(),
   name: 'ruleInitializationServiceProvider',
-  dependencies: const [],
 );

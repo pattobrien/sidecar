@@ -1,7 +1,7 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
-// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'requests.dart';
 
@@ -9,1275 +9,733 @@ part of 'requests.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
-
-SidecarRequest _$SidecarRequestFromJson(Map<String, dynamic> json) {
-  switch (json['runtimeType']) {
-    case 'setWorkspaceScope':
-      return SetContextCollectionRequest.fromJson(json);
-    case 'lint':
-      return LintRequest.fromJson(json);
-    case 'assist':
-      return AssistRequest.fromJson(json);
-    case 'quickFix':
-      return QuickFixRequest.fromJson(json);
-    case 'updateFiles':
-      return FileUpdateRequest.fromJson(json);
-    case 'setPriorityFiles':
-      return SetPriorityFilesRequest.fromJson(json);
-
-    default:
-      throw CheckedFromJsonException(json, 'runtimeType', 'SidecarRequest',
-          'Invalid union type "${json['runtimeType']}"!');
-  }
+SidecarRequest _$SidecarRequestFromJson(
+  Map<String, dynamic> json
+) {
+        switch (json['runtimeType']) {
+                  case 'setWorkspaceScope':
+          return SetContextCollectionRequest.fromJson(
+            json
+          );
+                case 'lint':
+          return LintRequest.fromJson(
+            json
+          );
+                case 'assist':
+          return AssistRequest.fromJson(
+            json
+          );
+                case 'quickFix':
+          return QuickFixRequest.fromJson(
+            json
+          );
+                case 'updateFiles':
+          return FileUpdateRequest.fromJson(
+            json
+          );
+                case 'setPriorityFiles':
+          return SetPriorityFilesRequest.fromJson(
+            json
+          );
+        
+          default:
+            throw CheckedFromJsonException(
+  json,
+  'runtimeType',
+  'SidecarRequest',
+  'Invalid union type "${json['runtimeType']}"!'
+);
+        }
+      
 }
 
 /// @nodoc
 mixin _$SidecarRequest {
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(List<Uri>? roots) setWorkspaceScope,
-    required TResult Function(List<String> files) lint,
-    required TResult Function(AnalyzedFile file, int offset, int length) assist,
-    required TResult Function(AnalyzedFile file, int offset) quickFix,
-    required TResult Function(List<FileUpdateEvent> updates) updateFiles,
-    required TResult Function(Set<AnalyzedFile> files) setPriorityFiles,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(List<Uri>? roots)? setWorkspaceScope,
-    TResult? Function(List<String> files)? lint,
-    TResult? Function(AnalyzedFile file, int offset, int length)? assist,
-    TResult? Function(AnalyzedFile file, int offset)? quickFix,
-    TResult? Function(List<FileUpdateEvent> updates)? updateFiles,
-    TResult? Function(Set<AnalyzedFile> files)? setPriorityFiles,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(List<Uri>? roots)? setWorkspaceScope,
-    TResult Function(List<String> files)? lint,
-    TResult Function(AnalyzedFile file, int offset, int length)? assist,
-    TResult Function(AnalyzedFile file, int offset)? quickFix,
-    TResult Function(List<FileUpdateEvent> updates)? updateFiles,
-    TResult Function(Set<AnalyzedFile> files)? setPriorityFiles,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(SetContextCollectionRequest value)
-        setWorkspaceScope,
-    required TResult Function(LintRequest value) lint,
-    required TResult Function(AssistRequest value) assist,
-    required TResult Function(QuickFixRequest value) quickFix,
-    required TResult Function(FileUpdateRequest value) updateFiles,
-    required TResult Function(SetPriorityFilesRequest value) setPriorityFiles,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(SetContextCollectionRequest value)? setWorkspaceScope,
-    TResult? Function(LintRequest value)? lint,
-    TResult? Function(AssistRequest value)? assist,
-    TResult? Function(QuickFixRequest value)? quickFix,
-    TResult? Function(FileUpdateRequest value)? updateFiles,
-    TResult? Function(SetPriorityFilesRequest value)? setPriorityFiles,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(SetContextCollectionRequest value)? setWorkspaceScope,
-    TResult Function(LintRequest value)? lint,
-    TResult Function(AssistRequest value)? assist,
-    TResult Function(QuickFixRequest value)? quickFix,
-    TResult Function(FileUpdateRequest value)? updateFiles,
-    TResult Function(SetPriorityFilesRequest value)? setPriorityFiles,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+
+
+  /// Serializes this SidecarRequest to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SidecarRequest);
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'SidecarRequest()';
+}
+
+
 }
 
 /// @nodoc
-abstract class $SidecarRequestCopyWith<$Res> {
-  factory $SidecarRequestCopyWith(
-          SidecarRequest value, $Res Function(SidecarRequest) then) =
-      _$SidecarRequestCopyWithImpl<$Res, SidecarRequest>;
+class $SidecarRequestCopyWith<$Res>  {
+$SidecarRequestCopyWith(SidecarRequest _, $Res Function(SidecarRequest) __);
 }
 
-/// @nodoc
-class _$SidecarRequestCopyWithImpl<$Res, $Val extends SidecarRequest>
-    implements $SidecarRequestCopyWith<$Res> {
-  _$SidecarRequestCopyWithImpl(this._value, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+/// Adds pattern-matching-related methods to [SidecarRequest].
+extension SidecarRequestPatterns on SidecarRequest {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SetContextCollectionRequest value)?  setWorkspaceScope,TResult Function( LintRequest value)?  lint,TResult Function( AssistRequest value)?  assist,TResult Function( QuickFixRequest value)?  quickFix,TResult Function( FileUpdateRequest value)?  updateFiles,TResult Function( SetPriorityFilesRequest value)?  setPriorityFiles,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case SetContextCollectionRequest() when setWorkspaceScope != null:
+return setWorkspaceScope(_that);case LintRequest() when lint != null:
+return lint(_that);case AssistRequest() when assist != null:
+return assist(_that);case QuickFixRequest() when quickFix != null:
+return quickFix(_that);case FileUpdateRequest() when updateFiles != null:
+return updateFiles(_that);case SetPriorityFilesRequest() when setPriorityFiles != null:
+return setPriorityFiles(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SetContextCollectionRequest value)  setWorkspaceScope,required TResult Function( LintRequest value)  lint,required TResult Function( AssistRequest value)  assist,required TResult Function( QuickFixRequest value)  quickFix,required TResult Function( FileUpdateRequest value)  updateFiles,required TResult Function( SetPriorityFilesRequest value)  setPriorityFiles,}){
+final _that = this;
+switch (_that) {
+case SetContextCollectionRequest():
+return setWorkspaceScope(_that);case LintRequest():
+return lint(_that);case AssistRequest():
+return assist(_that);case QuickFixRequest():
+return quickFix(_that);case FileUpdateRequest():
+return updateFiles(_that);case SetPriorityFilesRequest():
+return setPriorityFiles(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SetContextCollectionRequest value)?  setWorkspaceScope,TResult? Function( LintRequest value)?  lint,TResult? Function( AssistRequest value)?  assist,TResult? Function( QuickFixRequest value)?  quickFix,TResult? Function( FileUpdateRequest value)?  updateFiles,TResult? Function( SetPriorityFilesRequest value)?  setPriorityFiles,}){
+final _that = this;
+switch (_that) {
+case SetContextCollectionRequest() when setWorkspaceScope != null:
+return setWorkspaceScope(_that);case LintRequest() when lint != null:
+return lint(_that);case AssistRequest() when assist != null:
+return assist(_that);case QuickFixRequest() when quickFix != null:
+return quickFix(_that);case FileUpdateRequest() when updateFiles != null:
+return updateFiles(_that);case SetPriorityFilesRequest() when setPriorityFiles != null:
+return setPriorityFiles(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( List<Uri>? roots)?  setWorkspaceScope,TResult Function( List<String> files)?  lint,TResult Function( AnalyzedFile file,  int offset,  int length)?  assist,TResult Function( AnalyzedFile file,  int offset)?  quickFix,TResult Function( List<FileUpdateEvent> updates)?  updateFiles,TResult Function( Set<AnalyzedFile> files)?  setPriorityFiles,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case SetContextCollectionRequest() when setWorkspaceScope != null:
+return setWorkspaceScope(_that.roots);case LintRequest() when lint != null:
+return lint(_that.files);case AssistRequest() when assist != null:
+return assist(_that.file,_that.offset,_that.length);case QuickFixRequest() when quickFix != null:
+return quickFix(_that.file,_that.offset);case FileUpdateRequest() when updateFiles != null:
+return updateFiles(_that.updates);case SetPriorityFilesRequest() when setPriorityFiles != null:
+return setPriorityFiles(_that.files);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( List<Uri>? roots)  setWorkspaceScope,required TResult Function( List<String> files)  lint,required TResult Function( AnalyzedFile file,  int offset,  int length)  assist,required TResult Function( AnalyzedFile file,  int offset)  quickFix,required TResult Function( List<FileUpdateEvent> updates)  updateFiles,required TResult Function( Set<AnalyzedFile> files)  setPriorityFiles,}) {final _that = this;
+switch (_that) {
+case SetContextCollectionRequest():
+return setWorkspaceScope(_that.roots);case LintRequest():
+return lint(_that.files);case AssistRequest():
+return assist(_that.file,_that.offset,_that.length);case QuickFixRequest():
+return quickFix(_that.file,_that.offset);case FileUpdateRequest():
+return updateFiles(_that.updates);case SetPriorityFilesRequest():
+return setPriorityFiles(_that.files);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( List<Uri>? roots)?  setWorkspaceScope,TResult? Function( List<String> files)?  lint,TResult? Function( AnalyzedFile file,  int offset,  int length)?  assist,TResult? Function( AnalyzedFile file,  int offset)?  quickFix,TResult? Function( List<FileUpdateEvent> updates)?  updateFiles,TResult? Function( Set<AnalyzedFile> files)?  setPriorityFiles,}) {final _that = this;
+switch (_that) {
+case SetContextCollectionRequest() when setWorkspaceScope != null:
+return setWorkspaceScope(_that.roots);case LintRequest() when lint != null:
+return lint(_that.files);case AssistRequest() when assist != null:
+return assist(_that.file,_that.offset,_that.length);case QuickFixRequest() when quickFix != null:
+return quickFix(_that.file,_that.offset);case FileUpdateRequest() when updateFiles != null:
+return updateFiles(_that.updates);case SetPriorityFilesRequest() when setPriorityFiles != null:
+return setPriorityFiles(_that.files);case _:
+  return null;
+
+}
 }
 
-/// @nodoc
-abstract class _$$SetContextCollectionRequestCopyWith<$Res> {
-  factory _$$SetContextCollectionRequestCopyWith(
-          _$SetContextCollectionRequest value,
-          $Res Function(_$SetContextCollectionRequest) then) =
-      __$$SetContextCollectionRequestCopyWithImpl<$Res>;
-  @useResult
-  $Res call({List<Uri>? roots});
-}
-
-/// @nodoc
-class __$$SetContextCollectionRequestCopyWithImpl<$Res>
-    extends _$SidecarRequestCopyWithImpl<$Res, _$SetContextCollectionRequest>
-    implements _$$SetContextCollectionRequestCopyWith<$Res> {
-  __$$SetContextCollectionRequestCopyWithImpl(
-      _$SetContextCollectionRequest _value,
-      $Res Function(_$SetContextCollectionRequest) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? roots = freezed,
-  }) {
-    return _then(_$SetContextCollectionRequest(
-      freezed == roots
-          ? _value._roots
-          : roots // ignore: cast_nullable_to_non_nullable
-              as List<Uri>?,
-    ));
-  }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$SetContextCollectionRequest extends SetContextCollectionRequest {
-  const _$SetContextCollectionRequest(final List<Uri>? roots,
-      {final String? $type})
-      : _roots = roots,
-        $type = $type ?? 'setWorkspaceScope',
-        super._();
 
-  factory _$SetContextCollectionRequest.fromJson(Map<String, dynamic> json) =>
-      _$$SetContextCollectionRequestFromJson(json);
+class SetContextCollectionRequest extends SidecarRequest {
+  const SetContextCollectionRequest( List<Uri>? roots, { String? $type}): _roots = roots,$type = $type ?? 'setWorkspaceScope',super._();
+  factory SetContextCollectionRequest.fromJson(Map<String, dynamic> json) => _$SetContextCollectionRequestFromJson(json);
 
-  final List<Uri>? _roots;
-  @override
-  List<Uri>? get roots {
-    final value = _roots;
-    if (value == null) return null;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
+ final  List<Uri>? _roots;
+ List<Uri>? get roots {
+  final value = _roots;
+  if (value == null) return null;
+  if (_roots is EqualUnmodifiableListView) return _roots;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
 
-  @override
-  String toString() {
+@JsonKey(name: 'runtimeType')
+final String $type;
+
+
+/// Create a copy of SidecarRequest
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SetContextCollectionRequestCopyWith<SetContextCollectionRequest> get copyWith => _$SetContextCollectionRequestCopyWithImpl<SetContextCollectionRequest>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SetContextCollectionRequestToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SetContextCollectionRequest&&const DeepCollectionEquality().equals(other.roots, _roots));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_roots));
+}
+
+@override
+String toString() {
     return 'SidecarRequest.setWorkspaceScope(roots: $roots)';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$SetContextCollectionRequest &&
-            const DeepCollectionEquality().equals(other._roots, _roots));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_roots));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$SetContextCollectionRequestCopyWith<_$SetContextCollectionRequest>
-      get copyWith => __$$SetContextCollectionRequestCopyWithImpl<
-          _$SetContextCollectionRequest>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(List<Uri>? roots) setWorkspaceScope,
-    required TResult Function(List<String> files) lint,
-    required TResult Function(AnalyzedFile file, int offset, int length) assist,
-    required TResult Function(AnalyzedFile file, int offset) quickFix,
-    required TResult Function(List<FileUpdateEvent> updates) updateFiles,
-    required TResult Function(Set<AnalyzedFile> files) setPriorityFiles,
-  }) {
-    return setWorkspaceScope(roots);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(List<Uri>? roots)? setWorkspaceScope,
-    TResult? Function(List<String> files)? lint,
-    TResult? Function(AnalyzedFile file, int offset, int length)? assist,
-    TResult? Function(AnalyzedFile file, int offset)? quickFix,
-    TResult? Function(List<FileUpdateEvent> updates)? updateFiles,
-    TResult? Function(Set<AnalyzedFile> files)? setPriorityFiles,
-  }) {
-    return setWorkspaceScope?.call(roots);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(List<Uri>? roots)? setWorkspaceScope,
-    TResult Function(List<String> files)? lint,
-    TResult Function(AnalyzedFile file, int offset, int length)? assist,
-    TResult Function(AnalyzedFile file, int offset)? quickFix,
-    TResult Function(List<FileUpdateEvent> updates)? updateFiles,
-    TResult Function(Set<AnalyzedFile> files)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (setWorkspaceScope != null) {
-      return setWorkspaceScope(roots);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(SetContextCollectionRequest value)
-        setWorkspaceScope,
-    required TResult Function(LintRequest value) lint,
-    required TResult Function(AssistRequest value) assist,
-    required TResult Function(QuickFixRequest value) quickFix,
-    required TResult Function(FileUpdateRequest value) updateFiles,
-    required TResult Function(SetPriorityFilesRequest value) setPriorityFiles,
-  }) {
-    return setWorkspaceScope(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(SetContextCollectionRequest value)? setWorkspaceScope,
-    TResult? Function(LintRequest value)? lint,
-    TResult? Function(AssistRequest value)? assist,
-    TResult? Function(QuickFixRequest value)? quickFix,
-    TResult? Function(FileUpdateRequest value)? updateFiles,
-    TResult? Function(SetPriorityFilesRequest value)? setPriorityFiles,
-  }) {
-    return setWorkspaceScope?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(SetContextCollectionRequest value)? setWorkspaceScope,
-    TResult Function(LintRequest value)? lint,
-    TResult Function(AssistRequest value)? assist,
-    TResult Function(QuickFixRequest value)? quickFix,
-    TResult Function(FileUpdateRequest value)? updateFiles,
-    TResult Function(SetPriorityFilesRequest value)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (setWorkspaceScope != null) {
-      return setWorkspaceScope(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$SetContextCollectionRequestToJson(
-      this,
-    );
-  }
 }
 
-abstract class SetContextCollectionRequest extends SidecarRequest {
-  const factory SetContextCollectionRequest(final List<Uri>? roots) =
-      _$SetContextCollectionRequest;
-  const SetContextCollectionRequest._() : super._();
 
-  factory SetContextCollectionRequest.fromJson(Map<String, dynamic> json) =
-      _$SetContextCollectionRequest.fromJson;
-
-  List<Uri>? get roots;
-  @JsonKey(ignore: true)
-  _$$SetContextCollectionRequestCopyWith<_$SetContextCollectionRequest>
-      get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$LintRequestCopyWith<$Res> {
-  factory _$$LintRequestCopyWith(
-          _$LintRequest value, $Res Function(_$LintRequest) then) =
-      __$$LintRequestCopyWithImpl<$Res>;
-  @useResult
-  $Res call({List<String> files});
+abstract mixin class $SetContextCollectionRequestCopyWith<$Res> implements $SidecarRequestCopyWith<$Res> {
+  factory $SetContextCollectionRequestCopyWith(SetContextCollectionRequest value, $Res Function(SetContextCollectionRequest) _then) = _$SetContextCollectionRequestCopyWithImpl;
+@useResult
+$Res call({
+ List<Uri>? roots
+});
+
+
+
+
+}
+/// @nodoc
+class _$SetContextCollectionRequestCopyWithImpl<$Res>
+    implements $SetContextCollectionRequestCopyWith<$Res> {
+  _$SetContextCollectionRequestCopyWithImpl(this._self, this._then);
+
+  final SetContextCollectionRequest _self;
+  final $Res Function(SetContextCollectionRequest) _then;
+
+/// Create a copy of SidecarRequest
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? roots = freezed,}) {
+  return _then(SetContextCollectionRequest(
+freezed == roots ? _self._roots : roots // ignore: cast_nullable_to_non_nullable
+as List<Uri>?,
+  ));
 }
 
-/// @nodoc
-class __$$LintRequestCopyWithImpl<$Res>
-    extends _$SidecarRequestCopyWithImpl<$Res, _$LintRequest>
-    implements _$$LintRequestCopyWith<$Res> {
-  __$$LintRequestCopyWithImpl(
-      _$LintRequest _value, $Res Function(_$LintRequest) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? files = null,
-  }) {
-    return _then(_$LintRequest(
-      null == files
-          ? _value._files
-          : files // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-    ));
-  }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$LintRequest extends LintRequest {
-  const _$LintRequest(final List<String> files, {final String? $type})
-      : _files = files,
-        $type = $type ?? 'lint',
-        super._();
 
-  factory _$LintRequest.fromJson(Map<String, dynamic> json) =>
-      _$$LintRequestFromJson(json);
+class LintRequest extends SidecarRequest {
+  const LintRequest( List<String> files, { String? $type}): _files = files,$type = $type ?? 'lint',super._();
+  factory LintRequest.fromJson(Map<String, dynamic> json) => _$LintRequestFromJson(json);
 
-  final List<String> _files;
-  @override
-  List<String> get files {
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_files);
-  }
+ final  List<String> _files;
+ List<String> get files {
+  if (_files is EqualUnmodifiableListView) return _files;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_files);
+}
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
 
-  @override
-  String toString() {
+@JsonKey(name: 'runtimeType')
+final String $type;
+
+
+/// Create a copy of SidecarRequest
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LintRequestCopyWith<LintRequest> get copyWith => _$LintRequestCopyWithImpl<LintRequest>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LintRequestToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is LintRequest&&const DeepCollectionEquality().equals(other.files, _files));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_files));
+}
+
+@override
+String toString() {
     return 'SidecarRequest.lint(files: $files)';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LintRequest &&
-            const DeepCollectionEquality().equals(other._files, _files));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_files));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LintRequestCopyWith<_$LintRequest> get copyWith =>
-      __$$LintRequestCopyWithImpl<_$LintRequest>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(List<Uri>? roots) setWorkspaceScope,
-    required TResult Function(List<String> files) lint,
-    required TResult Function(AnalyzedFile file, int offset, int length) assist,
-    required TResult Function(AnalyzedFile file, int offset) quickFix,
-    required TResult Function(List<FileUpdateEvent> updates) updateFiles,
-    required TResult Function(Set<AnalyzedFile> files) setPriorityFiles,
-  }) {
-    return lint(files);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(List<Uri>? roots)? setWorkspaceScope,
-    TResult? Function(List<String> files)? lint,
-    TResult? Function(AnalyzedFile file, int offset, int length)? assist,
-    TResult? Function(AnalyzedFile file, int offset)? quickFix,
-    TResult? Function(List<FileUpdateEvent> updates)? updateFiles,
-    TResult? Function(Set<AnalyzedFile> files)? setPriorityFiles,
-  }) {
-    return lint?.call(files);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(List<Uri>? roots)? setWorkspaceScope,
-    TResult Function(List<String> files)? lint,
-    TResult Function(AnalyzedFile file, int offset, int length)? assist,
-    TResult Function(AnalyzedFile file, int offset)? quickFix,
-    TResult Function(List<FileUpdateEvent> updates)? updateFiles,
-    TResult Function(Set<AnalyzedFile> files)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (lint != null) {
-      return lint(files);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(SetContextCollectionRequest value)
-        setWorkspaceScope,
-    required TResult Function(LintRequest value) lint,
-    required TResult Function(AssistRequest value) assist,
-    required TResult Function(QuickFixRequest value) quickFix,
-    required TResult Function(FileUpdateRequest value) updateFiles,
-    required TResult Function(SetPriorityFilesRequest value) setPriorityFiles,
-  }) {
-    return lint(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(SetContextCollectionRequest value)? setWorkspaceScope,
-    TResult? Function(LintRequest value)? lint,
-    TResult? Function(AssistRequest value)? assist,
-    TResult? Function(QuickFixRequest value)? quickFix,
-    TResult? Function(FileUpdateRequest value)? updateFiles,
-    TResult? Function(SetPriorityFilesRequest value)? setPriorityFiles,
-  }) {
-    return lint?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(SetContextCollectionRequest value)? setWorkspaceScope,
-    TResult Function(LintRequest value)? lint,
-    TResult Function(AssistRequest value)? assist,
-    TResult Function(QuickFixRequest value)? quickFix,
-    TResult Function(FileUpdateRequest value)? updateFiles,
-    TResult Function(SetPriorityFilesRequest value)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (lint != null) {
-      return lint(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$LintRequestToJson(
-      this,
-    );
-  }
 }
 
-abstract class LintRequest extends SidecarRequest {
-  const factory LintRequest(final List<String> files) = _$LintRequest;
-  const LintRequest._() : super._();
 
-  factory LintRequest.fromJson(Map<String, dynamic> json) =
-      _$LintRequest.fromJson;
-
-  List<String> get files;
-  @JsonKey(ignore: true)
-  _$$LintRequestCopyWith<_$LintRequest> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$AssistRequestCopyWith<$Res> {
-  factory _$$AssistRequestCopyWith(
-          _$AssistRequest value, $Res Function(_$AssistRequest) then) =
-      __$$AssistRequestCopyWithImpl<$Res>;
-  @useResult
-  $Res call({AnalyzedFile file, int offset, int length});
+abstract mixin class $LintRequestCopyWith<$Res> implements $SidecarRequestCopyWith<$Res> {
+  factory $LintRequestCopyWith(LintRequest value, $Res Function(LintRequest) _then) = _$LintRequestCopyWithImpl;
+@useResult
+$Res call({
+ List<String> files
+});
 
-  $AnalyzedFileCopyWith<$Res> get file;
+
+
+
+}
+/// @nodoc
+class _$LintRequestCopyWithImpl<$Res>
+    implements $LintRequestCopyWith<$Res> {
+  _$LintRequestCopyWithImpl(this._self, this._then);
+
+  final LintRequest _self;
+  final $Res Function(LintRequest) _then;
+
+/// Create a copy of SidecarRequest
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? files = null,}) {
+  return _then(LintRequest(
+null == files ? _self._files : files // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
 }
 
-/// @nodoc
-class __$$AssistRequestCopyWithImpl<$Res>
-    extends _$SidecarRequestCopyWithImpl<$Res, _$AssistRequest>
-    implements _$$AssistRequestCopyWith<$Res> {
-  __$$AssistRequestCopyWithImpl(
-      _$AssistRequest _value, $Res Function(_$AssistRequest) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? file = null,
-    Object? offset = null,
-    Object? length = null,
-  }) {
-    return _then(_$AssistRequest(
-      file: null == file
-          ? _value.file
-          : file // ignore: cast_nullable_to_non_nullable
-              as AnalyzedFile,
-      offset: null == offset
-          ? _value.offset
-          : offset // ignore: cast_nullable_to_non_nullable
-              as int,
-      length: null == length
-          ? _value.length
-          : length // ignore: cast_nullable_to_non_nullable
-              as int,
-    ));
-  }
-
-  @override
-  @pragma('vm:prefer-inline')
-  $AnalyzedFileCopyWith<$Res> get file {
-    return $AnalyzedFileCopyWith<$Res>(_value.file, (value) {
-      return _then(_value.copyWith(file: value));
-    });
-  }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$AssistRequest extends AssistRequest {
-  const _$AssistRequest(
-      {required this.file,
-      required this.offset,
-      required this.length,
-      final String? $type})
-      : $type = $type ?? 'assist',
-        super._();
 
-  factory _$AssistRequest.fromJson(Map<String, dynamic> json) =>
-      _$$AssistRequestFromJson(json);
+class AssistRequest extends SidecarRequest {
+  const AssistRequest({required this.file, required this.offset, required this.length,  String? $type}): $type = $type ?? 'assist',super._();
+  factory AssistRequest.fromJson(Map<String, dynamic> json) => _$AssistRequestFromJson(json);
 
-  @override
-  final AnalyzedFile file;
-  @override
-  final int offset;
-  @override
-  final int length;
+ final  AnalyzedFile file;
+ final  int offset;
+ final  int length;
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
+@JsonKey(name: 'runtimeType')
+final String $type;
 
-  @override
-  String toString() {
+
+/// Create a copy of SidecarRequest
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AssistRequestCopyWith<AssistRequest> get copyWith => _$AssistRequestCopyWithImpl<AssistRequest>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$AssistRequestToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AssistRequest&&(identical(other.file, file) || other.file == file)&&(identical(other.offset, offset) || other.offset == offset)&&(identical(other.length, length) || other.length == length));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,file,offset,length);
+}
+
+@override
+String toString() {
     return 'SidecarRequest.assist(file: $file, offset: $offset, length: $length)';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$AssistRequest &&
-            (identical(other.file, file) || other.file == file) &&
-            (identical(other.offset, offset) || other.offset == offset) &&
-            (identical(other.length, length) || other.length == length));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(runtimeType, file, offset, length);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$AssistRequestCopyWith<_$AssistRequest> get copyWith =>
-      __$$AssistRequestCopyWithImpl<_$AssistRequest>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(List<Uri>? roots) setWorkspaceScope,
-    required TResult Function(List<String> files) lint,
-    required TResult Function(AnalyzedFile file, int offset, int length) assist,
-    required TResult Function(AnalyzedFile file, int offset) quickFix,
-    required TResult Function(List<FileUpdateEvent> updates) updateFiles,
-    required TResult Function(Set<AnalyzedFile> files) setPriorityFiles,
-  }) {
-    return assist(file, offset, length);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(List<Uri>? roots)? setWorkspaceScope,
-    TResult? Function(List<String> files)? lint,
-    TResult? Function(AnalyzedFile file, int offset, int length)? assist,
-    TResult? Function(AnalyzedFile file, int offset)? quickFix,
-    TResult? Function(List<FileUpdateEvent> updates)? updateFiles,
-    TResult? Function(Set<AnalyzedFile> files)? setPriorityFiles,
-  }) {
-    return assist?.call(file, offset, length);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(List<Uri>? roots)? setWorkspaceScope,
-    TResult Function(List<String> files)? lint,
-    TResult Function(AnalyzedFile file, int offset, int length)? assist,
-    TResult Function(AnalyzedFile file, int offset)? quickFix,
-    TResult Function(List<FileUpdateEvent> updates)? updateFiles,
-    TResult Function(Set<AnalyzedFile> files)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (assist != null) {
-      return assist(file, offset, length);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(SetContextCollectionRequest value)
-        setWorkspaceScope,
-    required TResult Function(LintRequest value) lint,
-    required TResult Function(AssistRequest value) assist,
-    required TResult Function(QuickFixRequest value) quickFix,
-    required TResult Function(FileUpdateRequest value) updateFiles,
-    required TResult Function(SetPriorityFilesRequest value) setPriorityFiles,
-  }) {
-    return assist(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(SetContextCollectionRequest value)? setWorkspaceScope,
-    TResult? Function(LintRequest value)? lint,
-    TResult? Function(AssistRequest value)? assist,
-    TResult? Function(QuickFixRequest value)? quickFix,
-    TResult? Function(FileUpdateRequest value)? updateFiles,
-    TResult? Function(SetPriorityFilesRequest value)? setPriorityFiles,
-  }) {
-    return assist?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(SetContextCollectionRequest value)? setWorkspaceScope,
-    TResult Function(LintRequest value)? lint,
-    TResult Function(AssistRequest value)? assist,
-    TResult Function(QuickFixRequest value)? quickFix,
-    TResult Function(FileUpdateRequest value)? updateFiles,
-    TResult Function(SetPriorityFilesRequest value)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (assist != null) {
-      return assist(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$AssistRequestToJson(
-      this,
-    );
-  }
 }
 
-abstract class AssistRequest extends SidecarRequest {
-  const factory AssistRequest(
-      {required final AnalyzedFile file,
-      required final int offset,
-      required final int length}) = _$AssistRequest;
-  const AssistRequest._() : super._();
 
-  factory AssistRequest.fromJson(Map<String, dynamic> json) =
-      _$AssistRequest.fromJson;
-
-  AnalyzedFile get file;
-  int get offset;
-  int get length;
-  @JsonKey(ignore: true)
-  _$$AssistRequestCopyWith<_$AssistRequest> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$QuickFixRequestCopyWith<$Res> {
-  factory _$$QuickFixRequestCopyWith(
-          _$QuickFixRequest value, $Res Function(_$QuickFixRequest) then) =
-      __$$QuickFixRequestCopyWithImpl<$Res>;
-  @useResult
-  $Res call({AnalyzedFile file, int offset});
+abstract mixin class $AssistRequestCopyWith<$Res> implements $SidecarRequestCopyWith<$Res> {
+  factory $AssistRequestCopyWith(AssistRequest value, $Res Function(AssistRequest) _then) = _$AssistRequestCopyWithImpl;
+@useResult
+$Res call({
+ AnalyzedFile file, int offset, int length
+});
 
-  $AnalyzedFileCopyWith<$Res> get file;
+
+$AnalyzedFileCopyWith<$Res> get file;
+
+}
+/// @nodoc
+class _$AssistRequestCopyWithImpl<$Res>
+    implements $AssistRequestCopyWith<$Res> {
+  _$AssistRequestCopyWithImpl(this._self, this._then);
+
+  final AssistRequest _self;
+  final $Res Function(AssistRequest) _then;
+
+/// Create a copy of SidecarRequest
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? file = null,Object? offset = null,Object? length = null,}) {
+  return _then(AssistRequest(
+file: null == file ? _self.file : file // ignore: cast_nullable_to_non_nullable
+as AnalyzedFile,offset: null == offset ? _self.offset : offset // ignore: cast_nullable_to_non_nullable
+as int,length: null == length ? _self.length : length // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
 }
 
-/// @nodoc
-class __$$QuickFixRequestCopyWithImpl<$Res>
-    extends _$SidecarRequestCopyWithImpl<$Res, _$QuickFixRequest>
-    implements _$$QuickFixRequestCopyWith<$Res> {
-  __$$QuickFixRequestCopyWithImpl(
-      _$QuickFixRequest _value, $Res Function(_$QuickFixRequest) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? file = null,
-    Object? offset = null,
-  }) {
-    return _then(_$QuickFixRequest(
-      file: null == file
-          ? _value.file
-          : file // ignore: cast_nullable_to_non_nullable
-              as AnalyzedFile,
-      offset: null == offset
-          ? _value.offset
-          : offset // ignore: cast_nullable_to_non_nullable
-              as int,
-    ));
-  }
-
-  @override
-  @pragma('vm:prefer-inline')
-  $AnalyzedFileCopyWith<$Res> get file {
-    return $AnalyzedFileCopyWith<$Res>(_value.file, (value) {
-      return _then(_value.copyWith(file: value));
-    });
-  }
+/// Create a copy of SidecarRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AnalyzedFileCopyWith<$Res> get file {
+  
+  return $AnalyzedFileCopyWith<$Res>(_self.file, (value) {
+    return _then(_self.copyWith(file: value));
+  });
+}
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$QuickFixRequest extends QuickFixRequest {
-  const _$QuickFixRequest(
-      {required this.file, required this.offset, final String? $type})
-      : $type = $type ?? 'quickFix',
-        super._();
 
-  factory _$QuickFixRequest.fromJson(Map<String, dynamic> json) =>
-      _$$QuickFixRequestFromJson(json);
+class QuickFixRequest extends SidecarRequest {
+  const QuickFixRequest({required this.file, required this.offset,  String? $type}): $type = $type ?? 'quickFix',super._();
+  factory QuickFixRequest.fromJson(Map<String, dynamic> json) => _$QuickFixRequestFromJson(json);
 
-  @override
-  final AnalyzedFile file;
-  @override
-  final int offset;
+ final  AnalyzedFile file;
+ final  int offset;
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
+@JsonKey(name: 'runtimeType')
+final String $type;
 
-  @override
-  String toString() {
+
+/// Create a copy of SidecarRequest
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$QuickFixRequestCopyWith<QuickFixRequest> get copyWith => _$QuickFixRequestCopyWithImpl<QuickFixRequest>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$QuickFixRequestToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is QuickFixRequest&&(identical(other.file, file) || other.file == file)&&(identical(other.offset, offset) || other.offset == offset));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,file,offset);
+}
+
+@override
+String toString() {
     return 'SidecarRequest.quickFix(file: $file, offset: $offset)';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$QuickFixRequest &&
-            (identical(other.file, file) || other.file == file) &&
-            (identical(other.offset, offset) || other.offset == offset));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(runtimeType, file, offset);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$QuickFixRequestCopyWith<_$QuickFixRequest> get copyWith =>
-      __$$QuickFixRequestCopyWithImpl<_$QuickFixRequest>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(List<Uri>? roots) setWorkspaceScope,
-    required TResult Function(List<String> files) lint,
-    required TResult Function(AnalyzedFile file, int offset, int length) assist,
-    required TResult Function(AnalyzedFile file, int offset) quickFix,
-    required TResult Function(List<FileUpdateEvent> updates) updateFiles,
-    required TResult Function(Set<AnalyzedFile> files) setPriorityFiles,
-  }) {
-    return quickFix(file, offset);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(List<Uri>? roots)? setWorkspaceScope,
-    TResult? Function(List<String> files)? lint,
-    TResult? Function(AnalyzedFile file, int offset, int length)? assist,
-    TResult? Function(AnalyzedFile file, int offset)? quickFix,
-    TResult? Function(List<FileUpdateEvent> updates)? updateFiles,
-    TResult? Function(Set<AnalyzedFile> files)? setPriorityFiles,
-  }) {
-    return quickFix?.call(file, offset);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(List<Uri>? roots)? setWorkspaceScope,
-    TResult Function(List<String> files)? lint,
-    TResult Function(AnalyzedFile file, int offset, int length)? assist,
-    TResult Function(AnalyzedFile file, int offset)? quickFix,
-    TResult Function(List<FileUpdateEvent> updates)? updateFiles,
-    TResult Function(Set<AnalyzedFile> files)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (quickFix != null) {
-      return quickFix(file, offset);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(SetContextCollectionRequest value)
-        setWorkspaceScope,
-    required TResult Function(LintRequest value) lint,
-    required TResult Function(AssistRequest value) assist,
-    required TResult Function(QuickFixRequest value) quickFix,
-    required TResult Function(FileUpdateRequest value) updateFiles,
-    required TResult Function(SetPriorityFilesRequest value) setPriorityFiles,
-  }) {
-    return quickFix(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(SetContextCollectionRequest value)? setWorkspaceScope,
-    TResult? Function(LintRequest value)? lint,
-    TResult? Function(AssistRequest value)? assist,
-    TResult? Function(QuickFixRequest value)? quickFix,
-    TResult? Function(FileUpdateRequest value)? updateFiles,
-    TResult? Function(SetPriorityFilesRequest value)? setPriorityFiles,
-  }) {
-    return quickFix?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(SetContextCollectionRequest value)? setWorkspaceScope,
-    TResult Function(LintRequest value)? lint,
-    TResult Function(AssistRequest value)? assist,
-    TResult Function(QuickFixRequest value)? quickFix,
-    TResult Function(FileUpdateRequest value)? updateFiles,
-    TResult Function(SetPriorityFilesRequest value)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (quickFix != null) {
-      return quickFix(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$QuickFixRequestToJson(
-      this,
-    );
-  }
 }
 
-abstract class QuickFixRequest extends SidecarRequest {
-  const factory QuickFixRequest(
-      {required final AnalyzedFile file,
-      required final int offset}) = _$QuickFixRequest;
-  const QuickFixRequest._() : super._();
 
-  factory QuickFixRequest.fromJson(Map<String, dynamic> json) =
-      _$QuickFixRequest.fromJson;
-
-  AnalyzedFile get file;
-  int get offset;
-  @JsonKey(ignore: true)
-  _$$QuickFixRequestCopyWith<_$QuickFixRequest> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$FileUpdateRequestCopyWith<$Res> {
-  factory _$$FileUpdateRequestCopyWith(
-          _$FileUpdateRequest value, $Res Function(_$FileUpdateRequest) then) =
-      __$$FileUpdateRequestCopyWithImpl<$Res>;
-  @useResult
-  $Res call({List<FileUpdateEvent> updates});
+abstract mixin class $QuickFixRequestCopyWith<$Res> implements $SidecarRequestCopyWith<$Res> {
+  factory $QuickFixRequestCopyWith(QuickFixRequest value, $Res Function(QuickFixRequest) _then) = _$QuickFixRequestCopyWithImpl;
+@useResult
+$Res call({
+ AnalyzedFile file, int offset
+});
+
+
+$AnalyzedFileCopyWith<$Res> get file;
+
+}
+/// @nodoc
+class _$QuickFixRequestCopyWithImpl<$Res>
+    implements $QuickFixRequestCopyWith<$Res> {
+  _$QuickFixRequestCopyWithImpl(this._self, this._then);
+
+  final QuickFixRequest _self;
+  final $Res Function(QuickFixRequest) _then;
+
+/// Create a copy of SidecarRequest
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? file = null,Object? offset = null,}) {
+  return _then(QuickFixRequest(
+file: null == file ? _self.file : file // ignore: cast_nullable_to_non_nullable
+as AnalyzedFile,offset: null == offset ? _self.offset : offset // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
 }
 
-/// @nodoc
-class __$$FileUpdateRequestCopyWithImpl<$Res>
-    extends _$SidecarRequestCopyWithImpl<$Res, _$FileUpdateRequest>
-    implements _$$FileUpdateRequestCopyWith<$Res> {
-  __$$FileUpdateRequestCopyWithImpl(
-      _$FileUpdateRequest _value, $Res Function(_$FileUpdateRequest) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? updates = null,
-  }) {
-    return _then(_$FileUpdateRequest(
-      null == updates
-          ? _value._updates
-          : updates // ignore: cast_nullable_to_non_nullable
-              as List<FileUpdateEvent>,
-    ));
-  }
+/// Create a copy of SidecarRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AnalyzedFileCopyWith<$Res> get file {
+  
+  return $AnalyzedFileCopyWith<$Res>(_self.file, (value) {
+    return _then(_self.copyWith(file: value));
+  });
+}
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$FileUpdateRequest extends FileUpdateRequest {
-  const _$FileUpdateRequest(final List<FileUpdateEvent> updates,
-      {final String? $type})
-      : _updates = updates,
-        $type = $type ?? 'updateFiles',
-        super._();
 
-  factory _$FileUpdateRequest.fromJson(Map<String, dynamic> json) =>
-      _$$FileUpdateRequestFromJson(json);
+class FileUpdateRequest extends SidecarRequest {
+  const FileUpdateRequest( List<FileUpdateEvent> updates, { String? $type}): _updates = updates,$type = $type ?? 'updateFiles',super._();
+  factory FileUpdateRequest.fromJson(Map<String, dynamic> json) => _$FileUpdateRequestFromJson(json);
 
-  final List<FileUpdateEvent> _updates;
-  @override
-  List<FileUpdateEvent> get updates {
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_updates);
-  }
+ final  List<FileUpdateEvent> _updates;
+ List<FileUpdateEvent> get updates {
+  if (_updates is EqualUnmodifiableListView) return _updates;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_updates);
+}
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
 
-  @override
-  String toString() {
+@JsonKey(name: 'runtimeType')
+final String $type;
+
+
+/// Create a copy of SidecarRequest
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$FileUpdateRequestCopyWith<FileUpdateRequest> get copyWith => _$FileUpdateRequestCopyWithImpl<FileUpdateRequest>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$FileUpdateRequestToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is FileUpdateRequest&&const DeepCollectionEquality().equals(other.updates, _updates));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_updates));
+}
+
+@override
+String toString() {
     return 'SidecarRequest.updateFiles(updates: $updates)';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$FileUpdateRequest &&
-            const DeepCollectionEquality().equals(other._updates, _updates));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_updates));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$FileUpdateRequestCopyWith<_$FileUpdateRequest> get copyWith =>
-      __$$FileUpdateRequestCopyWithImpl<_$FileUpdateRequest>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(List<Uri>? roots) setWorkspaceScope,
-    required TResult Function(List<String> files) lint,
-    required TResult Function(AnalyzedFile file, int offset, int length) assist,
-    required TResult Function(AnalyzedFile file, int offset) quickFix,
-    required TResult Function(List<FileUpdateEvent> updates) updateFiles,
-    required TResult Function(Set<AnalyzedFile> files) setPriorityFiles,
-  }) {
-    return updateFiles(updates);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(List<Uri>? roots)? setWorkspaceScope,
-    TResult? Function(List<String> files)? lint,
-    TResult? Function(AnalyzedFile file, int offset, int length)? assist,
-    TResult? Function(AnalyzedFile file, int offset)? quickFix,
-    TResult? Function(List<FileUpdateEvent> updates)? updateFiles,
-    TResult? Function(Set<AnalyzedFile> files)? setPriorityFiles,
-  }) {
-    return updateFiles?.call(updates);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(List<Uri>? roots)? setWorkspaceScope,
-    TResult Function(List<String> files)? lint,
-    TResult Function(AnalyzedFile file, int offset, int length)? assist,
-    TResult Function(AnalyzedFile file, int offset)? quickFix,
-    TResult Function(List<FileUpdateEvent> updates)? updateFiles,
-    TResult Function(Set<AnalyzedFile> files)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (updateFiles != null) {
-      return updateFiles(updates);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(SetContextCollectionRequest value)
-        setWorkspaceScope,
-    required TResult Function(LintRequest value) lint,
-    required TResult Function(AssistRequest value) assist,
-    required TResult Function(QuickFixRequest value) quickFix,
-    required TResult Function(FileUpdateRequest value) updateFiles,
-    required TResult Function(SetPriorityFilesRequest value) setPriorityFiles,
-  }) {
-    return updateFiles(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(SetContextCollectionRequest value)? setWorkspaceScope,
-    TResult? Function(LintRequest value)? lint,
-    TResult? Function(AssistRequest value)? assist,
-    TResult? Function(QuickFixRequest value)? quickFix,
-    TResult? Function(FileUpdateRequest value)? updateFiles,
-    TResult? Function(SetPriorityFilesRequest value)? setPriorityFiles,
-  }) {
-    return updateFiles?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(SetContextCollectionRequest value)? setWorkspaceScope,
-    TResult Function(LintRequest value)? lint,
-    TResult Function(AssistRequest value)? assist,
-    TResult Function(QuickFixRequest value)? quickFix,
-    TResult Function(FileUpdateRequest value)? updateFiles,
-    TResult Function(SetPriorityFilesRequest value)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (updateFiles != null) {
-      return updateFiles(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$FileUpdateRequestToJson(
-      this,
-    );
-  }
 }
 
-abstract class FileUpdateRequest extends SidecarRequest {
-  const factory FileUpdateRequest(final List<FileUpdateEvent> updates) =
-      _$FileUpdateRequest;
-  const FileUpdateRequest._() : super._();
 
-  factory FileUpdateRequest.fromJson(Map<String, dynamic> json) =
-      _$FileUpdateRequest.fromJson;
-
-  List<FileUpdateEvent> get updates;
-  @JsonKey(ignore: true)
-  _$$FileUpdateRequestCopyWith<_$FileUpdateRequest> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$SetPriorityFilesRequestCopyWith<$Res> {
-  factory _$$SetPriorityFilesRequestCopyWith(_$SetPriorityFilesRequest value,
-          $Res Function(_$SetPriorityFilesRequest) then) =
-      __$$SetPriorityFilesRequestCopyWithImpl<$Res>;
-  @useResult
-  $Res call({Set<AnalyzedFile> files});
+abstract mixin class $FileUpdateRequestCopyWith<$Res> implements $SidecarRequestCopyWith<$Res> {
+  factory $FileUpdateRequestCopyWith(FileUpdateRequest value, $Res Function(FileUpdateRequest) _then) = _$FileUpdateRequestCopyWithImpl;
+@useResult
+$Res call({
+ List<FileUpdateEvent> updates
+});
+
+
+
+
+}
+/// @nodoc
+class _$FileUpdateRequestCopyWithImpl<$Res>
+    implements $FileUpdateRequestCopyWith<$Res> {
+  _$FileUpdateRequestCopyWithImpl(this._self, this._then);
+
+  final FileUpdateRequest _self;
+  final $Res Function(FileUpdateRequest) _then;
+
+/// Create a copy of SidecarRequest
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? updates = null,}) {
+  return _then(FileUpdateRequest(
+null == updates ? _self._updates : updates // ignore: cast_nullable_to_non_nullable
+as List<FileUpdateEvent>,
+  ));
 }
 
-/// @nodoc
-class __$$SetPriorityFilesRequestCopyWithImpl<$Res>
-    extends _$SidecarRequestCopyWithImpl<$Res, _$SetPriorityFilesRequest>
-    implements _$$SetPriorityFilesRequestCopyWith<$Res> {
-  __$$SetPriorityFilesRequestCopyWithImpl(_$SetPriorityFilesRequest _value,
-      $Res Function(_$SetPriorityFilesRequest) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? files = null,
-  }) {
-    return _then(_$SetPriorityFilesRequest(
-      null == files
-          ? _value._files
-          : files // ignore: cast_nullable_to_non_nullable
-              as Set<AnalyzedFile>,
-    ));
-  }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$SetPriorityFilesRequest extends SetPriorityFilesRequest {
-  const _$SetPriorityFilesRequest(final Set<AnalyzedFile> files,
-      {final String? $type})
-      : _files = files,
-        $type = $type ?? 'setPriorityFiles',
-        super._();
 
-  factory _$SetPriorityFilesRequest.fromJson(Map<String, dynamic> json) =>
-      _$$SetPriorityFilesRequestFromJson(json);
+class SetPriorityFilesRequest extends SidecarRequest {
+  const SetPriorityFilesRequest( Set<AnalyzedFile> files, { String? $type}): _files = files,$type = $type ?? 'setPriorityFiles',super._();
+  factory SetPriorityFilesRequest.fromJson(Map<String, dynamic> json) => _$SetPriorityFilesRequestFromJson(json);
 
-  final Set<AnalyzedFile> _files;
-  @override
-  Set<AnalyzedFile> get files {
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableSetView(_files);
-  }
+ final  Set<AnalyzedFile> _files;
+ Set<AnalyzedFile> get files {
+  if (_files is EqualUnmodifiableSetView) return _files;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_files);
+}
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
 
-  @override
-  String toString() {
+@JsonKey(name: 'runtimeType')
+final String $type;
+
+
+/// Create a copy of SidecarRequest
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SetPriorityFilesRequestCopyWith<SetPriorityFilesRequest> get copyWith => _$SetPriorityFilesRequestCopyWithImpl<SetPriorityFilesRequest>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SetPriorityFilesRequestToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SetPriorityFilesRequest&&const DeepCollectionEquality().equals(other.files, _files));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_files));
+}
+
+@override
+String toString() {
     return 'SidecarRequest.setPriorityFiles(files: $files)';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$SetPriorityFilesRequest &&
-            const DeepCollectionEquality().equals(other._files, _files));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_files));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$SetPriorityFilesRequestCopyWith<_$SetPriorityFilesRequest> get copyWith =>
-      __$$SetPriorityFilesRequestCopyWithImpl<_$SetPriorityFilesRequest>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(List<Uri>? roots) setWorkspaceScope,
-    required TResult Function(List<String> files) lint,
-    required TResult Function(AnalyzedFile file, int offset, int length) assist,
-    required TResult Function(AnalyzedFile file, int offset) quickFix,
-    required TResult Function(List<FileUpdateEvent> updates) updateFiles,
-    required TResult Function(Set<AnalyzedFile> files) setPriorityFiles,
-  }) {
-    return setPriorityFiles(files);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(List<Uri>? roots)? setWorkspaceScope,
-    TResult? Function(List<String> files)? lint,
-    TResult? Function(AnalyzedFile file, int offset, int length)? assist,
-    TResult? Function(AnalyzedFile file, int offset)? quickFix,
-    TResult? Function(List<FileUpdateEvent> updates)? updateFiles,
-    TResult? Function(Set<AnalyzedFile> files)? setPriorityFiles,
-  }) {
-    return setPriorityFiles?.call(files);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(List<Uri>? roots)? setWorkspaceScope,
-    TResult Function(List<String> files)? lint,
-    TResult Function(AnalyzedFile file, int offset, int length)? assist,
-    TResult Function(AnalyzedFile file, int offset)? quickFix,
-    TResult Function(List<FileUpdateEvent> updates)? updateFiles,
-    TResult Function(Set<AnalyzedFile> files)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (setPriorityFiles != null) {
-      return setPriorityFiles(files);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(SetContextCollectionRequest value)
-        setWorkspaceScope,
-    required TResult Function(LintRequest value) lint,
-    required TResult Function(AssistRequest value) assist,
-    required TResult Function(QuickFixRequest value) quickFix,
-    required TResult Function(FileUpdateRequest value) updateFiles,
-    required TResult Function(SetPriorityFilesRequest value) setPriorityFiles,
-  }) {
-    return setPriorityFiles(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(SetContextCollectionRequest value)? setWorkspaceScope,
-    TResult? Function(LintRequest value)? lint,
-    TResult? Function(AssistRequest value)? assist,
-    TResult? Function(QuickFixRequest value)? quickFix,
-    TResult? Function(FileUpdateRequest value)? updateFiles,
-    TResult? Function(SetPriorityFilesRequest value)? setPriorityFiles,
-  }) {
-    return setPriorityFiles?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(SetContextCollectionRequest value)? setWorkspaceScope,
-    TResult Function(LintRequest value)? lint,
-    TResult Function(AssistRequest value)? assist,
-    TResult Function(QuickFixRequest value)? quickFix,
-    TResult Function(FileUpdateRequest value)? updateFiles,
-    TResult Function(SetPriorityFilesRequest value)? setPriorityFiles,
-    required TResult orElse(),
-  }) {
-    if (setPriorityFiles != null) {
-      return setPriorityFiles(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$SetPriorityFilesRequestToJson(
-      this,
-    );
-  }
 }
 
-abstract class SetPriorityFilesRequest extends SidecarRequest {
-  const factory SetPriorityFilesRequest(final Set<AnalyzedFile> files) =
-      _$SetPriorityFilesRequest;
-  const SetPriorityFilesRequest._() : super._();
 
-  factory SetPriorityFilesRequest.fromJson(Map<String, dynamic> json) =
-      _$SetPriorityFilesRequest.fromJson;
-
-  Set<AnalyzedFile> get files;
-  @JsonKey(ignore: true)
-  _$$SetPriorityFilesRequestCopyWith<_$SetPriorityFilesRequest> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class $SetPriorityFilesRequestCopyWith<$Res> implements $SidecarRequestCopyWith<$Res> {
+  factory $SetPriorityFilesRequestCopyWith(SetPriorityFilesRequest value, $Res Function(SetPriorityFilesRequest) _then) = _$SetPriorityFilesRequestCopyWithImpl;
+@useResult
+$Res call({
+ Set<AnalyzedFile> files
+});
+
+
+
+
+}
+/// @nodoc
+class _$SetPriorityFilesRequestCopyWithImpl<$Res>
+    implements $SetPriorityFilesRequestCopyWith<$Res> {
+  _$SetPriorityFilesRequestCopyWithImpl(this._self, this._then);
+
+  final SetPriorityFilesRequest _self;
+  final $Res Function(SetPriorityFilesRequest) _then;
+
+/// Create a copy of SidecarRequest
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? files = null,}) {
+  return _then(SetPriorityFilesRequest(
+null == files ? _self._files : files // ignore: cast_nullable_to_non_nullable
+as Set<AnalyzedFile>,
+  ));
+}
+
+
+}
+
+// dart format on

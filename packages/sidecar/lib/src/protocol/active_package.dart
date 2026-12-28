@@ -11,7 +11,7 @@ part 'active_package.freezed.dart';
 /// - add ```sidecar``` to the list of analyzer plugins in ```analysis_options.yaml```
 /// - ```sidecar``` must be a dependency of the package
 /// - ```sidecar.yaml``` file at root directory
-class ActivePackage with _$ActivePackage {
+abstract class ActivePackage with _$ActivePackage {
   const factory ActivePackage({
     required Uri root,
     required PackageConfig packageConfig,

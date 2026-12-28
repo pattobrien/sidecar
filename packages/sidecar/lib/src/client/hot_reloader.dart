@@ -15,19 +15,20 @@ final hotReloaderProvider = FutureProvider<HotReloader>((ref) async {
   );
 });
 
-final hotReloadNotifierProvider = StateNotifierProvider(HotReloadNotifier.new);
+final hotReloadNotifierProvider =
+    NotifierProvider<HotReloadNotifier, AsyncValue<void>>(
+        HotReloadNotifier.new);
 
-class HotReloadNotifier extends StateNotifier<AsyncValue<void>> {
-  HotReloadNotifier(this._ref) : super(const AsyncValue.data(null));
-
-  final Ref _ref;
+class HotReloadNotifier extends Notifier<AsyncValue<void>> {
+  @override
+  AsyncValue<void> build() => const AsyncValue.data(null);
 
   final hotreloadResourceProvider = PhysicalResourceProvider.INSTANCE;
 
   Future<void> onAfterReload(AfterReloadContext c) async {
     state = const AsyncValue<void>.loading();
-    final client = _ref.watch(analyzerClientProvider);
-    final reporter = _ref.watch(stdoutReportProvider);
+    final client = ref.read(analyzerClientProvider);
+    final reporter = ref.read(stdoutReportProvider);
     reporter.refresh();
     final files = c.events?.map((e) => e.path).toSet() ?? {};
     final fileContents = {

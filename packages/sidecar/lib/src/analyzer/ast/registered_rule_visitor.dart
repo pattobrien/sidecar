@@ -84,12 +84,6 @@ class RegisteredRuleVisitor extends GeneralizingAstVisitor<void> {
   }
 
   @override
-  void visitAugmentationImportDirective(AugmentationImportDirective node) {
-    _runSubscriptions(node, registry._forAugmentationImportDirective);
-    node.visitChildren(this);
-  }
-
-  @override
   void visitAwaitExpression(AwaitExpression node) {
     _runSubscriptions(node, registry._forAwaitExpression);
     node.visitChildren(this);
@@ -228,8 +222,8 @@ class RegisteredRuleVisitor extends GeneralizingAstVisitor<void> {
   }
 
   @override
-  void visitDefaultFormalParameter(DefaultFormalParameter node) {
-    _runSubscriptions(node, registry._forDefaultFormalParameter);
+  void visitFormalParameterDefaultClause(FormalParameterDefaultClause node) {
+    _runSubscriptions(node, registry._forFormalParameterDefaultClause);
     node.visitChildren(this);
   }
 
@@ -408,8 +402,9 @@ class RegisteredRuleVisitor extends GeneralizingAstVisitor<void> {
   }
 
   @override
-  void visitFunctionTypedFormalParameter(FunctionTypedFormalParameter node) {
-    _runSubscriptions(node, registry._forFunctionTypedFormalParameter);
+  void visitFunctionTypedFormalParameterSuffix(
+      FunctionTypedFormalParameterSuffix node) {
+    _runSubscriptions(node, registry._forFunctionTypedFormalParameterSuffix);
     node.visitChildren(this);
   }
 
@@ -516,20 +511,8 @@ class RegisteredRuleVisitor extends GeneralizingAstVisitor<void> {
   }
 
   @override
-  void visitLibraryAugmentationDirective(LibraryAugmentationDirective node) {
-    _runSubscriptions(node, registry._forLibraryAugmentationDirective);
-    node.visitChildren(this);
-  }
-
-  @override
   void visitLibraryDirective(LibraryDirective node) {
     _runSubscriptions(node, registry._forLibraryDirective);
-    node.visitChildren(this);
-  }
-
-  @override
-  void visitLibraryIdentifier(LibraryIdentifier node) {
-    _runSubscriptions(node, registry._forLibraryIdentifier);
     node.visitChildren(this);
   }
 
@@ -564,8 +547,8 @@ class RegisteredRuleVisitor extends GeneralizingAstVisitor<void> {
   }
 
   @override
-  void visitNamedExpression(NamedExpression node) {
-    _runSubscriptions(node, registry._forNamedExpression);
+  void visitNamedArgument(NamedArgument node) {
+    _runSubscriptions(node, registry._forNamedArgument);
     node.visitChildren(this);
   }
 
@@ -594,8 +577,8 @@ class RegisteredRuleVisitor extends GeneralizingAstVisitor<void> {
   }
 
   @override
-  void visitOnClause(OnClause node) {
-    _runSubscriptions(node, registry._forOnClause);
+  void visitMixinOnClause(MixinOnClause node) {
+    _runSubscriptions(node, registry._forMixinOnClause);
     node.visitChildren(this);
   }
 
@@ -697,8 +680,8 @@ class RegisteredRuleVisitor extends GeneralizingAstVisitor<void> {
   // }
 
   @override
-  void visitSimpleFormalParameter(SimpleFormalParameter node) {
-    _runSubscriptions(node, registry._forSimpleFormalParameter);
+  void visitRegularFormalParameter(RegularFormalParameter node) {
+    _runSubscriptions(node, registry._forRegularFormalParameter);
     node.visitChildren(this);
   }
 
@@ -855,6 +838,12 @@ class RegisteredRuleVisitor extends GeneralizingAstVisitor<void> {
   @override
   void visitRecordLiteral(RecordLiteral node) {
     _runSubscriptions(node, registry._forRecordLiteral);
+    node.visitChildren(this);
+  }
+
+  @override
+  void visitRecordLiteralNamedField(RecordLiteralNamedField node) {
+    _runSubscriptions(node, registry._forRecordLiteralNamedField);
     node.visitChildren(this);
   }
 

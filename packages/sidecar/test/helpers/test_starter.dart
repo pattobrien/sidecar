@@ -15,8 +15,8 @@ Future<AnalyzerClient> analyzeTestResources(
   StdoutReporter reporter,
 ) async {
   // final testPath = root.toFilePath();
-  container = ProviderContainer(overrides: [
-    analyzerClientProvider.overrideWithProvider(cliClientProvider),
+  container = ProviderContainer(retry: (_, _) => null, overrides: [
+    analyzerClientProvider.overrideWith((ref) => ref.watch(cliClientProvider)),
     cliDirectoryProvider.overrideWithValue(root),
     stdoutReportProvider.overrideWithValue(reporter),
   ]);

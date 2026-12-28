@@ -11,7 +11,7 @@ part 'messages.freezed.dart';
 part 'messages.g.dart';
 
 @freezed
-class SidecarMessage with _$SidecarMessage {
+sealed class SidecarMessage with _$SidecarMessage {
   const SidecarMessage._();
 
   const factory SidecarMessage.request({

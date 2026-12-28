@@ -22,6 +22,7 @@ Future<void> startSidecarPlugin(
   runZonedGuarded(
     () {
       final container = ProviderContainer(
+        retry: (_, _) => null,
         overrides: [
           analyzerPluginChannelProvider.overrideWithValue(channel),
         ],

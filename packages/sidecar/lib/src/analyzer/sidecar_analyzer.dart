@@ -25,8 +25,7 @@ class SidecarAnalyzer {
 
   CommunicationChannel get channel => _ref.read(communicationChannelProvider);
 
-  Stream<dynamic> get stream =>
-      _ref.read(communicationChannelStreamProvider.stream);
+  Stream<dynamic> get stream => channel.stream;
 
   OverlayResourceProvider get resourceProvider =>
       _ref.read(analyzerResourceProvider);
@@ -92,9 +91,9 @@ class SidecarAnalyzer {
       // scope = the entire package_config.json of the active package
       // final pubCache = Platform.environment['PUB_CACHE'];
       final activePackage = _ref.read(activePackageProvider).root;
-      _ref.read(workspaceScopeProvider.notifier).update((_) => [activePackage]);
+      _ref.read(workspaceScopeProvider.notifier).replace([activePackage]);
     } else {
-      _ref.read(workspaceScopeProvider.notifier).update((_) => roots);
+      _ref.read(workspaceScopeProvider.notifier).replace(roots);
     }
     final files = _ref.refresh(activeProjectScopedFilesProvider);
     await contentChanged(files);
@@ -102,7 +101,6 @@ class SidecarAnalyzer {
   }
 
   void _listenForConfigChanges() {
-    final resourceProvider = _ref.watch(analyzerResourceProvider);
     final activePackage = _ref.read(activePackageProvider).root;
     final sidecarYamlFile = resourceProvider
         .getFile(p.join(activePackage.toFilePath(), kSidecarYaml));
@@ -127,7 +125,7 @@ class SidecarAnalyzer {
   Future<void> contentChanged(Set<AnalyzedFile> files) async {
     final stamp = DateTime.now().millisecondsSinceEpoch;
 
-    _ref.read(eventQueueProvider.notifier).update((s) => [...s, stamp]);
+    _ref.read(eventQueueProvider.notifier).add(stamp);
     Future<void> handleContexts(List<AnalysisContext> contexts) async {
       for (final context in contexts) {
         final contextUri = context.contextRoot.root.toUri();
@@ -162,7 +160,7 @@ class SidecarAnalyzer {
 
     await handleContexts(_getLowPriorityContexts());
 
-    _ref.read(eventQueueProvider.notifier).update((s) => [...s]..remove(stamp));
+    _ref.read(eventQueueProvider.notifier).remove(stamp);
   }
 
   List<AnalysisContext> _getLowPriorityContexts() {

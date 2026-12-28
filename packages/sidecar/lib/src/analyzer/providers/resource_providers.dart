@@ -14,7 +14,6 @@ import '../../utils/byte_store_ext.dart';
 final analyzerResourceProvider = Provider<OverlayResourceProvider>(
   (ref) => OverlayResourceProvider(PhysicalResourceProvider.INSTANCE),
   name: 'analyzerResourceProvider',
-  dependencies: const [],
 );
 
 final fileSystemProvider =

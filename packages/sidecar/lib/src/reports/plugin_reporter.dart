@@ -48,7 +48,7 @@ class PluginReporter extends Reporter {
       final parentFolder = resourceProvider
           .getFolder(join(workspacePath, kDartTool, kLogsFolder, 'archive'));
       parentFolder.create();
-      final oldLogFile = parentFolder.getChildAssumingFile(
+      final oldLogFile = parentFolder.getFile(
           'log-${tryDate?.millisecondsSinceEpoch ?? const Uuid().v1()}.log');
       oldLogFile.writeAsStringSync(previousLogContent);
       latestLogFile.delete();

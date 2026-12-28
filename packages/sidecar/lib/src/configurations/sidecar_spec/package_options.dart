@@ -15,7 +15,7 @@ part 'package_options.freezed.dart';
 )
 
 /// Base class for Rule Package configurations within sidecar.yaml files.
-class PackageOptions with _$PackageOptions {
+sealed class PackageOptions with _$PackageOptions {
   /// Lint rule package configurations within sidecar.yaml files.
   const factory PackageOptions.lint({
     @JsonKey(toJson: globsToStrings, fromJson: globsFromStrings)

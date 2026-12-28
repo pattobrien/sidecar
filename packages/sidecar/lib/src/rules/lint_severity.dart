@@ -43,8 +43,6 @@ extension LintSeverityX on LintSeverity {
         return '${ansi.bold}${ansi.yellow}$name${ansi.none}';
       case LintSeverity.error:
         return '${ansi.bold}${ansi.red}$name${ansi.none}';
-      default:
-        throw UnimplementedError();
     }
   }
 }

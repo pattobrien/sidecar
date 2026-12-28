@@ -1,6 +1,4 @@
 import 'package:analyzer/dart/ast/ast.dart';
-import 'package:analyzer/dart/element/element.dart';
-import 'package:collection/collection.dart';
 import 'package:path/path.dart' as p;
 import 'package:sidecar/sidecar.dart';
 
@@ -35,11 +33,10 @@ class RuleIsNotAccessible extends LintRule {
     if (path == expectedPath) {
       // get all exported class names and save to variable declaredClasses
       final classes = unit.libraryElement.exportedLibraries
-          .map((e) => e.topLevelElements)
-          .expand((element) => element)
-          .whereType<ClassElement>();
+          .map((e) => e.classes)
+          .expand((element) => element);
 
-      declaredClasses = classes.map((e) => e.name).whereNotNull().toList();
+      declaredClasses = classes.map((e) => e.name).nonNulls.toList();
       declaredClasses = declaredClasses;
     }
   }
@@ -48,7 +45,7 @@ class RuleIsNotAccessible extends LintRule {
   void visitClassDeclaration(ClassDeclaration node) {
     if (!isSidecarRule(node)) return;
 
-    final className = node.name.lexeme;
+    final className = node.namePart.typeName.lexeme;
 
     // dont do anything if our declared classes have not been initiated yet
     // this is a bit hacky, but should work for most use cases
@@ -56,7 +53,7 @@ class RuleIsNotAccessible extends LintRule {
 
     if (declaredClasses!.any((clazz) => clazz == className)) return;
 
-    reportLint(node.name, message: message);
+    reportLint(node.namePart.typeName, message: message);
   }
 }
 

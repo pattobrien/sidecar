@@ -17,7 +17,7 @@ part 'sidecar_spec_base.freezed.dart';
   toJson: true,
   unionValueCase: FreezedUnionCase.none,
 )
-class SidecarSpec with _$SidecarSpec {
+abstract class SidecarSpec with _$SidecarSpec {
   const factory SidecarSpec({
     @JsonKey(toJson: globsToStrings, fromJson: globsFromStrings)
         List<Glob>? includes,

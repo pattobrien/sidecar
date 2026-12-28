@@ -6,12 +6,12 @@ part of 'analyzed_file.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$_AnalyzedFile _$$_AnalyzedFileFromJson(Map json) => _$_AnalyzedFile(
-      Uri.parse(json['fileUri'] as String),
-      contextRoot: Uri.parse(json['contextRoot'] as String),
-    );
+_AnalyzedFile _$AnalyzedFileFromJson(Map json) => _AnalyzedFile(
+  Uri.parse(json['fileUri'] as String),
+  contextRoot: Uri.parse(json['contextRoot'] as String),
+);
 
-Map<String, dynamic> _$$_AnalyzedFileToJson(_$_AnalyzedFile instance) =>
+Map<String, dynamic> _$AnalyzedFileToJson(_AnalyzedFile instance) =>
     <String, dynamic>{
       'fileUri': instance.fileUri.toString(),
       'contextRoot': instance.contextRoot.toString(),

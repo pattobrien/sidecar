@@ -14,7 +14,7 @@ part 'rule_options.freezed.dart';
   toJson: true,
   // unionValueCase: FreezedUnionCase.none,
 )
-class RuleOptions with _$RuleOptions {
+sealed class RuleOptions with _$RuleOptions {
   /// Lint rule configurations that are set within sidecar.yaml files.
   const factory RuleOptions.lint({
     @JsonKey(toJson: globsToStrings, fromJson: globsFromStrings)

@@ -16,8 +16,8 @@ Future<void> startSidecarCli(
   bool isStrictMode = false,
 }) async {
   final isDebug = args.any((arg) => arg == 'debug' || arg == '--debug');
-  final container = ProviderContainer(overrides: [
-    analyzerClientProvider.overrideWithProvider(cliClientProvider),
+  final container = ProviderContainer(retry: (_, _) => null, overrides: [
+    analyzerClientProvider.overrideWith((ref) => ref.watch(cliClientProvider)),
   ]);
   await runZonedGuarded<Future<void>>(
     () async {

@@ -15,7 +15,7 @@ extension LintSeverityPluginX on LintSeverity {
   }
 }
 
-extension AnalysisErrorSeverityX on ErrorSeverity {
+extension AnalysisErrorSeverityX on DiagnosticSeverity {
   LintSeverity toSidecarSeverity() {
     switch (name) {
       case 'INFO':

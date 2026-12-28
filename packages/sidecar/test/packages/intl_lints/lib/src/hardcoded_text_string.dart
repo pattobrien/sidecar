@@ -22,7 +22,7 @@ class HardcodedTextString extends LintRule {
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
     if (textType.isAssignableFromType(node.staticType)) {
       final textBody = node.argumentList.arguments
-          .firstWhere((arg) => arg is! NamedExpression);
+          .firstWhere((arg) => arg is! NamedArgument);
       if (textBody is SimpleStringLiteral || textBody is SimpleIdentifier) {
         reportLint(textBody, message: _message, correction: _correction);
       }

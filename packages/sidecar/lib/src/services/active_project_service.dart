@@ -18,6 +18,7 @@ import '../protocol/constants/constants.dart';
 import '../protocol/protocol.dart';
 import '../server/server_providers.dart';
 import '../utils/get_sdk.dart';
+import '../utils/package_config_file.dart';
 import '../utils/uri_ext.dart';
 import '../utils/utils.dart';
 
@@ -35,7 +36,7 @@ class ActiveProjectService {
   ) {
     return collection.contexts
         .map(getActivePackageFromContext)
-        .whereNotNull()
+        .nonNulls
         .map((e) => e.copyWith(
             workspaceScope: collection.contexts
                 .map((e) => e.contextRoot.root.toUri())
@@ -92,11 +93,7 @@ class ActiveProjectService {
   }
 
   PackageConfig getPackageConfig(Uri root) {
-    final uri =
-        Uri.file(p.join(root.toFilePath(), kDartTool, kPackageConfigJson));
-    final path = uri.toFilePath();
-    final file = resourceProvider.getFile(path);
-    assert(file.exists, 'config file does not exist at path $uri');
+    final file = findPackageConfigFile(root, resourceProvider);
     final contents = file.readAsStringSync();
     final json = jsonDecode(contents) as Map<String, dynamic>;
     return PackageConfig.parseJson(json, file.toUri());
@@ -105,7 +102,7 @@ class ActiveProjectService {
   List<RulePackageConfiguration> getSidecarDependencies(PackageConfig config) {
     return config.packages
         .map((package) => parseLintPackage(package.name, package.root))
-        .whereNotNull()
+        .nonNulls
         .toList();
   }
 
@@ -147,7 +144,4 @@ final activeProjectServiceProvider = Provider(
     return ActiveProjectService(resourceProvider: resourceProvider);
   },
   name: 'activeProjectServiceNewProvider',
-  dependencies: [
-    serverResourceProvider,
-  ],
 );

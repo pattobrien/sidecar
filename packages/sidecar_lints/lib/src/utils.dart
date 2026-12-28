@@ -17,10 +17,17 @@ Set<String> getVisitMethodNames(Expression expression) {
   return {};
 }
 
+extension ClassDeclarationMethods on ClassDeclaration {
+  Iterable<MethodDeclaration> get methods => switch (body) {
+        BlockClassBody(:final members) => members.whereType(),
+        EmptyClassBody() => const [],
+      };
+}
+
 bool isSidecarRule(ClassDeclaration node) {
-  final superclassName = node.extendsClause?.superclass.name.name;
+  final superclassName = node.extendsClause?.superclass.name.lexeme;
   final superclassUri =
-      node.extendsClause?.superclass.type?.element?.librarySource?.uri;
+      node.extendsClause?.superclass.type?.element?.library?.uri;
   final isFromSidecarPackage = superclassUri?.path.contains('sidecar') ?? false;
   return (superclassName == 'LintRule' ||
           superclassName == 'DataRule' ||

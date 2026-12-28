@@ -1,8 +1,6 @@
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/element/element.dart';
-import 'package:analyzer/dart/element/type.dart';
 import 'package:collection/collection.dart';
-import 'package:pubspec/pubspec.dart';
 import 'package:recase/recase.dart';
 import 'package:sidecar/sidecar.dart';
 import 'package:yaml/yaml.dart';
@@ -33,32 +31,30 @@ class RuleNotDeclared extends LintRule with QuickFix {
     if (!isSidecarRule(node)) return;
     final context = unit.session.analysisContext;
     final pubspecContents = context.contextRoot.root
-        .getChildAssumingFile('pubspec.yaml')
+        .getFile('pubspec.yaml')
         .readAsStringSync();
 
-    final pubspec = PubSpec.fromYamlString(pubspecContents);
-    final packageName = pubspec.name;
+    final packageName = _loadPubspec(pubspecContents)?['name'];
     final lints = getDeclaredLints(pubspecContents);
-    final snakeCaseName = ReCase(node.name.lexeme).snakeCase;
+    final snakeCaseName = ReCase(node.namePart.typeName.lexeme).snakeCase;
     if (!lints.contains(snakeCaseName)) {
-      reportLint(node.name, message: _message);
+      reportLint(node.namePart.typeName, message: _message);
     }
 
-    final code = node.members
-        .whereType<MethodDeclaration>()
-        .firstWhere((element) => element.name.lexeme == 'code');
+    final code =
+        node.methods.firstWhere((element) => element.name.lexeme == 'code');
 
     final lintCode = code.body.childEntities.firstWhereOrNull((element) {
       if (element is! InstanceCreationExpression) return false;
-      return element.staticType?.name == 'LintCode';
+      return element.staticType?.element?.name == 'LintCode';
     }) as InstanceCreationExpression?;
 
     final codeArguments = lintCode?.argumentList.arguments;
-    final id = codeArguments?.firstWhereOrNull((e) => e is! NamedExpression);
+    final id = codeArguments?.whereType<Expression>().firstOrNull;
     final package = codeArguments
-        ?.whereType<NamedExpression>()
-        .firstWhereOrNull((e) => e.name.label.name == 'package')
-        ?.expression;
+        ?.whereType<NamedArgument>()
+        .firstWhereOrNull((e) => e.name.lexeme == 'package')
+        ?.argumentExpression;
 
     final idValueFromNode = getStringValue(id);
     if (snakeCaseName != idValueFromNode && id != null) {
@@ -74,7 +70,7 @@ class RuleNotDeclared extends LintRule with QuickFix {
 
 String? getStringValue(Expression? node) {
   if (node is SimpleIdentifier) {
-    final element = node.staticElement;
+    final element = node.element;
     if (element is PropertyAccessorElement) {
       final variable = element.variable;
       final object = variable.computeConstantValue();
@@ -87,18 +83,21 @@ String? getStringValue(Expression? node) {
   return null;
 }
 
-Set<String> getDeclaredLints(String pubspecContents) {
-  final pubspec = PubSpec.fromYamlString(pubspecContents);
-  final unparsedYaml = pubspec.unParsedYaml;
-  final dynamic lints = unparsedYaml?['sidecar']['lints'];
-  if (lints is! YamlList?) return {};
-  return lints?.value.map((dynamic e) => e.toString()).toSet() ?? {};
+Set<String> getDeclaredLints(String pubspecContents) =>
+    _getDeclaredRules(pubspecContents, 'lints');
+
+Set<String> getDeclaredAssists(String pubspecContents) =>
+    _getDeclaredRules(pubspecContents, 'assists');
+
+Set<String> _getDeclaredRules(String pubspecContents, String kind) {
+  final sidecar = _loadPubspec(pubspecContents)?['sidecar'];
+  if (sidecar is! YamlMap) return {};
+  final rules = sidecar[kind];
+  if (rules is! YamlList) return {};
+  return rules.map((rule) => rule.toString()).toSet();
 }
 
-Set<String> getDeclaredAssists(String pubspecContents) {
-  final pubspec = PubSpec.fromYamlString(pubspecContents);
-  final unparsedYaml = pubspec.unParsedYaml;
-  final dynamic assists = unparsedYaml?['sidecar']['assists'];
-  if (assists is! YamlList?) return {};
-  return assists?.value.map((dynamic e) => e.toString()).toSet() ?? {};
+YamlMap? _loadPubspec(String pubspecContents) {
+  final pubspec = loadYaml(pubspecContents);
+  return pubspec is YamlMap ? pubspec : null;
 }

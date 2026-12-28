@@ -10,14 +10,14 @@ part 'log_record.freezed.dart';
 part 'log_record.g.dart';
 
 @freezed
-class LogRecord with _$LogRecord {
+sealed class LogRecord with _$LogRecord {
   const factory LogRecord.simple(
     String message,
     DateTime timestamp, {
     required LogSeverity severity,
     @JsonKey(toJson: stackToStringNullable, fromJson: stringToStackNullable, includeIfNull: false)
         StackTrace? stackTrace,
-  }) = _LogRecord;
+  }) = SimpleLogRecord;
 
   const factory LogRecord.fromAnalyzer(
     String message,

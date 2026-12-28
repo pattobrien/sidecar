@@ -5,11 +5,11 @@ import 'package:path/path.dart' as p;
 
 import '../services/active_project_service.dart';
 
-String getDartSdkPathForPackage(Uri root, ResourceProvider resourceProvider) {
+String? getDartSdkPathForPackage(Uri root, ResourceProvider resourceProvider) {
   final flutterSdk = getFlutterSdkForPackage(root, resourceProvider);
-  if (flutterSdk == null) return util.getSdkPath();
+  if (flutterSdk == null) return util.sdkPath;
   final dartSdkUri = flutterSdk
-      .getChildAssumingFolder(p.context.join('bin', 'cache', 'dart-sdk'));
+      .getFolder(p.context.join('bin', 'cache', 'dart-sdk'));
   return dartSdkUri.path;
 }
 

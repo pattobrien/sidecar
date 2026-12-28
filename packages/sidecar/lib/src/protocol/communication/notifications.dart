@@ -6,7 +6,7 @@ part 'notifications.freezed.dart';
 part 'notifications.g.dart';
 
 @freezed
-class SidecarNotification with _$SidecarNotification {
+sealed class SidecarNotification with _$SidecarNotification {
   const SidecarNotification._();
   const factory SidecarNotification.initComplete() = InitCompleteNotification;
 

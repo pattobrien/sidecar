@@ -69,7 +69,7 @@ class CliClient extends AnalyzerClient {
       // throw StateError('invalid Sidecar directory');
       return;
     }
-    _ref.read(runnerActiveContextProvider.notifier).state = [activeContext];
+    _ref.read(runnerActiveContextProvider.notifier).replace([activeContext]);
 
     final subscription = runner.lints.listen(reporter.handleLintNotification);
     _subscriptions.add(subscription);

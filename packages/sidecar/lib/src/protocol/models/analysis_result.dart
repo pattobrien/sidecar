@@ -11,7 +11,7 @@ part 'analysis_result.g.dart';
 
 @immutable
 @freezed
-class AnalysisResult with _$AnalysisResult {
+sealed class AnalysisResult with _$AnalysisResult {
   @Implements<Comparable<AnalysisResult>>()
   const factory AnalysisResult.lint({
     required RuleCode code,
@@ -21,7 +21,8 @@ class AnalysisResult with _$AnalysisResult {
     required String message,
     required LintSeverity severity,
     String? correction,
-    @JsonKey(ignore: true) EditsComputer? editsComputer,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    EditsComputer? editsComputer,
   }) = LintResult;
 
   @Implements<Comparable<AnalysisResult>>()
@@ -51,7 +52,8 @@ class AnalysisResult with _$AnalysisResult {
     @Assert('span.sourceUrl != null')
     @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
         required SourceSpan span,
-    @JsonKey(ignore: true) EditsComputer? editsComputer,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    EditsComputer? editsComputer,
   }) = AssistResult;
 
   const factory AnalysisResult.assistWithEdits({
@@ -67,7 +69,7 @@ class AnalysisResult with _$AnalysisResult {
       _$AnalysisResultFromJson(json);
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return map(
       lint: (value) {
         return identical(this, other) ||

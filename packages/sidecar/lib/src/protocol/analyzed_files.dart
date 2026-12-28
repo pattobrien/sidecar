@@ -10,7 +10,7 @@ class AnalyzedFiles extends UnmodifiableSetView<AnalyzedFile> {
   final Set<AnalyzedFile> _source;
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other is AnalyzedFiles &&
             const SetEquality<AnalyzedFile>().equals(other._source, _source));

@@ -22,7 +22,7 @@ import 'rules.dart';
 /// Base for all Sidecar Rules.
 abstract class Rule extends SimpleAstVisitor<void> with BaseRule {
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other is BaseRule &&
             const DeepCollectionEquality().equals(other.code, code));
@@ -122,7 +122,7 @@ mixin BaseRule {
   }
 
   @override
-  bool operator ==(dynamic other) =>
+  bool operator ==(Object other) =>
       identical(this, other) ||
       (other is BaseRule &&
           const DeepCollectionEquality().equals(other.code, code));
