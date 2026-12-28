@@ -10,11 +10,13 @@ export function trimSnippet(snippet: string): string {
   const startAtIndex = snippet.indexOf(START_AT);
   if (startAtIndex < 0) return snippet;
 
-  let endAtIndex = snippet.indexOf(END_AT);
-  if (endAtIndex < 0) endAtIndex = undefined;
+  const endAtIndex = snippet.indexOf(END_AT);
 
   snippet = snippet
-    .substring(startAtIndex + START_AT.length, endAtIndex)
+    .substring(
+      startAtIndex + START_AT.length,
+      endAtIndex < 0 ? undefined : endAtIndex
+    )
     .trim();
 
   return snippet.replace(

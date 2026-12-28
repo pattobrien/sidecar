@@ -1,0 +1,38 @@
+name: Website
+
+on:
+  pull_request:
+    paths:
+      - "website/**"
+      - "examples/**"
+      - ".github/workflows/website.yml"
+  push:
+    branches:
+      - master
+    paths:
+      - "website/**"
+      - "examples/**"
+      - ".github/workflows/website.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: website/sidecar
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: pnpm/setup@v3.2.0
+        with:
+          working-directory: website/sidecar
+          runtime: node@lts
+          cache: true
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Build
+        run: pnpm run build
