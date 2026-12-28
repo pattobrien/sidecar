@@ -9,7 +9,10 @@ class CustomDesignSystem {
 
 final myBrandTheme = ThemeData(
   primaryColor: CustomDesignSystem.primary,
-  accentColor: Colors.red,
+  colorScheme: ColorScheme.fromSwatch(
+    primarySwatch: Colors.blue,
+    accentColor: Colors.red,
+  ),
 );
 
 /// Design system values to use for EdgeInsets

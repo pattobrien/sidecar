@@ -75,6 +75,8 @@ class MyNewPage extends StatelessWidget {
   }
 }
 
-final myTextControllerProvider = ChangeNotifierProvider((ref) {
-  return TextEditingController();
+final myTextControllerProvider = Provider((ref) {
+  final controller = TextEditingController();
+  ref.onDispose(controller.dispose);
+  return controller;
 });

@@ -21,14 +21,14 @@ Future<void> startAnalyzer(
 }) async {
   final root = Uri.file(args.first);
   final channel = CommunicationChannel(sendPort);
-  final container = ProviderContainer(overrides: [
+  final container = ProviderContainer(retry: (_, _) => null, overrides: [
     activeTargetRootProvider.overrideWithValue(root),
     communicationChannelProvider.overrideWithValue(channel),
     ruleConstructorProvider.overrideWithValue(constructors),
     loggerProvider.overrideWith((ref) {
       final logger = Logger('sidecar-analyzer');
       final callback = logger.initialize(root, constructors);
-      ref.onCancel(callback);
+      ref.onDispose(callback);
       return logger;
     }),
   ]);

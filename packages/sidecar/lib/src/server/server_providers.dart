@@ -9,11 +9,18 @@ import 'sidecar_server.dart';
 final serverResourceProvider = Provider<ResourceProvider>(
   (ref) => PhysicalResourceProvider.INSTANCE,
   name: 'middlemanResourceProvider',
-  dependencies: const [],
 );
 
 final runnerActiveContextProvider =
-    StateProvider<List<ActivePackage>>((ref) => []);
+    NotifierProvider<RunnerActiveContexts, List<ActivePackage>>(
+        RunnerActiveContexts.new);
+
+class RunnerActiveContexts extends Notifier<List<ActivePackage>> {
+  @override
+  List<ActivePackage> build() => [];
+
+  void replace(List<ActivePackage> packages) => state = packages;
+}
 
 final runnersProvider = Provider<List<SidecarServer>>((ref) {
   final activePrimaryContexts = ref.watch(runnerActiveContextProvider);
@@ -26,5 +33,4 @@ final runnersProvider = Provider<List<SidecarServer>>((ref) {
 final analyzerPluginChannelProvider = Provider<PluginCommunicationChannel>(
   (ref) => throw UnimplementedError(),
   name: 'analyzerPluginChannelProvider',
-  dependencies: const [],
 );

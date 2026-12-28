@@ -11,7 +11,7 @@ class CommunicationChannel {
 
   void initialize() => _sendPort.send(_receivePort.sendPort);
 
-  Stream<dynamic> get stream => _receivePort.asBroadcastStream();
+  late final Stream<dynamic> stream = _receivePort.asBroadcastStream();
 
   void sendMessage(SidecarMessage message) {
     _sendPort.send(message.toEncodedJson());
@@ -37,6 +37,3 @@ class CommunicationChannel {
 
 final communicationChannelProvider =
     Provider<CommunicationChannel>((ref) => throw UnimplementedError());
-
-final communicationChannelStreamProvider = StreamProvider<dynamic>(
-    (ref) => ref.watch(communicationChannelProvider).stream);

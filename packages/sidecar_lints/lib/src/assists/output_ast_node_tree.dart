@@ -27,7 +27,7 @@ class OutputAstNodeTree extends AssistRule {
 
   @override
   void visitSimpleStringLiteral(StringLiteral node) {
-    reportAssistForNode(
+    reportAssist(
       node,
       editsComputer: () => nodeChangeComputer(node),
     );

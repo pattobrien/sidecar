@@ -6,15 +6,15 @@ part of 'source_file_edit.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$_SourceFileEdit _$$_SourceFileEditFromJson(Map json) => _$_SourceFileEdit(
-      file: Uri.parse(json['file'] as String),
-      edits: (json['edits'] as List<dynamic>)
-          .map((e) => SourceEdit.fromJson(Map<String, dynamic>.from(e as Map)))
-          .toList(),
-      fileStamp: DateTime.parse(json['fileStamp'] as String),
-    );
+_SourceFileEdit _$SourceFileEditFromJson(Map json) => _SourceFileEdit(
+  file: Uri.parse(json['file'] as String),
+  edits: (json['edits'] as List<dynamic>)
+      .map((e) => SourceEdit.fromJson(Map<String, dynamic>.from(e as Map)))
+      .toList(),
+  fileStamp: DateTime.parse(json['fileStamp'] as String),
+);
 
-Map<String, dynamic> _$$_SourceFileEditToJson(_$_SourceFileEdit instance) =>
+Map<String, dynamic> _$SourceFileEditToJson(_SourceFileEdit instance) =>
     <String, dynamic>{
       'file': instance.file.toString(),
       'edits': instance.edits.map((e) => e.toJson()).toList(),

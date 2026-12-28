@@ -26,7 +26,8 @@ class SidecarServer {
 
   final Ref _ref;
 
-  final ProviderContainer _runnerContainer = ProviderContainer();
+  final ProviderContainer _runnerContainer =
+      ProviderContainer(retry: (_, _) => null);
 
   final ActivePackage activePackage;
 
@@ -52,7 +53,7 @@ class SidecarServer {
                 (pkg) => pkg.root == context.contextRoot.root.toUri(),
               ))
           .toList();
-      _runnerContainer.read(_runnerContextsProvider.notifier).state = contexts;
+      _runnerContainer.read(_runnerContextsProvider.notifier).replace(contexts);
     } else {
       final contexts = AnalysisContextCollectionImpl(
           includedPaths: roots.map((e) => e.pathNoTrailingSlash).toList(),
@@ -63,8 +64,9 @@ class SidecarServer {
       //           return isMatch;
       //         }))
       //     .toList();
-      _runnerContainer.read(_runnerContextsProvider.notifier).state =
-          contexts.contexts;
+      _runnerContainer
+          .read(_runnerContextsProvider.notifier)
+          .replace(contexts.contexts);
     }
   }
 
@@ -74,16 +76,23 @@ class SidecarServer {
   late final SendPort sendPort;
 
   final _controller = StreamController<Object>();
-  Stream<Object> get _stream => _controller.stream;
 
-  Stream<ResponseMessage> get _responses =>
-      _ref.read(_analyzerResponseStreamProvider(this).stream);
+  late final Stream<SidecarMessage> _messages = _controller.stream
+      .where((event) => event is Map<String, dynamic>)
+      .map((event) => SidecarMessage.fromJson(event as Map<String, dynamic>))
+      .asBroadcastStream();
 
-  Stream<SidecarNotification> get notifications =>
-      _ref.read(_analyzerNotificationStreamProvider(this).stream);
+  Stream<ResponseMessage> get _responses => _messages
+      .where((message) => message is ResponseMessage)
+      .map((message) => message as ResponseMessage);
 
-  Stream<LogRecord> get logs =>
-      _ref.read(_analyzerLogStreamProvider(this).stream);
+  Stream<SidecarNotification> get notifications => _messages
+      .where((message) => message is NotificationMessage)
+      .map((message) => (message as NotificationMessage).notification);
+
+  Stream<LogRecord> get logs => _messages
+      .where((message) => message is LogMessage)
+      .map((message) => (message as LogMessage).record);
 
   Stream<LintNotification> get lints => notifications
       .where((e) => e is LintNotification)
@@ -106,12 +115,15 @@ class SidecarServer {
 
     isolateBuilder.setupEntrypointFiles(packageRoot, pluginRoot!, deps);
 
+    final initComplete =
+        notifications.firstWhere((e) => e is InitCompleteNotification);
+
     await analyzerIsolateStarter(
         resourceProvider: resourceProvider,
         sendPort: receivePort.sendPort,
         root: activePackage.root);
 
-    await notifications.firstWhere((e) => e is InitCompleteNotification);
+    await initComplete;
   }
 
   void _initStream() {
@@ -147,18 +159,16 @@ class SidecarServer {
   }
 }
 
-final analyzerStreamProvider = StreamProvider.family<Object, SidecarServer>(
-  (ref, runner) async* {
-    final stream = runner._stream;
-    await for (final event in stream) {
-      yield event;
-    }
-  },
-  name: 'serverChannelStreamProvider',
-);
-
 final _runnerContextsProvider =
-    StateProvider<List<AnalysisContext>>((ref) => []);
+    NotifierProvider<_RunnerContexts, List<AnalysisContext>>(
+        _RunnerContexts.new);
+
+class _RunnerContexts extends Notifier<List<AnalysisContext>> {
+  @override
+  List<AnalysisContext> build() => [];
+
+  void replace(List<AnalysisContext> contexts) => state = contexts;
+}
 
 final _fileForPathProvider =
     Provider.family<AnalyzedFile?, String>((ref, path) {
@@ -173,41 +183,4 @@ final _contextForFileProvider = Provider.family<AnalysisContext?, AnalyzedFile>(
     final contexts = ref.watch(_runnerContextsProvider);
     return contexts.contextForRoot(file.contextRoot);
   },
-);
-
-final _analyzerMessageStreamProvider =
-    StreamProvider.family<SidecarMessage, SidecarServer>((ref, runner) {
-  final stream = ref.watch(analyzerStreamProvider(runner).stream);
-  return stream.where((event) => event is Map<String, dynamic>).map((event) {
-    final map = event as Map<String, dynamic>;
-    return SidecarMessage.fromJson(map);
-  });
-});
-
-final _analyzerNotificationStreamProvider =
-    StreamProvider.family<SidecarNotification, SidecarServer>(
-  (ref, runner) => ref
-      .watch(_analyzerMessageStreamProvider(runner).stream)
-      .map((event) => event)
-      .where((event) => event is NotificationMessage)
-      .map((event) => (event as NotificationMessage).notification),
-  name: 'analyzerNotificationStreamProvider',
-);
-
-final _analyzerLogStreamProvider =
-    StreamProvider.family<LogRecord, SidecarServer>(
-  (ref, runner) => ref
-      .watch(_analyzerMessageStreamProvider(runner).stream)
-      .where((event) => event is LogMessage)
-      .map((event) => (event as LogMessage).record),
-  name: 'analyzerLogStreamProvider',
-);
-
-final _analyzerResponseStreamProvider =
-    StreamProvider.family<ResponseMessage, SidecarServer>(
-  (ref, runner) => ref
-      .watch(_analyzerMessageStreamProvider(runner).stream)
-      .where((event) => event is ResponseMessage)
-      .map((event) => event as ResponseMessage),
-  name: 'analyzerResponseStreamProvider',
 );

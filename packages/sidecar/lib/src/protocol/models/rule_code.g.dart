@@ -6,74 +6,45 @@ part of 'rule_code.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$LintCode _$$LintCodeFromJson(Map json) => _$LintCode(
-      json['id'] as String,
-      package: json['package'] as String,
-      url: json['url'] as String?,
-      $type: json['runtimeType'] as String?,
-    );
+LintCode _$LintCodeFromJson(Map json) => LintCode(
+  json['id'] as String,
+  package: json['package'] as String,
+  url: json['url'] as String?,
+  $type: json['runtimeType'] as String?,
+);
 
-Map<String, dynamic> _$$LintCodeToJson(_$LintCode instance) {
-  final val = <String, dynamic>{
-    'id': instance.id,
-    'package': instance.package,
-  };
+Map<String, dynamic> _$LintCodeToJson(LintCode instance) => <String, dynamic>{
+  'id': instance.id,
+  'package': instance.package,
+  'url': ?instance.url,
+  'runtimeType': instance.$type,
+};
 
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
+AssistCode _$AssistCodeFromJson(Map json) => AssistCode(
+  json['id'] as String,
+  package: json['package'] as String,
+  url: json['url'] as String?,
+  $type: json['runtimeType'] as String?,
+);
 
-  writeNotNull('url', instance.url);
-  val['runtimeType'] = instance.$type;
-  return val;
-}
+Map<String, dynamic> _$AssistCodeToJson(AssistCode instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'package': instance.package,
+      'url': ?instance.url,
+      'runtimeType': instance.$type,
+    };
 
-_$AssistCode _$$AssistCodeFromJson(Map json) => _$AssistCode(
-      json['id'] as String,
-      package: json['package'] as String,
-      url: json['url'] as String?,
-      $type: json['runtimeType'] as String?,
-    );
+DataCode _$DataCodeFromJson(Map json) => DataCode(
+  json['id'] as String,
+  package: json['package'] as String,
+  url: json['url'] as String?,
+  $type: json['runtimeType'] as String?,
+);
 
-Map<String, dynamic> _$$AssistCodeToJson(_$AssistCode instance) {
-  final val = <String, dynamic>{
-    'id': instance.id,
-    'package': instance.package,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('url', instance.url);
-  val['runtimeType'] = instance.$type;
-  return val;
-}
-
-_$DataCode _$$DataCodeFromJson(Map json) => _$DataCode(
-      json['id'] as String,
-      package: json['package'] as String,
-      url: json['url'] as String?,
-      $type: json['runtimeType'] as String?,
-    );
-
-Map<String, dynamic> _$$DataCodeToJson(_$DataCode instance) {
-  final val = <String, dynamic>{
-    'id': instance.id,
-    'package': instance.package,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('url', instance.url);
-  val['runtimeType'] = instance.$type;
-  return val;
-}
+Map<String, dynamic> _$DataCodeToJson(DataCode instance) => <String, dynamic>{
+  'id': instance.id,
+  'package': instance.package,
+  'url': ?instance.url,
+  'runtimeType': instance.$type,
+};

@@ -6,7 +6,7 @@ part 'edit_result.freezed.dart';
 part 'edit_result.g.dart';
 
 @freezed
-class EditResult with _$EditResult {
+abstract class EditResult with _$EditResult {
   const factory EditResult({
     /// User facing message about the edit
     required String message,

@@ -22,8 +22,8 @@ abstract class SidecarContext {
   /// Return the package_config.json from which this context was created.
   // PackageConfig get packageConfig;
 
-  /// The analysis options used to control the way the code is analyzed.
-  AnalysisOptions get analysisOptions;
+  /// The analysis options used to control the way the given [file] is analyzed.
+  AnalysisOptions getAnalysisOptionsForFile(File file);
 
   /// Return the currently active analysis session.
   AnalysisSession get currentSession;

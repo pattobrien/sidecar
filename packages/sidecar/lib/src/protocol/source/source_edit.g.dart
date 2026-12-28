@@ -6,13 +6,14 @@ part of 'source_edit.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$_SourceEdit _$$_SourceEditFromJson(Map json) => _$_SourceEdit(
-      originalSourceSpan: sourceSpanFromJson(
-          json['originalSourceSpan'] as Map<String, dynamic>),
-      replacement: json['replacement'] as String,
-    );
+_SourceEdit _$SourceEditFromJson(Map json) => _SourceEdit(
+  originalSourceSpan: sourceSpanFromJson(
+    json['originalSourceSpan'] as Map<String, dynamic>,
+  ),
+  replacement: json['replacement'] as String,
+);
 
-Map<String, dynamic> _$$_SourceEditToJson(_$_SourceEdit instance) =>
+Map<String, dynamic> _$SourceEditToJson(_SourceEdit instance) =>
     <String, dynamic>{
       'originalSourceSpan': sourceSpanToJson(instance.originalSourceSpan),
       'replacement': instance.replacement,

@@ -6,23 +6,15 @@ part of 'rule_options.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-Map<String, dynamic> _$$LintOptionsToJson(_$LintOptions instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('includes', globsToStrings(instance.includes));
-  writeNotNull('excludes', globsToStrings(instance.excludes));
-  writeNotNull('enabled', instance.enabled);
-  writeNotNull('configuration', instance.configuration);
-  writeNotNull('severity', _$LintSeverityEnumMap[instance.severity]);
-  val[''] = instance.$type;
-  return val;
-}
+Map<String, dynamic> _$LintOptionsToJson(LintOptions instance) =>
+    <String, dynamic>{
+      'includes': ?globsToStrings(instance.includes),
+      'excludes': ?globsToStrings(instance.excludes),
+      'enabled': ?instance.enabled,
+      'configuration': ?instance.configuration,
+      'severity': ?_$LintSeverityEnumMap[instance.severity],
+      '': instance.$type,
+    };
 
 const _$LintSeverityEnumMap = {
   LintSeverity.info: 'info',
@@ -30,19 +22,11 @@ const _$LintSeverityEnumMap = {
   LintSeverity.error: 'error',
 };
 
-Map<String, dynamic> _$$AssistOptionsToJson(_$AssistOptions instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('includes', globsToStrings(instance.includes));
-  writeNotNull('excludes', globsToStrings(instance.excludes));
-  writeNotNull('enabled', instance.enabled);
-  writeNotNull('configuration', instance.configuration);
-  val[''] = instance.$type;
-  return val;
-}
+Map<String, dynamic> _$AssistOptionsToJson(AssistOptions instance) =>
+    <String, dynamic>{
+      'includes': ?globsToStrings(instance.includes),
+      'excludes': ?globsToStrings(instance.excludes),
+      'enabled': ?instance.enabled,
+      'configuration': ?instance.configuration,
+      '': instance.$type,
+    };

@@ -10,7 +10,6 @@ import 'package:path/path.dart' as p;
 import 'package:riverpod/riverpod.dart';
 import 'package:source_span/source_span.dart';
 
-import '../protocol/constants/constants.dart';
 import 'syntactix_entity_utilities.dart';
 
 class AnalysisContextUtilities {
@@ -32,7 +31,7 @@ class AnalysisContextUtilities {
     for (final filePath in filesToVisit) {
       final unit = await session.getResolvedUnit(filePath);
       if (unit is ResolvedUnitResult) {
-        unit.unit.accept(visitor);
+        unit.unit.accept2(visitor);
         final unfilteredMatches = visitor.references;
         // final x = ElementLocator();
         final nodeMatches = unfilteredMatches

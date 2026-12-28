@@ -17,7 +17,7 @@ class OutputSourceSpan extends AssistRule {
 
   @override
   void visitNode(AstNode node) {
-    reportAssistForNode(
+    reportAssist(
       node,
       editsComputer: () async {
         final changeBuilder = ChangeBuilder(session: unit.session);

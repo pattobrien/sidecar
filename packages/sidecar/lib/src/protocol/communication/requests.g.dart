@@ -6,50 +6,37 @@ part of 'requests.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$SetContextCollectionRequest _$$SetContextCollectionRequestFromJson(
-        Map json) =>
-    _$SetContextCollectionRequest(
+SetContextCollectionRequest _$SetContextCollectionRequestFromJson(Map json) =>
+    SetContextCollectionRequest(
       (json['roots'] as List<dynamic>?)
           ?.map((e) => Uri.parse(e as String))
           .toList(),
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$SetContextCollectionRequestToJson(
-    _$SetContextCollectionRequest instance) {
-  final val = <String, dynamic>{};
+Map<String, dynamic> _$SetContextCollectionRequestToJson(
+  SetContextCollectionRequest instance,
+) => <String, dynamic>{
+  'roots': ?instance.roots?.map((e) => e.toString()).toList(),
+  'runtimeType': instance.$type,
+};
 
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
+LintRequest _$LintRequestFromJson(Map json) => LintRequest(
+  (json['files'] as List<dynamic>).map((e) => e as String).toList(),
+  $type: json['runtimeType'] as String?,
+);
 
-  writeNotNull('roots', instance.roots?.map((e) => e.toString()).toList());
-  val['runtimeType'] = instance.$type;
-  return val;
-}
+Map<String, dynamic> _$LintRequestToJson(LintRequest instance) =>
+    <String, dynamic>{'files': instance.files, 'runtimeType': instance.$type};
 
-_$LintRequest _$$LintRequestFromJson(Map json) => _$LintRequest(
-      (json['files'] as List<dynamic>).map((e) => e as String).toList(),
-      $type: json['runtimeType'] as String?,
-    );
+AssistRequest _$AssistRequestFromJson(Map json) => AssistRequest(
+  file: AnalyzedFile.fromJson(Map<String, dynamic>.from(json['file'] as Map)),
+  offset: (json['offset'] as num).toInt(),
+  length: (json['length'] as num).toInt(),
+  $type: json['runtimeType'] as String?,
+);
 
-Map<String, dynamic> _$$LintRequestToJson(_$LintRequest instance) =>
-    <String, dynamic>{
-      'files': instance.files,
-      'runtimeType': instance.$type,
-    };
-
-_$AssistRequest _$$AssistRequestFromJson(Map json) => _$AssistRequest(
-      file:
-          AnalyzedFile.fromJson(Map<String, dynamic>.from(json['file'] as Map)),
-      offset: json['offset'] as int,
-      length: json['length'] as int,
-      $type: json['runtimeType'] as String?,
-    );
-
-Map<String, dynamic> _$$AssistRequestToJson(_$AssistRequest instance) =>
+Map<String, dynamic> _$AssistRequestToJson(AssistRequest instance) =>
     <String, dynamic>{
       'file': instance.file.toJson(),
       'offset': instance.offset,
@@ -57,47 +44,45 @@ Map<String, dynamic> _$$AssistRequestToJson(_$AssistRequest instance) =>
       'runtimeType': instance.$type,
     };
 
-_$QuickFixRequest _$$QuickFixRequestFromJson(Map json) => _$QuickFixRequest(
-      file:
-          AnalyzedFile.fromJson(Map<String, dynamic>.from(json['file'] as Map)),
-      offset: json['offset'] as int,
-      $type: json['runtimeType'] as String?,
-    );
+QuickFixRequest _$QuickFixRequestFromJson(Map json) => QuickFixRequest(
+  file: AnalyzedFile.fromJson(Map<String, dynamic>.from(json['file'] as Map)),
+  offset: (json['offset'] as num).toInt(),
+  $type: json['runtimeType'] as String?,
+);
 
-Map<String, dynamic> _$$QuickFixRequestToJson(_$QuickFixRequest instance) =>
+Map<String, dynamic> _$QuickFixRequestToJson(QuickFixRequest instance) =>
     <String, dynamic>{
       'file': instance.file.toJson(),
       'offset': instance.offset,
       'runtimeType': instance.$type,
     };
 
-_$FileUpdateRequest _$$FileUpdateRequestFromJson(Map json) =>
-    _$FileUpdateRequest(
-      (json['updates'] as List<dynamic>)
-          .map((e) =>
-              FileUpdateEvent.fromJson(Map<String, dynamic>.from(e as Map)))
-          .toList(),
-      $type: json['runtimeType'] as String?,
-    );
+FileUpdateRequest _$FileUpdateRequestFromJson(Map json) => FileUpdateRequest(
+  (json['updates'] as List<dynamic>)
+      .map((e) => FileUpdateEvent.fromJson(Map<String, dynamic>.from(e as Map)))
+      .toList(),
+  $type: json['runtimeType'] as String?,
+);
 
-Map<String, dynamic> _$$FileUpdateRequestToJson(_$FileUpdateRequest instance) =>
+Map<String, dynamic> _$FileUpdateRequestToJson(FileUpdateRequest instance) =>
     <String, dynamic>{
       'updates': instance.updates.map((e) => e.toJson()).toList(),
       'runtimeType': instance.$type,
     };
 
-_$SetPriorityFilesRequest _$$SetPriorityFilesRequestFromJson(Map json) =>
-    _$SetPriorityFilesRequest(
+SetPriorityFilesRequest _$SetPriorityFilesRequestFromJson(Map json) =>
+    SetPriorityFilesRequest(
       (json['files'] as List<dynamic>)
           .map(
-              (e) => AnalyzedFile.fromJson(Map<String, dynamic>.from(e as Map)))
+            (e) => AnalyzedFile.fromJson(Map<String, dynamic>.from(e as Map)),
+          )
           .toSet(),
       $type: json['runtimeType'] as String?,
     );
 
-Map<String, dynamic> _$$SetPriorityFilesRequestToJson(
-        _$SetPriorityFilesRequest instance) =>
-    <String, dynamic>{
-      'files': instance.files.map((e) => e.toJson()).toList(),
-      'runtimeType': instance.$type,
-    };
+Map<String, dynamic> _$SetPriorityFilesRequestToJson(
+  SetPriorityFilesRequest instance,
+) => <String, dynamic>{
+  'files': instance.files.map((e) => e.toJson()).toList(),
+  'runtimeType': instance.$type,
+};

@@ -13,7 +13,7 @@ class HelloWorld extends LintRule {
   @override
   void visitSimpleStringLiteral(SimpleStringLiteral node) {
     if (node.stringValue == 'Is anyone out there?') {
-      reportAstNode(node, message: 'Hello world!');
+      reportLint(node, message: 'Hello world!');
     }
     super.visitSimpleStringLiteral(node);
   }

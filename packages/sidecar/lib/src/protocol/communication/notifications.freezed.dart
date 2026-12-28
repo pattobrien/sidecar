@@ -1,7 +1,7 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
-// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'notifications.dart';
 
@@ -9,385 +9,324 @@ part of 'notifications.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
-
-SidecarNotification _$SidecarNotificationFromJson(Map<String, dynamic> json) {
-  switch (json['runtimeType']) {
-    case 'initComplete':
-      return InitCompleteNotification.fromJson(json);
-    case 'lint':
-      return LintNotification.fromJson(json);
-
-    default:
-      throw CheckedFromJsonException(json, 'runtimeType', 'SidecarNotification',
-          'Invalid union type "${json['runtimeType']}"!');
-  }
+SidecarNotification _$SidecarNotificationFromJson(
+  Map<String, dynamic> json
+) {
+        switch (json['runtimeType']) {
+                  case 'initComplete':
+          return InitCompleteNotification.fromJson(
+            json
+          );
+                case 'lint':
+          return LintNotification.fromJson(
+            json
+          );
+        
+          default:
+            throw CheckedFromJsonException(
+  json,
+  'runtimeType',
+  'SidecarNotification',
+  'Invalid union type "${json['runtimeType']}"!'
+);
+        }
+      
 }
 
 /// @nodoc
 mixin _$SidecarNotification {
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initComplete,
-    required TResult Function(AnalyzedFile file, Set<LintResult> lints) lint,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initComplete,
-    TResult? Function(AnalyzedFile file, Set<LintResult> lints)? lint,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initComplete,
-    TResult Function(AnalyzedFile file, Set<LintResult> lints)? lint,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(InitCompleteNotification value) initComplete,
-    required TResult Function(LintNotification value) lint,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(InitCompleteNotification value)? initComplete,
-    TResult? Function(LintNotification value)? lint,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(InitCompleteNotification value)? initComplete,
-    TResult Function(LintNotification value)? lint,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+
+
+  /// Serializes this SidecarNotification to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SidecarNotification);
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'SidecarNotification()';
+}
+
+
 }
 
 /// @nodoc
-abstract class $SidecarNotificationCopyWith<$Res> {
-  factory $SidecarNotificationCopyWith(
-          SidecarNotification value, $Res Function(SidecarNotification) then) =
-      _$SidecarNotificationCopyWithImpl<$Res, SidecarNotification>;
+class $SidecarNotificationCopyWith<$Res>  {
+$SidecarNotificationCopyWith(SidecarNotification _, $Res Function(SidecarNotification) __);
 }
 
-/// @nodoc
-class _$SidecarNotificationCopyWithImpl<$Res, $Val extends SidecarNotification>
-    implements $SidecarNotificationCopyWith<$Res> {
-  _$SidecarNotificationCopyWithImpl(this._value, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+/// Adds pattern-matching-related methods to [SidecarNotification].
+extension SidecarNotificationPatterns on SidecarNotification {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( InitCompleteNotification value)?  initComplete,TResult Function( LintNotification value)?  lint,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case InitCompleteNotification() when initComplete != null:
+return initComplete(_that);case LintNotification() when lint != null:
+return lint(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( InitCompleteNotification value)  initComplete,required TResult Function( LintNotification value)  lint,}){
+final _that = this;
+switch (_that) {
+case InitCompleteNotification():
+return initComplete(_that);case LintNotification():
+return lint(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( InitCompleteNotification value)?  initComplete,TResult? Function( LintNotification value)?  lint,}){
+final _that = this;
+switch (_that) {
+case InitCompleteNotification() when initComplete != null:
+return initComplete(_that);case LintNotification() when lint != null:
+return lint(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initComplete,TResult Function( AnalyzedFile file,  Set<LintResult> lints)?  lint,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case InitCompleteNotification() when initComplete != null:
+return initComplete();case LintNotification() when lint != null:
+return lint(_that.file,_that.lints);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initComplete,required TResult Function( AnalyzedFile file,  Set<LintResult> lints)  lint,}) {final _that = this;
+switch (_that) {
+case InitCompleteNotification():
+return initComplete();case LintNotification():
+return lint(_that.file,_that.lints);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initComplete,TResult? Function( AnalyzedFile file,  Set<LintResult> lints)?  lint,}) {final _that = this;
+switch (_that) {
+case InitCompleteNotification() when initComplete != null:
+return initComplete();case LintNotification() when lint != null:
+return lint(_that.file,_that.lints);case _:
+  return null;
+
+}
 }
 
-/// @nodoc
-abstract class _$$InitCompleteNotificationCopyWith<$Res> {
-  factory _$$InitCompleteNotificationCopyWith(_$InitCompleteNotification value,
-          $Res Function(_$InitCompleteNotification) then) =
-      __$$InitCompleteNotificationCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$InitCompleteNotificationCopyWithImpl<$Res>
-    extends _$SidecarNotificationCopyWithImpl<$Res, _$InitCompleteNotification>
-    implements _$$InitCompleteNotificationCopyWith<$Res> {
-  __$$InitCompleteNotificationCopyWithImpl(_$InitCompleteNotification _value,
-      $Res Function(_$InitCompleteNotification) _then)
-      : super(_value, _then);
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$InitCompleteNotification extends InitCompleteNotification {
-  const _$InitCompleteNotification({final String? $type})
-      : $type = $type ?? 'initComplete',
-        super._();
 
-  factory _$InitCompleteNotification.fromJson(Map<String, dynamic> json) =>
-      _$$InitCompleteNotificationFromJson(json);
+class InitCompleteNotification extends SidecarNotification {
+  const InitCompleteNotification({ String? $type}): $type = $type ?? 'initComplete',super._();
+  factory InitCompleteNotification.fromJson(Map<String, dynamic> json) => _$InitCompleteNotificationFromJson(json);
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
 
-  @override
-  String toString() {
+
+@JsonKey(name: 'runtimeType')
+final String $type;
+
+
+
+@override
+Map<String, dynamic> toJson() {
+  return _$InitCompleteNotificationToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is InitCompleteNotification);
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
     return 'SidecarNotification.initComplete()';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$InitCompleteNotification);
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initComplete,
-    required TResult Function(AnalyzedFile file, Set<LintResult> lints) lint,
-  }) {
-    return initComplete();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initComplete,
-    TResult? Function(AnalyzedFile file, Set<LintResult> lints)? lint,
-  }) {
-    return initComplete?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initComplete,
-    TResult Function(AnalyzedFile file, Set<LintResult> lints)? lint,
-    required TResult orElse(),
-  }) {
-    if (initComplete != null) {
-      return initComplete();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(InitCompleteNotification value) initComplete,
-    required TResult Function(LintNotification value) lint,
-  }) {
-    return initComplete(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(InitCompleteNotification value)? initComplete,
-    TResult? Function(LintNotification value)? lint,
-  }) {
-    return initComplete?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(InitCompleteNotification value)? initComplete,
-    TResult Function(LintNotification value)? lint,
-    required TResult orElse(),
-  }) {
-    if (initComplete != null) {
-      return initComplete(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$InitCompleteNotificationToJson(
-      this,
-    );
-  }
 }
 
-abstract class InitCompleteNotification extends SidecarNotification {
-  const factory InitCompleteNotification() = _$InitCompleteNotification;
-  const InitCompleteNotification._() : super._();
 
-  factory InitCompleteNotification.fromJson(Map<String, dynamic> json) =
-      _$InitCompleteNotification.fromJson;
 }
 
-/// @nodoc
-abstract class _$$LintNotificationCopyWith<$Res> {
-  factory _$$LintNotificationCopyWith(
-          _$LintNotification value, $Res Function(_$LintNotification) then) =
-      __$$LintNotificationCopyWithImpl<$Res>;
-  @useResult
-  $Res call({AnalyzedFile file, Set<LintResult> lints});
 
-  $AnalyzedFileCopyWith<$Res> get file;
-}
 
-/// @nodoc
-class __$$LintNotificationCopyWithImpl<$Res>
-    extends _$SidecarNotificationCopyWithImpl<$Res, _$LintNotification>
-    implements _$$LintNotificationCopyWith<$Res> {
-  __$$LintNotificationCopyWithImpl(
-      _$LintNotification _value, $Res Function(_$LintNotification) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? file = null,
-    Object? lints = null,
-  }) {
-    return _then(_$LintNotification(
-      null == file
-          ? _value.file
-          : file // ignore: cast_nullable_to_non_nullable
-              as AnalyzedFile,
-      null == lints
-          ? _value._lints
-          : lints // ignore: cast_nullable_to_non_nullable
-              as Set<LintResult>,
-    ));
-  }
-
-  @override
-  @pragma('vm:prefer-inline')
-  $AnalyzedFileCopyWith<$Res> get file {
-    return $AnalyzedFileCopyWith<$Res>(_value.file, (value) {
-      return _then(_value.copyWith(file: value));
-    });
-  }
-}
 
 /// @nodoc
 @JsonSerializable()
-class _$LintNotification extends LintNotification {
-  const _$LintNotification(this.file, final Set<LintResult> lints,
-      {final String? $type})
-      : _lints = lints,
-        $type = $type ?? 'lint',
-        super._();
 
-  factory _$LintNotification.fromJson(Map<String, dynamic> json) =>
-      _$$LintNotificationFromJson(json);
+class LintNotification extends SidecarNotification {
+  const LintNotification(this.file,  Set<LintResult> lints, { String? $type}): _lints = lints,$type = $type ?? 'lint',super._();
+  factory LintNotification.fromJson(Map<String, dynamic> json) => _$LintNotificationFromJson(json);
 
-  @override
-  final AnalyzedFile file;
-  final Set<LintResult> _lints;
-  @override
-  Set<LintResult> get lints {
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableSetView(_lints);
-  }
+ final  AnalyzedFile file;
+ final  Set<LintResult> _lints;
+ Set<LintResult> get lints {
+  if (_lints is EqualUnmodifiableSetView) return _lints;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_lints);
+}
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
 
-  @override
-  String toString() {
+@JsonKey(name: 'runtimeType')
+final String $type;
+
+
+/// Create a copy of SidecarNotification
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LintNotificationCopyWith<LintNotification> get copyWith => _$LintNotificationCopyWithImpl<LintNotification>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LintNotificationToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is LintNotification&&(identical(other.file, file) || other.file == file)&&const DeepCollectionEquality().equals(other.lints, _lints));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,file,const DeepCollectionEquality().hash(_lints));
+}
+
+@override
+String toString() {
     return 'SidecarNotification.lint(file: $file, lints: $lints)';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LintNotification &&
-            (identical(other.file, file) || other.file == file) &&
-            const DeepCollectionEquality().equals(other._lints, _lints));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(
-      runtimeType, file, const DeepCollectionEquality().hash(_lints));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LintNotificationCopyWith<_$LintNotification> get copyWith =>
-      __$$LintNotificationCopyWithImpl<_$LintNotification>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initComplete,
-    required TResult Function(AnalyzedFile file, Set<LintResult> lints) lint,
-  }) {
-    return lint(file, lints);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initComplete,
-    TResult? Function(AnalyzedFile file, Set<LintResult> lints)? lint,
-  }) {
-    return lint?.call(file, lints);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initComplete,
-    TResult Function(AnalyzedFile file, Set<LintResult> lints)? lint,
-    required TResult orElse(),
-  }) {
-    if (lint != null) {
-      return lint(file, lints);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(InitCompleteNotification value) initComplete,
-    required TResult Function(LintNotification value) lint,
-  }) {
-    return lint(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(InitCompleteNotification value)? initComplete,
-    TResult? Function(LintNotification value)? lint,
-  }) {
-    return lint?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(InitCompleteNotification value)? initComplete,
-    TResult Function(LintNotification value)? lint,
-    required TResult orElse(),
-  }) {
-    if (lint != null) {
-      return lint(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$LintNotificationToJson(
-      this,
-    );
-  }
 }
 
-abstract class LintNotification extends SidecarNotification {
-  const factory LintNotification(
-          final AnalyzedFile file, final Set<LintResult> lints) =
-      _$LintNotification;
-  const LintNotification._() : super._();
 
-  factory LintNotification.fromJson(Map<String, dynamic> json) =
-      _$LintNotification.fromJson;
-
-  AnalyzedFile get file;
-  Set<LintResult> get lints;
-  @JsonKey(ignore: true)
-  _$$LintNotificationCopyWith<_$LintNotification> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class $LintNotificationCopyWith<$Res> implements $SidecarNotificationCopyWith<$Res> {
+  factory $LintNotificationCopyWith(LintNotification value, $Res Function(LintNotification) _then) = _$LintNotificationCopyWithImpl;
+@useResult
+$Res call({
+ AnalyzedFile file, Set<LintResult> lints
+});
+
+
+$AnalyzedFileCopyWith<$Res> get file;
+
+}
+/// @nodoc
+class _$LintNotificationCopyWithImpl<$Res>
+    implements $LintNotificationCopyWith<$Res> {
+  _$LintNotificationCopyWithImpl(this._self, this._then);
+
+  final LintNotification _self;
+  final $Res Function(LintNotification) _then;
+
+/// Create a copy of SidecarNotification
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? file = null,Object? lints = null,}) {
+  return _then(LintNotification(
+null == file ? _self.file : file // ignore: cast_nullable_to_non_nullable
+as AnalyzedFile,null == lints ? _self._lints : lints // ignore: cast_nullable_to_non_nullable
+as Set<LintResult>,
+  ));
+}
+
+/// Create a copy of SidecarNotification
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AnalyzedFileCopyWith<$Res> get file {
+  
+  return $AnalyzedFileCopyWith<$Res>(_self.file, (value) {
+    return _then(_self.copyWith(file: value));
+  });
+}
+}
+
+// dart format on

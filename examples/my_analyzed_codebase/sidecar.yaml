@@ -28,15 +28,6 @@ lints:
   #     always_put_required_named_parameters_first:
   #     # always_specify_types:
 
-  design_system_lints:
-    rules:
-      icon:
-      box_constraints:
-      text_style:
-        # severity: warning
-      radius:
-      box_shadow:
-      edge_insets:
 # assists:
 #   sidecar_lints:
 #     rules:

@@ -46,29 +46,38 @@ final sidecarContextProvider =
 });
 
 /// Compute and cache lint results for a given file.
-final lintResultsProvider =
-    FutureProvider.family<LintResults, AnalyzedFile>((ref, file) async {
-  final fileService = ref.watch(fileAnalyzerServiceProvider);
-  final rulesForFile = ref.watch(scopedLintRulesForFileProvider(file));
-  final registry = ref.watch(nodeRegistryForFileLintsProvider(file));
-  final logger = ref.watch(loggerProvider);
+final lintResultsProvider = AsyncNotifierProvider.family<FileLintResults,
+    LintResults, AnalyzedFile>(FileLintResults.new);
 
-  final unit = await ref.watch(resolvedUnitForFileProvider(file).future);
+class FileLintResults extends AsyncNotifier<LintResults> {
+  FileLintResults(this.file);
 
-  final results = fileService.visitLintResults(unit, rulesForFile, registry);
+  final AnalyzedFile file;
 
-  for (final rule in rulesForFile) {
-    logger.finest(ShortRuleLog(rule.code,
-        '${results.where((e) => e.code == rule.code).length} lint results ${file.relativePath}'));
+  @override
+  Future<LintResults> build() async {
+    final fileService = ref.watch(fileAnalyzerServiceProvider);
+    final rulesForFile = ref.watch(scopedLintRulesForFileProvider(file));
+    final registry = ref.watch(nodeRegistryForFileLintsProvider(file));
+    final logger = ref.watch(loggerProvider);
+    final channel = ref.watch(communicationChannelProvider);
+
+    final unit = await ref.watch(resolvedUnitForFileProvider(file).future);
+
+    final results = fileService.visitLintResults(unit, rulesForFile, registry);
+
+    for (final rule in rulesForFile) {
+      logger.finest(ShortRuleLog(rule.code,
+          '${results.where((e) => e.code == rule.code).length} lint results ${file.relativePath}'));
+    }
+    logger.finer('${results.length} lint results ${file.relativePath}');
+
+    if (state.value != results) {
+      channel.sendNotification(LintNotification(file, results));
+    }
+    return results;
   }
-  logger.finer('${results.length} lint results ${file.relativePath}');
-
-  final channel = ref.watch(communicationChannelProvider);
-  if (ref.state.value != results) {
-    channel.sendNotification(LintNotification(file, results));
-  }
-  return results;
-});
+}
 
 /// Locate all QuickAssist nodes for which code edits can be calculated from.
 ///
@@ -133,7 +142,7 @@ final dataResultsProvider =
   final registry = ref.watch(nodeRegistryForFileDataProvider(file));
   final rulesForFile = ref.watch(scopedDataRulesForFileProvider(file));
 
-  final unit = ref.watch(resolvedUnitForFileProvider(file)).valueOrNull;
+  final unit = ref.watch(resolvedUnitForFileProvider(file)).value;
   return fileService.visitDataResults(unit, rulesForFile, registry);
 });
 

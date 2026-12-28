@@ -2,8 +2,8 @@ const pubspecContents = '''
 name: my_project
 
 environment:
-  sdk: ">=2.17.0 <3.0.0"
+  sdk: ^3.13.0
 
 dependencies:
-  analyzer: ^4.2.0
+  analyzer: ^14.8.0
 ''';

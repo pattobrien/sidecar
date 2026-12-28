@@ -6,7 +6,7 @@ import '../../rules/base_rule.dart';
 part 'rule_analyzed_file.freezed.dart';
 
 @freezed
-class RuleAnalyzedFile with _$RuleAnalyzedFile {
+abstract class RuleAnalyzedFile with _$RuleAnalyzedFile {
   const factory RuleAnalyzedFile({
     required BaseRule rule,
     required AnalyzedFile file,

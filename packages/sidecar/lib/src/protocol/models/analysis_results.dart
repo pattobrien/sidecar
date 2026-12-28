@@ -10,7 +10,7 @@ class AnalysisResults extends UnmodifiableSetView<AnalysisResult> {
   final Set<AnalysisResult> _source;
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other is AnalysisResults &&
             const SetEquality<AnalysisResult>().equals(other._source, _source));
@@ -27,7 +27,7 @@ class AssistResults extends UnmodifiableSetView<AssistResult> {
   final Set<AssistResult> _source;
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other is AssistResults &&
             const SetEquality<AssistResult>().equals(other._source, _source));
@@ -44,7 +44,7 @@ class LintResults extends EqualUnmodifiableSetView<LintResult> {
   final Set<LintResult> _source;
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other is LintResults &&
             const SetEquality<LintResult>().equals(other._source, _source));
@@ -62,7 +62,7 @@ class SingleDataResults extends UnmodifiableSetView<SingleDataResult> {
   final Set<SingleDataResult> _source;
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other is SingleDataResults &&
             const SetEquality<SingleDataResult>()
@@ -80,7 +80,7 @@ class TotalDataResults extends UnmodifiableSetView<TotalDataResult> {
   final Set<TotalDataResult> _source;
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other is TotalDataResults &&
             const SetEquality<TotalDataResult>()

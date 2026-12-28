@@ -1,7 +1,7 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
-// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'active_package.dart';
 
@@ -9,174 +9,285 @@ part of 'active_package.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
-
 /// @nodoc
 mixin _$ActivePackage {
-  Uri get root => throw _privateConstructorUsedError;
-  PackageConfig get packageConfig => throw _privateConstructorUsedError;
-  List<Uri>? get workspaceScope => throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
-  $ActivePackageCopyWith<ActivePackage> get copyWith =>
-      throw _privateConstructorUsedError;
+ Uri get root; PackageConfig get packageConfig; List<Uri>? get workspaceScope;
+/// Create a copy of ActivePackage
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ActivePackageCopyWith<ActivePackage> get copyWith => _$ActivePackageCopyWithImpl<ActivePackage>(this as ActivePackage, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ActivePackage;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActivePackage&&(identical(other.root, _this.root) || other.root == _this.root)&&(identical(other.packageConfig, _this.packageConfig) || other.packageConfig == _this.packageConfig)&&const DeepCollectionEquality().equals(other.workspaceScope, _this.workspaceScope));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as ActivePackage;
+  return Object.hash(runtimeType,_this.root,_this.packageConfig,const DeepCollectionEquality().hash(_this.workspaceScope));
+}
+
+@override
+String toString() {
+  final _this = this as ActivePackage;
+  return 'ActivePackage(root: ${_this.root}, packageConfig: ${_this.packageConfig}, workspaceScope: ${_this.workspaceScope})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $ActivePackageCopyWith<$Res> {
-  factory $ActivePackageCopyWith(
-          ActivePackage value, $Res Function(ActivePackage) then) =
-      _$ActivePackageCopyWithImpl<$Res, ActivePackage>;
-  @useResult
-  $Res call({Uri root, PackageConfig packageConfig, List<Uri>? workspaceScope});
-}
+abstract mixin class $ActivePackageCopyWith<$Res>  {
+  factory $ActivePackageCopyWith(ActivePackage value, $Res Function(ActivePackage) _then) = _$ActivePackageCopyWithImpl;
+@useResult
+$Res call({
+ Uri root, PackageConfig packageConfig, List<Uri>? workspaceScope
+});
 
+
+
+
+}
 /// @nodoc
-class _$ActivePackageCopyWithImpl<$Res, $Val extends ActivePackage>
+class _$ActivePackageCopyWithImpl<$Res>
     implements $ActivePackageCopyWith<$Res> {
-  _$ActivePackageCopyWithImpl(this._value, this._then);
+  _$ActivePackageCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final ActivePackage _self;
+  final $Res Function(ActivePackage) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? root = null,
-    Object? packageConfig = null,
-    Object? workspaceScope = freezed,
-  }) {
-    return _then(_value.copyWith(
-      root: null == root
-          ? _value.root
-          : root // ignore: cast_nullable_to_non_nullable
-              as Uri,
-      packageConfig: null == packageConfig
-          ? _value.packageConfig
-          : packageConfig // ignore: cast_nullable_to_non_nullable
-              as PackageConfig,
-      workspaceScope: freezed == workspaceScope
-          ? _value.workspaceScope
-          : workspaceScope // ignore: cast_nullable_to_non_nullable
-              as List<Uri>?,
-    ) as $Val);
-  }
+/// Create a copy of ActivePackage
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? root = null,Object? packageConfig = null,Object? workspaceScope = freezed,}) {
+  return _then(ActivePackage(
+root: null == root ? _self.root : root // ignore: cast_nullable_to_non_nullable
+as Uri,packageConfig: null == packageConfig ? _self.packageConfig : packageConfig // ignore: cast_nullable_to_non_nullable
+as PackageConfig,workspaceScope: freezed == workspaceScope ? _self.workspaceScope : workspaceScope // ignore: cast_nullable_to_non_nullable
+as List<Uri>?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ActivePackage].
+extension ActivePackagePatterns on ActivePackage {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ActivePackage value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ActivePackage() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ActivePackage value)  $default,){
+final _that = this;
+switch (_that) {
+case _ActivePackage():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ActivePackage value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ActivePackage() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Uri root,  PackageConfig packageConfig,  List<Uri>? workspaceScope)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ActivePackage() when $default != null:
+return $default(_that.root,_that.packageConfig,_that.workspaceScope);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Uri root,  PackageConfig packageConfig,  List<Uri>? workspaceScope)  $default,) {final _that = this;
+switch (_that) {
+case _ActivePackage():
+return $default(_that.root,_that.packageConfig,_that.workspaceScope);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Uri root,  PackageConfig packageConfig,  List<Uri>? workspaceScope)?  $default,) {final _that = this;
+switch (_that) {
+case _ActivePackage() when $default != null:
+return $default(_that.root,_that.packageConfig,_that.workspaceScope);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-abstract class _$$_ActivePackageCopyWith<$Res>
-    implements $ActivePackageCopyWith<$Res> {
-  factory _$$_ActivePackageCopyWith(
-          _$_ActivePackage value, $Res Function(_$_ActivePackage) then) =
-      __$$_ActivePackageCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({Uri root, PackageConfig packageConfig, List<Uri>? workspaceScope});
+
+
+class _ActivePackage extends ActivePackage {
+  const _ActivePackage({required this.root, required this.packageConfig,  List<Uri>? workspaceScope}): _workspaceScope = workspaceScope,super._();
+  
+
+@override final  Uri root;
+@override final  PackageConfig packageConfig;
+ final  List<Uri>? _workspaceScope;
+@override List<Uri>? get workspaceScope {
+  final value = _workspaceScope;
+  if (value == null) return null;
+  if (_workspaceScope is EqualUnmodifiableListView) return _workspaceScope;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
 }
 
-/// @nodoc
-class __$$_ActivePackageCopyWithImpl<$Res>
-    extends _$ActivePackageCopyWithImpl<$Res, _$_ActivePackage>
-    implements _$$_ActivePackageCopyWith<$Res> {
-  __$$_ActivePackageCopyWithImpl(
-      _$_ActivePackage _value, $Res Function(_$_ActivePackage) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? root = null,
-    Object? packageConfig = null,
-    Object? workspaceScope = freezed,
-  }) {
-    return _then(_$_ActivePackage(
-      root: null == root
-          ? _value.root
-          : root // ignore: cast_nullable_to_non_nullable
-              as Uri,
-      packageConfig: null == packageConfig
-          ? _value.packageConfig
-          : packageConfig // ignore: cast_nullable_to_non_nullable
-              as PackageConfig,
-      workspaceScope: freezed == workspaceScope
-          ? _value._workspaceScope
-          : workspaceScope // ignore: cast_nullable_to_non_nullable
-              as List<Uri>?,
-    ));
-  }
+/// Create a copy of ActivePackage
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ActivePackageCopyWith<_ActivePackage> get copyWith => __$ActivePackageCopyWithImpl<_ActivePackage>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActivePackage&&(identical(other.root, root) || other.root == root)&&(identical(other.packageConfig, packageConfig) || other.packageConfig == packageConfig)&&const DeepCollectionEquality().equals(other.workspaceScope, _workspaceScope));
 }
 
-/// @nodoc
 
-class _$_ActivePackage extends _ActivePackage {
-  const _$_ActivePackage(
-      {required this.root,
-      required this.packageConfig,
-      final List<Uri>? workspaceScope})
-      : _workspaceScope = workspaceScope,
-        super._();
+@override
+int get hashCode {
+    return Object.hash(runtimeType,root,packageConfig,const DeepCollectionEquality().hash(_workspaceScope));
+}
 
-  @override
-  final Uri root;
-  @override
-  final PackageConfig packageConfig;
-  final List<Uri>? _workspaceScope;
-  @override
-  List<Uri>? get workspaceScope {
-    final value = _workspaceScope;
-    if (value == null) return null;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'ActivePackage(root: $root, packageConfig: $packageConfig, workspaceScope: $workspaceScope)';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$_ActivePackage &&
-            (identical(other.root, root) || other.root == root) &&
-            (identical(other.packageConfig, packageConfig) ||
-                other.packageConfig == packageConfig) &&
-            const DeepCollectionEquality()
-                .equals(other._workspaceScope, _workspaceScope));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, root, packageConfig,
-      const DeepCollectionEquality().hash(_workspaceScope));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$_ActivePackageCopyWith<_$_ActivePackage> get copyWith =>
-      __$$_ActivePackageCopyWithImpl<_$_ActivePackage>(this, _$identity);
 }
 
-abstract class _ActivePackage extends ActivePackage {
-  const factory _ActivePackage(
-      {required final Uri root,
-      required final PackageConfig packageConfig,
-      final List<Uri>? workspaceScope}) = _$_ActivePackage;
-  const _ActivePackage._() : super._();
 
-  @override
-  Uri get root;
-  @override
-  PackageConfig get packageConfig;
-  @override
-  List<Uri>? get workspaceScope;
-  @override
-  @JsonKey(ignore: true)
-  _$$_ActivePackageCopyWith<_$_ActivePackage> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$ActivePackageCopyWith<$Res> implements $ActivePackageCopyWith<$Res> {
+  factory _$ActivePackageCopyWith(_ActivePackage value, $Res Function(_ActivePackage) _then) = __$ActivePackageCopyWithImpl;
+@override @useResult
+$Res call({
+ Uri root, PackageConfig packageConfig, List<Uri>? workspaceScope
+});
+
+
+
+
+}
+/// @nodoc
+class __$ActivePackageCopyWithImpl<$Res>
+    implements _$ActivePackageCopyWith<$Res> {
+  __$ActivePackageCopyWithImpl(this._self, this._then);
+
+  final _ActivePackage _self;
+  final $Res Function(_ActivePackage) _then;
+
+/// Create a copy of ActivePackage
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? root = null,Object? packageConfig = null,Object? workspaceScope = freezed,}) {
+  return _then(_ActivePackage(
+root: null == root ? _self.root : root // ignore: cast_nullable_to_non_nullable
+as Uri,packageConfig: null == packageConfig ? _self.packageConfig : packageConfig // ignore: cast_nullable_to_non_nullable
+as PackageConfig,workspaceScope: freezed == workspaceScope ? _self._workspaceScope : workspaceScope // ignore: cast_nullable_to_non_nullable
+as List<Uri>?,
+  ));
+}
+
+
+}
+
+// dart format on

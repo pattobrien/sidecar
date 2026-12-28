@@ -9,7 +9,7 @@ part 'exceptions.freezed.dart';
 part 'exceptions.g.dart';
 
 @freezed
-class SidecarNewException with _$SidecarNewException {
+abstract class SidecarNewException with _$SidecarNewException {
   const factory SidecarNewException({
     required RuleCode code,
     required String message,

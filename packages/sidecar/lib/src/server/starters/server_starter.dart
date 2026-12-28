@@ -4,6 +4,7 @@ import 'package:analyzer/file_system/file_system.dart';
 import 'package:path/path.dart';
 
 import '../../utils/file_paths.dart';
+import '../../utils/package_config_file.dart';
 
 /// Initialize a Sidecar Analyzer isolate from an executable file.
 Future<Isolate> analyzerIsolateStarter({
@@ -14,12 +15,10 @@ Future<Isolate> analyzerIsolateStarter({
   Uri? packageConfig,
   List<String> args = const [],
 }) async {
-  final configPath = join(root.toFilePath(), kDartTool, kPackageConfigJson);
   final execPath =
       join(root.toFilePath(), kDartTool, 'sidecar', kExecutableFile);
 
   assert(resourceProvider.getFile(execPath).exists, 'executable doesnt exist.');
-  assert(resourceProvider.getFile(configPath).exists, 'config doesnt exist.');
 
   // add the root path of the package as an arg so that the isolate knows the root
   // uri at startup
@@ -31,7 +30,8 @@ Future<Isolate> analyzerIsolateStarter({
     sendPort,
     onError: sendPort,
     onExit: sendPort,
-    packageConfig: packageConfig ?? Uri.file(configPath),
+    packageConfig:
+        packageConfig ?? findPackageConfigFile(root, resourceProvider).toUri(),
     debugName: 'sidecar-analyzer::${root.pathSegments.reversed.toList()[1]}',
   );
 }

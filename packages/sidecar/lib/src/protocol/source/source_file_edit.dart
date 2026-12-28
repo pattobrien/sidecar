@@ -5,8 +5,12 @@ import 'source_edit.dart';
 part 'source_file_edit.freezed.dart';
 part 'source_file_edit.g.dart';
 
-@freezed
-class SourceFileEdit with _$SourceFileEdit {
+@Freezed(
+  copyWith: false,
+  map: FreezedMapOptions.none,
+  when: FreezedWhenOptions.none,
+)
+abstract class SourceFileEdit with _$SourceFileEdit {
   factory SourceFileEdit({
     required String filePath,
     required List<SourceEdit> edits,

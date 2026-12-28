@@ -2,14 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
 
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/type.dart';
 // import 'package:build/build.dart';
-import 'package:path/path.dart' as p;
-import 'package:yaml/yaml.dart';
 
 /// Returns a non-null name for the provided [type].
 ///
@@ -24,16 +21,16 @@ import 'package:yaml/yaml.dart';
 String typeNameOf(DartType type) {
   final aliasElement = type.alias?.element;
   if (aliasElement != null) {
-    return aliasElement.name;
+    return aliasElement.displayName;
   }
   if (type is DynamicType) {
     return 'dynamic';
   }
   if (type is InterfaceType) {
-    return type.element.name;
+    return type.element.displayName;
   }
   if (type is TypeParameterType) {
-    return type.element.name;
+    return type.element.displayName;
   }
   throw UnimplementedError('(${type.runtimeType}) $type');
 }
@@ -78,8 +75,8 @@ bool hasExpectedPartDirective(CompilationUnit unit, String part) =>
 /// Returns a URL representing [element].
 String urlOfElement(Element element) => element.kind == ElementKind.DYNAMIC
     ? 'dart:core#dynamic'
-    // using librarySource.uri – in case the element is in a part
-    : normalizeUrl(element.librarySource!.uri)
+    // using library.uri – in case the element is in a part
+    : normalizeUrl(element.library!.uri)
         .replace(fragment: element.name)
         .toString();
 

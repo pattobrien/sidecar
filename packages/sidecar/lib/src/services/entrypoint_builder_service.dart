@@ -7,6 +7,7 @@ import '../protocol/constants/bootstrap_constants.dart';
 import '../protocol/constants/constants.dart';
 import '../server/server_providers.dart';
 import '../utils/file_paths.dart';
+import '../utils/package_config_file.dart';
 import 'active_project_service.dart';
 
 /// Service for creating entrypoint files for Sidecar Analyzer.
@@ -55,15 +56,13 @@ class EntrypointBuilderService {
   }
 
   bool _doesFileNeedUpdates(Uri packageRoot) {
-    final configPath =
-        p.join(packageRoot.toFilePath(), kDartTool, kPackageConfigJson);
-    final configFile = _resourceProvider.getFile(configPath);
+    final configFile = findPackageConfigFile(packageRoot, _resourceProvider);
 
     final constructorPath = p.join(packageRoot.toFilePath(), kDartTool,
         kSidecarPluginName, 'constructors.dart');
     final constructorFile = _resourceProvider.getFile(constructorPath);
 
-    if (configFile.exists && constructorFile.exists) {
+    if (constructorFile.exists) {
       final configStamp = configFile.modificationStamp;
       final constructorStamp = constructorFile.modificationStamp;
       if (configStamp < constructorStamp) return false;
@@ -132,7 +131,4 @@ final isolateBuilderServiceProvider = Provider(
     return EntrypointBuilderService(resourceProvider: resourceProvider);
   },
   name: 'isolateBuilderServiceProvider',
-  dependencies: [
-    serverResourceProvider,
-  ],
 );

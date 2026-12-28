@@ -4,28 +4,32 @@ version: 1.0.0+1
 publish_to: none
 
 environment:
-  sdk: ">=2.17.5 <3.0.0"
+  sdk: ^3.13.0
 
 dependencies:
-  auto_route: ^5.0.1
+  auto_route: ^11.2.0
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  flutter_riverpod: ^2.0.2
-  path: ^1.8.0
-  intl: ^0.17.0
+  flutter_riverpod: ^3.5.0
+  path: ^1.9.1
+  intl: ^0.20.3
   # my_backend_client:
   #   path: packages/my_backend_client/
 
 dev_dependencies:
-  auto_route_generator: ^5.0.2
-  design_system_lints: ^0.1.0
-  json_annotation: 4.6.0
-  lints: ^2.0.0
+  json_annotation: ^4.12.0
+  lints: ^6.1.0
   sidecar: ^0.1.0
   # sidecar:
   #   path: ../../packages/sidecar
+
+dependency_overrides:
+  sidecar:
+    path: ../../packages/sidecar/
+  sidecar_test:
+    path: ../../packages/sidecar_test/
 
 flutter:
   uses-material-design: true

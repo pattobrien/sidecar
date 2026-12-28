@@ -6,7 +6,7 @@ part 'rule_code.g.dart';
 @freezed
 
 /// Identify a particular sidecar rule, for lints, assists, etc.
-class RuleCode with _$RuleCode {
+sealed class RuleCode with _$RuleCode {
   /// Identifier for a Sidecar Lint rule
   const factory RuleCode.lint(
     String id, {

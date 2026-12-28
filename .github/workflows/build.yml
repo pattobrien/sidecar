@@ -22,13 +22,12 @@ jobs:
     strategy:
       matrix:
         runners:
-          - self-hosted
           - macos-latest
           - ubuntu-latest
           - windows-latest
         flutter-version:
           # - "3.0.5"
-          - "3.3.9"
+          - "3.50.4"
         package_path:
           - packages/sidecar
           - packages/sidecar_lints
@@ -36,11 +35,11 @@ jobs:
         #   - stable
 
     steps:
-      - uses: actions/checkout@v3.1.0
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 2
 
-      - uses: subosito/flutter-action@v2.8.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           flutter-version: ${{ matrix.flutter-version }}
@@ -56,17 +55,17 @@ jobs:
         run: dart test --coverage="coverage"
 
       - name: Format code coverage
-        run: dart pub global run coverage:format_coverage --packages=.dart_tool/package_config.json --report-on=lib --lcov --check-ignore -o ./coverage/lcov.info -i ./coverage
+        run: dart pub global run coverage:format_coverage --packages=../../.dart_tool/package_config.json --report-on=lib --lcov --check-ignore -o ./coverage/lcov.info -i ./coverage
 
       # - name: Remove ignored files
       #   run: lcov --remove coverage/lcov.info '**/*.g.dart' '**/*.freezed.dart' -o coverage/lcov.info
 
       - name: Check Coverage
-        uses: VeryGoodOpenSource/very_good_coverage@v2.1.0
+        uses: VeryGoodOpenSource/very_good_coverage@v3.0.0
         with:
           path: ${{ matrix.package_path }}/coverage/lcov.info
           min_coverage: 15
           exclude: "**/*.g.dart **/*.freezed.dart"
 
       - name: Upload coverage to codecov
-        uses: codecov/codecov-action@v3.1.1
+        uses: codecov/codecov-action@v7.2.0

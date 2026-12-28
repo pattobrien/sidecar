@@ -20,7 +20,8 @@ class SidecarContextImpl implements SidecarContext {
   final Uri _targetUri;
 
   @override
-  AnalysisOptions get analysisOptions => _context.analysisOptions;
+  AnalysisOptions getAnalysisOptionsForFile(File file) =>
+      _context.getAnalysisOptionsForFile(file);
 
   @override
   Future<List<String>> applyPendingFileChanges() =>

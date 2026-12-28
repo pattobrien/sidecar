@@ -11,7 +11,7 @@ part 'analyzed_file.g.dart';
 /// This was created to be type-safe.
 @freezed
 @immutable
-class AnalyzedFile with _$AnalyzedFile {
+abstract class AnalyzedFile with _$AnalyzedFile {
   const factory AnalyzedFile(
     Uri fileUri, {
     required Uri contextRoot,

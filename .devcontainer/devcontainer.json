@@ -1,5 +1,7 @@
 {
-	"image": "cirrusci/flutter:3.0.5",
+	"build": {
+		"dockerfile": "Dockerfile"
+	},
 	"forwardPorts": [
 		3000
 	],

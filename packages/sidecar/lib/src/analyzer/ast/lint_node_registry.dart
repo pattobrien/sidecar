@@ -23,8 +23,6 @@ class NodeRegistry {
   final List<VisitorSubscription<AssertStatement>> _forAssertStatement = [];
   final List<VisitorSubscription<AssignmentExpression>>
       _forAssignmentExpression = [];
-  final List<VisitorSubscription<AugmentationImportDirective>>
-      _forAugmentationImportDirective = [];
   final List<VisitorSubscription<AwaitExpression>> _forAwaitExpression = [];
   final List<VisitorSubscription<BinaryExpression>> _forBinaryExpression = [];
   final List<VisitorSubscription<Block>> _forBlock = [];
@@ -55,8 +53,8 @@ class NodeRegistry {
   final List<VisitorSubscription<ContinueStatement>> _forContinueStatement = [];
   final List<VisitorSubscription<DeclaredIdentifier>> _forDeclaredIdentifier =
       [];
-  final List<VisitorSubscription<DefaultFormalParameter>>
-      _forDefaultFormalParameter = [];
+  final List<VisitorSubscription<FormalParameterDefaultClause>>
+      _forFormalParameterDefaultClause = [];
   final List<VisitorSubscription<DoStatement>> _forDoStatement = [];
   final List<VisitorSubscription<DottedName>> _forDottedName = [];
   final List<VisitorSubscription<DoubleLiteral>> _forDoubleLiteral = [];
@@ -101,8 +99,8 @@ class NodeRegistry {
       _forFunctionExpressionInvocation = [];
   final List<VisitorSubscription<FunctionReference>> _forFunctionReference = [];
   final List<VisitorSubscription<FunctionTypeAlias>> _forFunctionTypeAlias = [];
-  final List<VisitorSubscription<FunctionTypedFormalParameter>>
-      _forFunctionTypedFormalParameter = [];
+  final List<VisitorSubscription<FunctionTypedFormalParameterSuffix>>
+      _forFunctionTypedFormalParameterSuffix = [];
   final List<VisitorSubscription<GenericFunctionType>> _forGenericFunctionType =
       [];
   final List<VisitorSubscription<GenericTypeAlias>> _forGenericTypeAlias = [];
@@ -125,22 +123,19 @@ class NodeRegistry {
   final List<VisitorSubscription<IsExpression>> _forIsExpression = [];
   final List<VisitorSubscription<Label>> _forLabel = [];
   final List<VisitorSubscription<LabeledStatement>> _forLabeledStatement = [];
-  final List<VisitorSubscription<LibraryAugmentationDirective>>
-      _forLibraryAugmentationDirective = [];
   final List<VisitorSubscription<LibraryDirective>> _forLibraryDirective = [];
-  final List<VisitorSubscription<LibraryIdentifier>> _forLibraryIdentifier = [];
   final List<VisitorSubscription<ListLiteral>> _forListLiteral = [];
   final List<VisitorSubscription<MapLiteralEntry>> _forMapLiteralEntry = [];
   final List<VisitorSubscription<MethodDeclaration>> _forMethodDeclaration = [];
   final List<VisitorSubscription<MethodInvocation>> _forMethodInvocation = [];
   final List<VisitorSubscription<MixinDeclaration>> _forMixinDeclaration = [];
-  final List<VisitorSubscription<NamedExpression>> _forNamedExpression = [];
+  final List<VisitorSubscription<NamedArgument>> _forNamedArgument = [];
   final List<VisitorSubscription<NamedType>> _forNamedType = [];
   final List<VisitorSubscription<NativeClause>> _forNativeClause = [];
   final List<VisitorSubscription<NativeFunctionBody>> _forNativeFunctionBody =
       [];
   final List<VisitorSubscription<NullLiteral>> _forNullLiteral = [];
-  final List<VisitorSubscription<OnClause>> _forOnClause = [];
+  final List<VisitorSubscription<MixinOnClause>> _forMixinOnClause = [];
   final List<VisitorSubscription<ParenthesizedExpression>>
       _forParenthesizedExpression = [];
   final List<VisitorSubscription<PartDirective>> _forPartDirective = [];
@@ -160,8 +155,8 @@ class NodeRegistry {
   // final List<VisitorSubscription<ShowClause>> _forShowClause = [];
   final List<VisitorSubscription<ShowCombinator>> _forShowCombinator = [];
   // final List<VisitorSubscription<ShowHideElement>> _forShowHideElement = [];
-  final List<VisitorSubscription<SimpleFormalParameter>>
-      _forSimpleFormalParameter = [];
+  final List<VisitorSubscription<RegularFormalParameter>>
+      _forRegularFormalParameter = [];
   final List<VisitorSubscription<SimpleIdentifier>> _forSimpleIdentifier = [];
   final List<VisitorSubscription<SimpleStringLiteral>> _forSimpleStringLiteral =
       [];
@@ -196,6 +191,8 @@ class NodeRegistry {
   final List<VisitorSubscription<WithClause>> _forWithClause = [];
   final List<VisitorSubscription<YieldStatement>> _forYieldStatement = [];
 
+  final List<VisitorSubscription<RecordLiteralNamedField>>
+      _forRecordLiteralNamedField = [];
   final List<VisitorSubscription<RecordLiteral>> _forRecordLiteral = [];
   final List<VisitorSubscription<RecordTypeAnnotation>>
       _forRecordTypeAnnotation = [];
@@ -244,12 +241,6 @@ class NodeRegistry {
   /// Register a rule for visitAssignmentExpression method.
   void addAssignmentExpression(Rule rule) {
     _forAssignmentExpression.add(VisitorSubscription(rule, _getTimer(rule)));
-  }
-
-  /// Register a rule for visitAugmentationImportDirective method.
-  void addAugmentationImportDirective(Rule rule) {
-    _forAugmentationImportDirective
-        .add(VisitorSubscription(rule, _getTimer(rule)));
   }
 
   /// Register a rule for visitAwaitExpression method.
@@ -368,9 +359,10 @@ class NodeRegistry {
     _forDeclaredIdentifier.add(VisitorSubscription(rule, _getTimer(rule)));
   }
 
-  /// Register a rule for visitDefaultFormalParameter method.
-  void addDefaultFormalParameter(Rule rule) {
-    _forDefaultFormalParameter.add(VisitorSubscription(rule, _getTimer(rule)));
+  /// Register a rule for visitFormalParameterDefaultClause method.
+  void addFormalParameterDefaultClause(Rule rule) {
+    _forFormalParameterDefaultClause
+        .add(VisitorSubscription(rule, _getTimer(rule)));
   }
 
   /// Register a rule for visitDoStatement method.
@@ -523,9 +515,9 @@ class NodeRegistry {
     _forFunctionTypeAlias.add(VisitorSubscription(rule, _getTimer(rule)));
   }
 
-  /// Register a rule for visitFunctionTypedFormalParameter method.
-  void addFunctionTypedFormalParameter(Rule rule) {
-    _forFunctionTypedFormalParameter
+  /// Register a rule for visitFunctionTypedFormalParameterSuffix method.
+  void addFunctionTypedFormalParameterSuffix(Rule rule) {
+    _forFunctionTypedFormalParameterSuffix
         .add(VisitorSubscription(rule, _getTimer(rule)));
   }
 
@@ -615,20 +607,9 @@ class NodeRegistry {
     _forLabeledStatement.add(VisitorSubscription(rule, _getTimer(rule)));
   }
 
-  /// Register a rule for visitLibraryAugmentationDirective method.
-  void addLibraryAugmentationDirective(Rule rule) {
-    _forLibraryAugmentationDirective
-        .add(VisitorSubscription(rule, _getTimer(rule)));
-  }
-
   /// Register a rule for visitLibraryDirective method.
   void addLibraryDirective(Rule rule) {
     _forLibraryDirective.add(VisitorSubscription(rule, _getTimer(rule)));
-  }
-
-  /// Register a rule for visitLibraryIdentifier method.
-  void addLibraryIdentifier(Rule rule) {
-    _forLibraryIdentifier.add(VisitorSubscription(rule, _getTimer(rule)));
   }
 
   /// Register a rule for visitListLiteral method.
@@ -656,9 +637,9 @@ class NodeRegistry {
     _forMixinDeclaration.add(VisitorSubscription(rule, _getTimer(rule)));
   }
 
-  /// Register a rule for visitNamedExpression method.
-  void addNamedExpression(Rule rule) {
-    _forNamedExpression.add(VisitorSubscription(rule, _getTimer(rule)));
+  /// Register a rule for visitNamedArgument method.
+  void addNamedArgument(Rule rule) {
+    _forNamedArgument.add(VisitorSubscription(rule, _getTimer(rule)));
   }
 
   /// Register a rule for visitNamedType method.
@@ -681,9 +662,9 @@ class NodeRegistry {
     _forNullLiteral.add(VisitorSubscription(rule, _getTimer(rule)));
   }
 
-  /// Register a rule for visitOnClause method.
-  void addOnClause(Rule rule) {
-    _forOnClause.add(VisitorSubscription(rule, _getTimer(rule)));
+  /// Register a rule for visitMixinOnClause method.
+  void addMixinOnClause(Rule rule) {
+    _forMixinOnClause.add(VisitorSubscription(rule, _getTimer(rule)));
   }
 
   /// Register a rule for visitParenthesizedExpression method.
@@ -724,6 +705,11 @@ class NodeRegistry {
   // void addRecordLiteral(LintError linter, SidecarAstVisitor rule) {
   //   _forRecordLiterals.add(VisitorSubscription(rule, _getTimer(rule)));
   // }
+
+  /// Register a rule for visitRecordLiteralNamedField method.
+  void addRecordLiteralNamedField(Rule rule) {
+    _forRecordLiteralNamedField.add(VisitorSubscription(rule, _getTimer(rule)));
+  }
 
   /// Register a rule for visitRedirectingConstructorInvocation method.
   void addRedirectingConstructorInvocation(Rule rule) {
@@ -766,9 +752,9 @@ class NodeRegistry {
   //   _forShowHideElement.add(VisitorSubscription(rule, _getTimer(rule)));
   // }
 
-  /// Register a rule for visitSimpleFormalParameter method.
-  void addSimpleFormalParameter(Rule rule) {
-    _forSimpleFormalParameter.add(VisitorSubscription(rule, _getTimer(rule)));
+  /// Register a rule for visitRegularFormalParameter method.
+  void addRegularFormalParameter(Rule rule) {
+    _forRegularFormalParameter.add(VisitorSubscription(rule, _getTimer(rule)));
   }
 
   /// Register a rule for visitSimpleIdentifier method.

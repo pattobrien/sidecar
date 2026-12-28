@@ -1,7 +1,7 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
-// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'analysis_result.dart';
 
@@ -9,2082 +9,766 @@ part of 'analysis_result.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
-
-AnalysisResult _$AnalysisResultFromJson(Map<String, dynamic> json) {
-  switch (json['runtimeType']) {
-    case 'lint':
-      return LintResult.fromJson(json);
-    case 'lintWithEdits':
-      return LintWithEditsResult.fromJson(json);
-    case 'totalData':
-      return TotalDataResult.fromJson(json);
-    case 'singleData':
-      return SingleDataResult.fromJson(json);
-    case 'assist':
-      return AssistResult.fromJson(json);
-    case 'assistWithEdits':
-      return AssistWithEditsResult.fromJson(json);
-
-    default:
-      throw CheckedFromJsonException(json, 'runtimeType', 'AnalysisResult',
-          'Invalid union type "${json['runtimeType']}"!');
-  }
+AnalysisResult _$AnalysisResultFromJson(
+  Map<String, dynamic> json
+) {
+        switch (json['runtimeType']) {
+                  case 'lint':
+          return LintResult.fromJson(
+            json
+          );
+                case 'lintWithEdits':
+          return LintWithEditsResult.fromJson(
+            json
+          );
+                case 'totalData':
+          return TotalDataResult.fromJson(
+            json
+          );
+                case 'singleData':
+          return SingleDataResult.fromJson(
+            json
+          );
+                case 'assist':
+          return AssistResult.fromJson(
+            json
+          );
+                case 'assistWithEdits':
+          return AssistWithEditsResult.fromJson(
+            json
+          );
+        
+          default:
+            throw CheckedFromJsonException(
+  json,
+  'runtimeType',
+  'AnalysisResult',
+  'Invalid union type "${json['runtimeType']}"!'
+);
+        }
+      
 }
 
 /// @nodoc
 mixin _$AnalysisResult {
-  RuleCode get code => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)
-        lint,
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)
-        lintWithEdits,
-    required TResult Function(RuleCode code, List<Object> data) totalData,
-    required TResult Function(RuleCode code, Object data) singleData,
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)
-        assist,
-    required TResult Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)
-        assistWithEdits,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        lint,
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)?
-        lintWithEdits,
-    TResult? Function(RuleCode code, List<Object> data)? totalData,
-    TResult? Function(RuleCode code, Object data)? singleData,
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        assist,
-    TResult? Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)?
-        assistWithEdits,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        lint,
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)?
-        lintWithEdits,
-    TResult Function(RuleCode code, List<Object> data)? totalData,
-    TResult Function(RuleCode code, Object data)? singleData,
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        assist,
-    TResult Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)?
-        assistWithEdits,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LintResult value) lint,
-    required TResult Function(LintWithEditsResult value) lintWithEdits,
-    required TResult Function(TotalDataResult value) totalData,
-    required TResult Function(SingleDataResult value) singleData,
-    required TResult Function(AssistResult value) assist,
-    required TResult Function(AssistWithEditsResult value) assistWithEdits,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LintResult value)? lint,
-    TResult? Function(LintWithEditsResult value)? lintWithEdits,
-    TResult? Function(TotalDataResult value)? totalData,
-    TResult? Function(SingleDataResult value)? singleData,
-    TResult? Function(AssistResult value)? assist,
-    TResult? Function(AssistWithEditsResult value)? assistWithEdits,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LintResult value)? lint,
-    TResult Function(LintWithEditsResult value)? lintWithEdits,
-    TResult Function(TotalDataResult value)? totalData,
-    TResult Function(SingleDataResult value)? singleData,
-    TResult Function(AssistResult value)? assist,
-    TResult Function(AssistWithEditsResult value)? assistWithEdits,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $AnalysisResultCopyWith<AnalysisResult> get copyWith =>
-      throw _privateConstructorUsedError;
+
+ RuleCode get code;
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AnalysisResultCopyWith<AnalysisResult> get copyWith => _$AnalysisResultCopyWithImpl<AnalysisResult>(this as AnalysisResult, _$identity);
+
+  /// Serializes this AnalysisResult to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+
+
+@override
+String toString() {
+  final _this = this as AnalysisResult;
+  return 'AnalysisResult(code: ${_this.code})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $AnalysisResultCopyWith<$Res> {
-  factory $AnalysisResultCopyWith(
-          AnalysisResult value, $Res Function(AnalysisResult) then) =
-      _$AnalysisResultCopyWithImpl<$Res, AnalysisResult>;
-  @useResult
-  $Res call({RuleCode code});
+abstract mixin class $AnalysisResultCopyWith<$Res>  {
+  factory $AnalysisResultCopyWith(AnalysisResult value, $Res Function(AnalysisResult) _then) = _$AnalysisResultCopyWithImpl;
+@useResult
+$Res call({
+ RuleCode code
+});
 
-  $RuleCodeCopyWith<$Res> get code;
+
+$RuleCodeCopyWith<$Res> get code;
+
 }
-
 /// @nodoc
-class _$AnalysisResultCopyWithImpl<$Res, $Val extends AnalysisResult>
+class _$AnalysisResultCopyWithImpl<$Res>
     implements $AnalysisResultCopyWith<$Res> {
-  _$AnalysisResultCopyWithImpl(this._value, this._then);
+  _$AnalysisResultCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final AnalysisResult _self;
+  final $Res Function(AnalysisResult) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? code = null,
-  }) {
-    return _then(_value.copyWith(
-      code: null == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as RuleCode,
-    ) as $Val);
-  }
-
-  @override
-  @pragma('vm:prefer-inline')
-  $RuleCodeCopyWith<$Res> get code {
-    return $RuleCodeCopyWith<$Res>(_value.code, (value) {
-      return _then(_value.copyWith(code: value) as $Val);
-    });
-  }
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? code = null,}) {
+  return _then(_self.copyWith(
+code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
+as RuleCode,
+  ));
+}
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RuleCodeCopyWith<$Res> get code {
+  
+  return $RuleCodeCopyWith<$Res>(_self.code, (value) {
+    return _then(_self.copyWith(code: value));
+  });
+}
 }
 
-/// @nodoc
-abstract class _$$LintResultCopyWith<$Res>
-    implements $AnalysisResultCopyWith<$Res> {
-  factory _$$LintResultCopyWith(
-          _$LintResult value, $Res Function(_$LintResult) then) =
-      __$$LintResultCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {RuleCode code,
-      @Assert('span.sourceUrl != null')
-      @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-          SourceSpan span,
-      String message,
-      LintSeverity severity,
-      String? correction,
-      @JsonKey(ignore: true)
-          EditsComputer? editsComputer});
 
-  @override
-  $RuleCodeCopyWith<$Res> get code;
+/// Adds pattern-matching-related methods to [AnalysisResult].
+extension AnalysisResultPatterns on AnalysisResult {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( LintResult value)?  lint,TResult Function( LintWithEditsResult value)?  lintWithEdits,TResult Function( TotalDataResult value)?  totalData,TResult Function( SingleDataResult value)?  singleData,TResult Function( AssistResult value)?  assist,TResult Function( AssistWithEditsResult value)?  assistWithEdits,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case LintResult() when lint != null:
+return lint(_that);case LintWithEditsResult() when lintWithEdits != null:
+return lintWithEdits(_that);case TotalDataResult() when totalData != null:
+return totalData(_that);case SingleDataResult() when singleData != null:
+return singleData(_that);case AssistResult() when assist != null:
+return assist(_that);case AssistWithEditsResult() when assistWithEdits != null:
+return assistWithEdits(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( LintResult value)  lint,required TResult Function( LintWithEditsResult value)  lintWithEdits,required TResult Function( TotalDataResult value)  totalData,required TResult Function( SingleDataResult value)  singleData,required TResult Function( AssistResult value)  assist,required TResult Function( AssistWithEditsResult value)  assistWithEdits,}){
+final _that = this;
+switch (_that) {
+case LintResult():
+return lint(_that);case LintWithEditsResult():
+return lintWithEdits(_that);case TotalDataResult():
+return totalData(_that);case SingleDataResult():
+return singleData(_that);case AssistResult():
+return assist(_that);case AssistWithEditsResult():
+return assistWithEdits(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( LintResult value)?  lint,TResult? Function( LintWithEditsResult value)?  lintWithEdits,TResult? Function( TotalDataResult value)?  totalData,TResult? Function( SingleDataResult value)?  singleData,TResult? Function( AssistResult value)?  assist,TResult? Function( AssistWithEditsResult value)?  assistWithEdits,}){
+final _that = this;
+switch (_that) {
+case LintResult() when lint != null:
+return lint(_that);case LintWithEditsResult() when lintWithEdits != null:
+return lintWithEdits(_that);case TotalDataResult() when totalData != null:
+return totalData(_that);case SingleDataResult() when singleData != null:
+return singleData(_that);case AssistResult() when assist != null:
+return assist(_that);case AssistWithEditsResult() when assistWithEdits != null:
+return assistWithEdits(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( RuleCode code, @Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)  SourceSpan span,  String message,  LintSeverity severity,  String? correction, @JsonKey(includeFromJson: false, includeToJson: false)  EditsComputer? editsComputer)?  lint,TResult Function( RuleCode code, @Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)  SourceSpan span,  String message,  LintSeverity severity,  String? correction,  List<EditResult> edits)?  lintWithEdits,TResult Function( RuleCode code,  List<Object> data)?  totalData,TResult Function( RuleCode code,  Object data)?  singleData,TResult Function( RuleCode code, @Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)  SourceSpan span, @JsonKey(includeFromJson: false, includeToJson: false)  EditsComputer? editsComputer)?  assist,TResult Function( RuleCode code, @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)  SourceSpan span,  List<EditResult> edits)?  assistWithEdits,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case LintResult() when lint != null:
+return lint(_that.code,_that.span,_that.message,_that.severity,_that.correction,_that.editsComputer);case LintWithEditsResult() when lintWithEdits != null:
+return lintWithEdits(_that.code,_that.span,_that.message,_that.severity,_that.correction,_that.edits);case TotalDataResult() when totalData != null:
+return totalData(_that.code,_that.data);case SingleDataResult() when singleData != null:
+return singleData(_that.code,_that.data);case AssistResult() when assist != null:
+return assist(_that.code,_that.span,_that.editsComputer);case AssistWithEditsResult() when assistWithEdits != null:
+return assistWithEdits(_that.code,_that.span,_that.edits);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( RuleCode code, @Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)  SourceSpan span,  String message,  LintSeverity severity,  String? correction, @JsonKey(includeFromJson: false, includeToJson: false)  EditsComputer? editsComputer)  lint,required TResult Function( RuleCode code, @Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)  SourceSpan span,  String message,  LintSeverity severity,  String? correction,  List<EditResult> edits)  lintWithEdits,required TResult Function( RuleCode code,  List<Object> data)  totalData,required TResult Function( RuleCode code,  Object data)  singleData,required TResult Function( RuleCode code, @Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)  SourceSpan span, @JsonKey(includeFromJson: false, includeToJson: false)  EditsComputer? editsComputer)  assist,required TResult Function( RuleCode code, @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)  SourceSpan span,  List<EditResult> edits)  assistWithEdits,}) {final _that = this;
+switch (_that) {
+case LintResult():
+return lint(_that.code,_that.span,_that.message,_that.severity,_that.correction,_that.editsComputer);case LintWithEditsResult():
+return lintWithEdits(_that.code,_that.span,_that.message,_that.severity,_that.correction,_that.edits);case TotalDataResult():
+return totalData(_that.code,_that.data);case SingleDataResult():
+return singleData(_that.code,_that.data);case AssistResult():
+return assist(_that.code,_that.span,_that.editsComputer);case AssistWithEditsResult():
+return assistWithEdits(_that.code,_that.span,_that.edits);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( RuleCode code, @Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)  SourceSpan span,  String message,  LintSeverity severity,  String? correction, @JsonKey(includeFromJson: false, includeToJson: false)  EditsComputer? editsComputer)?  lint,TResult? Function( RuleCode code, @Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)  SourceSpan span,  String message,  LintSeverity severity,  String? correction,  List<EditResult> edits)?  lintWithEdits,TResult? Function( RuleCode code,  List<Object> data)?  totalData,TResult? Function( RuleCode code,  Object data)?  singleData,TResult? Function( RuleCode code, @Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)  SourceSpan span, @JsonKey(includeFromJson: false, includeToJson: false)  EditsComputer? editsComputer)?  assist,TResult? Function( RuleCode code, @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)  SourceSpan span,  List<EditResult> edits)?  assistWithEdits,}) {final _that = this;
+switch (_that) {
+case LintResult() when lint != null:
+return lint(_that.code,_that.span,_that.message,_that.severity,_that.correction,_that.editsComputer);case LintWithEditsResult() when lintWithEdits != null:
+return lintWithEdits(_that.code,_that.span,_that.message,_that.severity,_that.correction,_that.edits);case TotalDataResult() when totalData != null:
+return totalData(_that.code,_that.data);case SingleDataResult() when singleData != null:
+return singleData(_that.code,_that.data);case AssistResult() when assist != null:
+return assist(_that.code,_that.span,_that.editsComputer);case AssistWithEditsResult() when assistWithEdits != null:
+return assistWithEdits(_that.code,_that.span,_that.edits);case _:
+  return null;
+
+}
 }
 
-/// @nodoc
-class __$$LintResultCopyWithImpl<$Res>
-    extends _$AnalysisResultCopyWithImpl<$Res, _$LintResult>
-    implements _$$LintResultCopyWith<$Res> {
-  __$$LintResultCopyWithImpl(
-      _$LintResult _value, $Res Function(_$LintResult) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? code = null,
-    Object? span = null,
-    Object? message = null,
-    Object? severity = null,
-    Object? correction = freezed,
-    Object? editsComputer = freezed,
-  }) {
-    return _then(_$LintResult(
-      code: null == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as RuleCode,
-      span: null == span
-          ? _value.span
-          : span // ignore: cast_nullable_to_non_nullable
-              as SourceSpan,
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-      severity: null == severity
-          ? _value.severity
-          : severity // ignore: cast_nullable_to_non_nullable
-              as LintSeverity,
-      correction: freezed == correction
-          ? _value.correction
-          : correction // ignore: cast_nullable_to_non_nullable
-              as String?,
-      editsComputer: freezed == editsComputer
-          ? _value.editsComputer
-          : editsComputer // ignore: cast_nullable_to_non_nullable
-              as EditsComputer?,
-    ));
-  }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$LintResult extends LintResult {
-  const _$LintResult(
-      {required this.code,
-      @Assert('span.sourceUrl != null')
-      @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-          required this.span,
-      required this.message,
-      required this.severity,
-      this.correction,
-      @JsonKey(ignore: true)
-          this.editsComputer,
-      final String? $type})
-      : $type = $type ?? 'lint',
-        super._();
 
-  factory _$LintResult.fromJson(Map<String, dynamic> json) =>
-      _$$LintResultFromJson(json);
+class LintResult extends AnalysisResult implements Comparable<AnalysisResult> {
+  const LintResult({required this.code, @Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson) required this.span, required this.message, required this.severity, this.correction, @JsonKey(includeFromJson: false, includeToJson: false) this.editsComputer,  String? $type}): $type = $type ?? 'lint',super._();
+  factory LintResult.fromJson(Map<String, dynamic> json) => _$LintResultFromJson(json);
 
-  @override
-  final RuleCode code;
-  @override
-  @Assert('span.sourceUrl != null')
-  @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-  final SourceSpan span;
-  @override
-  final String message;
-  @override
-  final LintSeverity severity;
-  @override
-  final String? correction;
-  @override
-  @JsonKey(ignore: true)
-  final EditsComputer? editsComputer;
+@override final  RuleCode code;
+@Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson) final  SourceSpan span;
+ final  String message;
+ final  LintSeverity severity;
+ final  String? correction;
+@JsonKey(includeFromJson: false, includeToJson: false) final  EditsComputer? editsComputer;
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
+@JsonKey(name: 'runtimeType')
+final String $type;
 
-  @override
-  String toString() {
+
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LintResultCopyWith<LintResult> get copyWith => _$LintResultCopyWithImpl<LintResult>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LintResultToJson(this, );
+}
+
+
+
+@override
+String toString() {
     return 'AnalysisResult.lint(code: $code, span: $span, message: $message, severity: $severity, correction: $correction, editsComputer: $editsComputer)';
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LintResultCopyWith<_$LintResult> get copyWith =>
-      __$$LintResultCopyWithImpl<_$LintResult>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)
-        lint,
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)
-        lintWithEdits,
-    required TResult Function(RuleCode code, List<Object> data) totalData,
-    required TResult Function(RuleCode code, Object data) singleData,
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)
-        assist,
-    required TResult Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)
-        assistWithEdits,
-  }) {
-    return lint(code, span, message, severity, correction, editsComputer);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        lint,
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)?
-        lintWithEdits,
-    TResult? Function(RuleCode code, List<Object> data)? totalData,
-    TResult? Function(RuleCode code, Object data)? singleData,
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        assist,
-    TResult? Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)?
-        assistWithEdits,
-  }) {
-    return lint?.call(code, span, message, severity, correction, editsComputer);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        lint,
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)?
-        lintWithEdits,
-    TResult Function(RuleCode code, List<Object> data)? totalData,
-    TResult Function(RuleCode code, Object data)? singleData,
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        assist,
-    TResult Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)?
-        assistWithEdits,
-    required TResult orElse(),
-  }) {
-    if (lint != null) {
-      return lint(code, span, message, severity, correction, editsComputer);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LintResult value) lint,
-    required TResult Function(LintWithEditsResult value) lintWithEdits,
-    required TResult Function(TotalDataResult value) totalData,
-    required TResult Function(SingleDataResult value) singleData,
-    required TResult Function(AssistResult value) assist,
-    required TResult Function(AssistWithEditsResult value) assistWithEdits,
-  }) {
-    return lint(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LintResult value)? lint,
-    TResult? Function(LintWithEditsResult value)? lintWithEdits,
-    TResult? Function(TotalDataResult value)? totalData,
-    TResult? Function(SingleDataResult value)? singleData,
-    TResult? Function(AssistResult value)? assist,
-    TResult? Function(AssistWithEditsResult value)? assistWithEdits,
-  }) {
-    return lint?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LintResult value)? lint,
-    TResult Function(LintWithEditsResult value)? lintWithEdits,
-    TResult Function(TotalDataResult value)? totalData,
-    TResult Function(SingleDataResult value)? singleData,
-    TResult Function(AssistResult value)? assist,
-    TResult Function(AssistWithEditsResult value)? assistWithEdits,
-    required TResult orElse(),
-  }) {
-    if (lint != null) {
-      return lint(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$LintResultToJson(
-      this,
-    );
-  }
 }
 
-abstract class LintResult extends AnalysisResult
-    implements Comparable<AnalysisResult> {
-  const factory LintResult(
-      {required final RuleCode code,
-      @Assert('span.sourceUrl != null')
-      @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-          required final SourceSpan span,
-      required final String message,
-      required final LintSeverity severity,
-      final String? correction,
-      @JsonKey(ignore: true)
-          final EditsComputer? editsComputer}) = _$LintResult;
-  const LintResult._() : super._();
 
-  factory LintResult.fromJson(Map<String, dynamic> json) =
-      _$LintResult.fromJson;
-
-  @override
-  RuleCode get code;
-  @Assert('span.sourceUrl != null')
-  @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-  SourceSpan get span;
-  String get message;
-  LintSeverity get severity;
-  String? get correction;
-  @JsonKey(ignore: true)
-  EditsComputer? get editsComputer;
-  @override
-  @JsonKey(ignore: true)
-  _$$LintResultCopyWith<_$LintResult> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$LintWithEditsResultCopyWith<$Res>
-    implements $AnalysisResultCopyWith<$Res> {
-  factory _$$LintWithEditsResultCopyWith(_$LintWithEditsResult value,
-          $Res Function(_$LintWithEditsResult) then) =
-      __$$LintWithEditsResultCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {RuleCode code,
-      @Assert('span.sourceUrl != null')
-      @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-          SourceSpan span,
-      String message,
-      LintSeverity severity,
-      String? correction,
-      List<EditResult> edits});
+abstract mixin class $LintResultCopyWith<$Res> implements $AnalysisResultCopyWith<$Res> {
+  factory $LintResultCopyWith(LintResult value, $Res Function(LintResult) _then) = _$LintResultCopyWithImpl;
+@override @useResult
+$Res call({
+ RuleCode code,@Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson) SourceSpan span, String message, LintSeverity severity, String? correction,@JsonKey(includeFromJson: false, includeToJson: false) EditsComputer? editsComputer
+});
 
-  @override
-  $RuleCodeCopyWith<$Res> get code;
+
+@override $RuleCodeCopyWith<$Res> get code;
+
+}
+/// @nodoc
+class _$LintResultCopyWithImpl<$Res>
+    implements $LintResultCopyWith<$Res> {
+  _$LintResultCopyWithImpl(this._self, this._then);
+
+  final LintResult _self;
+  final $Res Function(LintResult) _then;
+
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? code = null,Object? span = null,Object? message = null,Object? severity = null,Object? correction = freezed,Object? editsComputer = freezed,}) {
+  return _then(LintResult(
+code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
+as RuleCode,span: null == span ? _self.span : span // ignore: cast_nullable_to_non_nullable
+as SourceSpan,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,severity: null == severity ? _self.severity : severity // ignore: cast_nullable_to_non_nullable
+as LintSeverity,correction: freezed == correction ? _self.correction : correction // ignore: cast_nullable_to_non_nullable
+as String?,editsComputer: freezed == editsComputer ? _self.editsComputer : editsComputer // ignore: cast_nullable_to_non_nullable
+as EditsComputer?,
+  ));
 }
 
-/// @nodoc
-class __$$LintWithEditsResultCopyWithImpl<$Res>
-    extends _$AnalysisResultCopyWithImpl<$Res, _$LintWithEditsResult>
-    implements _$$LintWithEditsResultCopyWith<$Res> {
-  __$$LintWithEditsResultCopyWithImpl(
-      _$LintWithEditsResult _value, $Res Function(_$LintWithEditsResult) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? code = null,
-    Object? span = null,
-    Object? message = null,
-    Object? severity = null,
-    Object? correction = freezed,
-    Object? edits = null,
-  }) {
-    return _then(_$LintWithEditsResult(
-      code: null == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as RuleCode,
-      span: null == span
-          ? _value.span
-          : span // ignore: cast_nullable_to_non_nullable
-              as SourceSpan,
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-      severity: null == severity
-          ? _value.severity
-          : severity // ignore: cast_nullable_to_non_nullable
-              as LintSeverity,
-      correction: freezed == correction
-          ? _value.correction
-          : correction // ignore: cast_nullable_to_non_nullable
-              as String?,
-      edits: null == edits
-          ? _value._edits
-          : edits // ignore: cast_nullable_to_non_nullable
-              as List<EditResult>,
-    ));
-  }
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RuleCodeCopyWith<$Res> get code {
+  
+  return $RuleCodeCopyWith<$Res>(_self.code, (value) {
+    return _then(_self.copyWith(code: value));
+  });
+}
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$LintWithEditsResult extends LintWithEditsResult {
-  const _$LintWithEditsResult(
-      {required this.code,
-      @Assert('span.sourceUrl != null')
-      @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-          required this.span,
-      required this.message,
-      required this.severity,
-      this.correction,
-      required final List<EditResult> edits,
-      final String? $type})
-      : _edits = edits,
-        $type = $type ?? 'lintWithEdits',
-        super._();
 
-  factory _$LintWithEditsResult.fromJson(Map<String, dynamic> json) =>
-      _$$LintWithEditsResultFromJson(json);
+class LintWithEditsResult extends AnalysisResult implements Comparable<AnalysisResult> {
+  const LintWithEditsResult({required this.code, @Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson) required this.span, required this.message, required this.severity, this.correction, required  List<EditResult> edits,  String? $type}): _edits = edits,$type = $type ?? 'lintWithEdits',super._();
+  factory LintWithEditsResult.fromJson(Map<String, dynamic> json) => _$LintWithEditsResultFromJson(json);
 
-  @override
-  final RuleCode code;
-  @override
-  @Assert('span.sourceUrl != null')
-  @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-  final SourceSpan span;
-  @override
-  final String message;
-  @override
-  final LintSeverity severity;
-  @override
-  final String? correction;
-  final List<EditResult> _edits;
-  @override
-  List<EditResult> get edits {
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_edits);
-  }
+@override final  RuleCode code;
+@Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson) final  SourceSpan span;
+ final  String message;
+ final  LintSeverity severity;
+ final  String? correction;
+ final  List<EditResult> _edits;
+ List<EditResult> get edits {
+  if (_edits is EqualUnmodifiableListView) return _edits;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_edits);
+}
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
 
-  @override
-  String toString() {
+@JsonKey(name: 'runtimeType')
+final String $type;
+
+
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LintWithEditsResultCopyWith<LintWithEditsResult> get copyWith => _$LintWithEditsResultCopyWithImpl<LintWithEditsResult>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LintWithEditsResultToJson(this, );
+}
+
+
+
+@override
+String toString() {
     return 'AnalysisResult.lintWithEdits(code: $code, span: $span, message: $message, severity: $severity, correction: $correction, edits: $edits)';
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LintWithEditsResultCopyWith<_$LintWithEditsResult> get copyWith =>
-      __$$LintWithEditsResultCopyWithImpl<_$LintWithEditsResult>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)
-        lint,
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)
-        lintWithEdits,
-    required TResult Function(RuleCode code, List<Object> data) totalData,
-    required TResult Function(RuleCode code, Object data) singleData,
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)
-        assist,
-    required TResult Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)
-        assistWithEdits,
-  }) {
-    return lintWithEdits(code, span, message, severity, correction, edits);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        lint,
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)?
-        lintWithEdits,
-    TResult? Function(RuleCode code, List<Object> data)? totalData,
-    TResult? Function(RuleCode code, Object data)? singleData,
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        assist,
-    TResult? Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)?
-        assistWithEdits,
-  }) {
-    return lintWithEdits?.call(
-        code, span, message, severity, correction, edits);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        lint,
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)?
-        lintWithEdits,
-    TResult Function(RuleCode code, List<Object> data)? totalData,
-    TResult Function(RuleCode code, Object data)? singleData,
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        assist,
-    TResult Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)?
-        assistWithEdits,
-    required TResult orElse(),
-  }) {
-    if (lintWithEdits != null) {
-      return lintWithEdits(code, span, message, severity, correction, edits);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LintResult value) lint,
-    required TResult Function(LintWithEditsResult value) lintWithEdits,
-    required TResult Function(TotalDataResult value) totalData,
-    required TResult Function(SingleDataResult value) singleData,
-    required TResult Function(AssistResult value) assist,
-    required TResult Function(AssistWithEditsResult value) assistWithEdits,
-  }) {
-    return lintWithEdits(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LintResult value)? lint,
-    TResult? Function(LintWithEditsResult value)? lintWithEdits,
-    TResult? Function(TotalDataResult value)? totalData,
-    TResult? Function(SingleDataResult value)? singleData,
-    TResult? Function(AssistResult value)? assist,
-    TResult? Function(AssistWithEditsResult value)? assistWithEdits,
-  }) {
-    return lintWithEdits?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LintResult value)? lint,
-    TResult Function(LintWithEditsResult value)? lintWithEdits,
-    TResult Function(TotalDataResult value)? totalData,
-    TResult Function(SingleDataResult value)? singleData,
-    TResult Function(AssistResult value)? assist,
-    TResult Function(AssistWithEditsResult value)? assistWithEdits,
-    required TResult orElse(),
-  }) {
-    if (lintWithEdits != null) {
-      return lintWithEdits(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$LintWithEditsResultToJson(
-      this,
-    );
-  }
 }
 
-abstract class LintWithEditsResult extends AnalysisResult
-    implements Comparable<AnalysisResult> {
-  const factory LintWithEditsResult(
-      {required final RuleCode code,
-      @Assert('span.sourceUrl != null')
-      @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-          required final SourceSpan span,
-      required final String message,
-      required final LintSeverity severity,
-      final String? correction,
-      required final List<EditResult> edits}) = _$LintWithEditsResult;
-  const LintWithEditsResult._() : super._();
 
-  factory LintWithEditsResult.fromJson(Map<String, dynamic> json) =
-      _$LintWithEditsResult.fromJson;
-
-  @override
-  RuleCode get code;
-  @Assert('span.sourceUrl != null')
-  @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-  SourceSpan get span;
-  String get message;
-  LintSeverity get severity;
-  String? get correction;
-  List<EditResult> get edits;
-  @override
-  @JsonKey(ignore: true)
-  _$$LintWithEditsResultCopyWith<_$LintWithEditsResult> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$TotalDataResultCopyWith<$Res>
-    implements $AnalysisResultCopyWith<$Res> {
-  factory _$$TotalDataResultCopyWith(
-          _$TotalDataResult value, $Res Function(_$TotalDataResult) then) =
-      __$$TotalDataResultCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({RuleCode code, List<Object> data});
+abstract mixin class $LintWithEditsResultCopyWith<$Res> implements $AnalysisResultCopyWith<$Res> {
+  factory $LintWithEditsResultCopyWith(LintWithEditsResult value, $Res Function(LintWithEditsResult) _then) = _$LintWithEditsResultCopyWithImpl;
+@override @useResult
+$Res call({
+ RuleCode code,@Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson) SourceSpan span, String message, LintSeverity severity, String? correction, List<EditResult> edits
+});
 
-  @override
-  $RuleCodeCopyWith<$Res> get code;
+
+@override $RuleCodeCopyWith<$Res> get code;
+
+}
+/// @nodoc
+class _$LintWithEditsResultCopyWithImpl<$Res>
+    implements $LintWithEditsResultCopyWith<$Res> {
+  _$LintWithEditsResultCopyWithImpl(this._self, this._then);
+
+  final LintWithEditsResult _self;
+  final $Res Function(LintWithEditsResult) _then;
+
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? code = null,Object? span = null,Object? message = null,Object? severity = null,Object? correction = freezed,Object? edits = null,}) {
+  return _then(LintWithEditsResult(
+code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
+as RuleCode,span: null == span ? _self.span : span // ignore: cast_nullable_to_non_nullable
+as SourceSpan,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,severity: null == severity ? _self.severity : severity // ignore: cast_nullable_to_non_nullable
+as LintSeverity,correction: freezed == correction ? _self.correction : correction // ignore: cast_nullable_to_non_nullable
+as String?,edits: null == edits ? _self._edits : edits // ignore: cast_nullable_to_non_nullable
+as List<EditResult>,
+  ));
 }
 
-/// @nodoc
-class __$$TotalDataResultCopyWithImpl<$Res>
-    extends _$AnalysisResultCopyWithImpl<$Res, _$TotalDataResult>
-    implements _$$TotalDataResultCopyWith<$Res> {
-  __$$TotalDataResultCopyWithImpl(
-      _$TotalDataResult _value, $Res Function(_$TotalDataResult) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? code = null,
-    Object? data = null,
-  }) {
-    return _then(_$TotalDataResult(
-      code: null == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as RuleCode,
-      data: null == data
-          ? _value._data
-          : data // ignore: cast_nullable_to_non_nullable
-              as List<Object>,
-    ));
-  }
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RuleCodeCopyWith<$Res> get code {
+  
+  return $RuleCodeCopyWith<$Res>(_self.code, (value) {
+    return _then(_self.copyWith(code: value));
+  });
+}
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$TotalDataResult extends TotalDataResult {
-  const _$TotalDataResult(
-      {required this.code,
-      required final List<Object> data,
-      final String? $type})
-      : _data = data,
-        $type = $type ?? 'totalData',
-        super._();
 
-  factory _$TotalDataResult.fromJson(Map<String, dynamic> json) =>
-      _$$TotalDataResultFromJson(json);
+class TotalDataResult extends AnalysisResult {
+  const TotalDataResult({required this.code, required  List<Object> data,  String? $type}): _data = data,$type = $type ?? 'totalData',super._();
+  factory TotalDataResult.fromJson(Map<String, dynamic> json) => _$TotalDataResultFromJson(json);
 
-  @override
-  final RuleCode code;
-  final List<Object> _data;
-  @override
-  List<Object> get data {
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_data);
-  }
+@override final  RuleCode code;
+ final  List<Object> _data;
+ List<Object> get data {
+  if (_data is EqualUnmodifiableListView) return _data;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_data);
+}
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
 
-  @override
-  String toString() {
+@JsonKey(name: 'runtimeType')
+final String $type;
+
+
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TotalDataResultCopyWith<TotalDataResult> get copyWith => _$TotalDataResultCopyWithImpl<TotalDataResult>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TotalDataResultToJson(this, );
+}
+
+
+
+@override
+String toString() {
     return 'AnalysisResult.totalData(code: $code, data: $data)';
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$TotalDataResultCopyWith<_$TotalDataResult> get copyWith =>
-      __$$TotalDataResultCopyWithImpl<_$TotalDataResult>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)
-        lint,
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)
-        lintWithEdits,
-    required TResult Function(RuleCode code, List<Object> data) totalData,
-    required TResult Function(RuleCode code, Object data) singleData,
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)
-        assist,
-    required TResult Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)
-        assistWithEdits,
-  }) {
-    return totalData(code, data);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        lint,
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)?
-        lintWithEdits,
-    TResult? Function(RuleCode code, List<Object> data)? totalData,
-    TResult? Function(RuleCode code, Object data)? singleData,
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        assist,
-    TResult? Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)?
-        assistWithEdits,
-  }) {
-    return totalData?.call(code, data);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        lint,
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)?
-        lintWithEdits,
-    TResult Function(RuleCode code, List<Object> data)? totalData,
-    TResult Function(RuleCode code, Object data)? singleData,
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        assist,
-    TResult Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)?
-        assistWithEdits,
-    required TResult orElse(),
-  }) {
-    if (totalData != null) {
-      return totalData(code, data);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LintResult value) lint,
-    required TResult Function(LintWithEditsResult value) lintWithEdits,
-    required TResult Function(TotalDataResult value) totalData,
-    required TResult Function(SingleDataResult value) singleData,
-    required TResult Function(AssistResult value) assist,
-    required TResult Function(AssistWithEditsResult value) assistWithEdits,
-  }) {
-    return totalData(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LintResult value)? lint,
-    TResult? Function(LintWithEditsResult value)? lintWithEdits,
-    TResult? Function(TotalDataResult value)? totalData,
-    TResult? Function(SingleDataResult value)? singleData,
-    TResult? Function(AssistResult value)? assist,
-    TResult? Function(AssistWithEditsResult value)? assistWithEdits,
-  }) {
-    return totalData?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LintResult value)? lint,
-    TResult Function(LintWithEditsResult value)? lintWithEdits,
-    TResult Function(TotalDataResult value)? totalData,
-    TResult Function(SingleDataResult value)? singleData,
-    TResult Function(AssistResult value)? assist,
-    TResult Function(AssistWithEditsResult value)? assistWithEdits,
-    required TResult orElse(),
-  }) {
-    if (totalData != null) {
-      return totalData(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$TotalDataResultToJson(
-      this,
-    );
-  }
 }
 
-abstract class TotalDataResult extends AnalysisResult {
-  const factory TotalDataResult(
-      {required final RuleCode code,
-      required final List<Object> data}) = _$TotalDataResult;
-  const TotalDataResult._() : super._();
 
-  factory TotalDataResult.fromJson(Map<String, dynamic> json) =
-      _$TotalDataResult.fromJson;
-
-  @override
-  RuleCode get code;
-  List<Object> get data;
-  @override
-  @JsonKey(ignore: true)
-  _$$TotalDataResultCopyWith<_$TotalDataResult> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$SingleDataResultCopyWith<$Res>
-    implements $AnalysisResultCopyWith<$Res> {
-  factory _$$SingleDataResultCopyWith(
-          _$SingleDataResult value, $Res Function(_$SingleDataResult) then) =
-      __$$SingleDataResultCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({RuleCode code, Object data});
+abstract mixin class $TotalDataResultCopyWith<$Res> implements $AnalysisResultCopyWith<$Res> {
+  factory $TotalDataResultCopyWith(TotalDataResult value, $Res Function(TotalDataResult) _then) = _$TotalDataResultCopyWithImpl;
+@override @useResult
+$Res call({
+ RuleCode code, List<Object> data
+});
 
-  @override
-  $RuleCodeCopyWith<$Res> get code;
+
+@override $RuleCodeCopyWith<$Res> get code;
+
+}
+/// @nodoc
+class _$TotalDataResultCopyWithImpl<$Res>
+    implements $TotalDataResultCopyWith<$Res> {
+  _$TotalDataResultCopyWithImpl(this._self, this._then);
+
+  final TotalDataResult _self;
+  final $Res Function(TotalDataResult) _then;
+
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? code = null,Object? data = null,}) {
+  return _then(TotalDataResult(
+code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
+as RuleCode,data: null == data ? _self._data : data // ignore: cast_nullable_to_non_nullable
+as List<Object>,
+  ));
 }
 
-/// @nodoc
-class __$$SingleDataResultCopyWithImpl<$Res>
-    extends _$AnalysisResultCopyWithImpl<$Res, _$SingleDataResult>
-    implements _$$SingleDataResultCopyWith<$Res> {
-  __$$SingleDataResultCopyWithImpl(
-      _$SingleDataResult _value, $Res Function(_$SingleDataResult) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? code = null,
-    Object? data = null,
-  }) {
-    return _then(_$SingleDataResult(
-      code: null == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as RuleCode,
-      data: null == data ? _value.data : data,
-    ));
-  }
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RuleCodeCopyWith<$Res> get code {
+  
+  return $RuleCodeCopyWith<$Res>(_self.code, (value) {
+    return _then(_self.copyWith(code: value));
+  });
+}
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$SingleDataResult extends SingleDataResult {
-  const _$SingleDataResult(
-      {required this.code, required this.data, final String? $type})
-      : $type = $type ?? 'singleData',
-        super._();
 
-  factory _$SingleDataResult.fromJson(Map<String, dynamic> json) =>
-      _$$SingleDataResultFromJson(json);
+class SingleDataResult extends AnalysisResult {
+  const SingleDataResult({required this.code, required this.data,  String? $type}): $type = $type ?? 'singleData',super._();
+  factory SingleDataResult.fromJson(Map<String, dynamic> json) => _$SingleDataResultFromJson(json);
 
-  @override
-  final RuleCode code;
-  @override
-  final Object data;
+@override final  RuleCode code;
+ final  Object data;
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
+@JsonKey(name: 'runtimeType')
+final String $type;
 
-  @override
-  String toString() {
+
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SingleDataResultCopyWith<SingleDataResult> get copyWith => _$SingleDataResultCopyWithImpl<SingleDataResult>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SingleDataResultToJson(this, );
+}
+
+
+
+@override
+String toString() {
     return 'AnalysisResult.singleData(code: $code, data: $data)';
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$SingleDataResultCopyWith<_$SingleDataResult> get copyWith =>
-      __$$SingleDataResultCopyWithImpl<_$SingleDataResult>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)
-        lint,
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)
-        lintWithEdits,
-    required TResult Function(RuleCode code, List<Object> data) totalData,
-    required TResult Function(RuleCode code, Object data) singleData,
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)
-        assist,
-    required TResult Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)
-        assistWithEdits,
-  }) {
-    return singleData(code, data);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        lint,
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)?
-        lintWithEdits,
-    TResult? Function(RuleCode code, List<Object> data)? totalData,
-    TResult? Function(RuleCode code, Object data)? singleData,
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        assist,
-    TResult? Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)?
-        assistWithEdits,
-  }) {
-    return singleData?.call(code, data);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        lint,
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)?
-        lintWithEdits,
-    TResult Function(RuleCode code, List<Object> data)? totalData,
-    TResult Function(RuleCode code, Object data)? singleData,
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        assist,
-    TResult Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)?
-        assistWithEdits,
-    required TResult orElse(),
-  }) {
-    if (singleData != null) {
-      return singleData(code, data);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LintResult value) lint,
-    required TResult Function(LintWithEditsResult value) lintWithEdits,
-    required TResult Function(TotalDataResult value) totalData,
-    required TResult Function(SingleDataResult value) singleData,
-    required TResult Function(AssistResult value) assist,
-    required TResult Function(AssistWithEditsResult value) assistWithEdits,
-  }) {
-    return singleData(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LintResult value)? lint,
-    TResult? Function(LintWithEditsResult value)? lintWithEdits,
-    TResult? Function(TotalDataResult value)? totalData,
-    TResult? Function(SingleDataResult value)? singleData,
-    TResult? Function(AssistResult value)? assist,
-    TResult? Function(AssistWithEditsResult value)? assistWithEdits,
-  }) {
-    return singleData?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LintResult value)? lint,
-    TResult Function(LintWithEditsResult value)? lintWithEdits,
-    TResult Function(TotalDataResult value)? totalData,
-    TResult Function(SingleDataResult value)? singleData,
-    TResult Function(AssistResult value)? assist,
-    TResult Function(AssistWithEditsResult value)? assistWithEdits,
-    required TResult orElse(),
-  }) {
-    if (singleData != null) {
-      return singleData(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$SingleDataResultToJson(
-      this,
-    );
-  }
 }
 
-abstract class SingleDataResult extends AnalysisResult {
-  const factory SingleDataResult(
-      {required final RuleCode code,
-      required final Object data}) = _$SingleDataResult;
-  const SingleDataResult._() : super._();
 
-  factory SingleDataResult.fromJson(Map<String, dynamic> json) =
-      _$SingleDataResult.fromJson;
-
-  @override
-  RuleCode get code;
-  Object get data;
-  @override
-  @JsonKey(ignore: true)
-  _$$SingleDataResultCopyWith<_$SingleDataResult> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$AssistResultCopyWith<$Res>
-    implements $AnalysisResultCopyWith<$Res> {
-  factory _$$AssistResultCopyWith(
-          _$AssistResult value, $Res Function(_$AssistResult) then) =
-      __$$AssistResultCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {RuleCode code,
-      @Assert('span.sourceUrl != null')
-      @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-          SourceSpan span,
-      @JsonKey(ignore: true)
-          EditsComputer? editsComputer});
+abstract mixin class $SingleDataResultCopyWith<$Res> implements $AnalysisResultCopyWith<$Res> {
+  factory $SingleDataResultCopyWith(SingleDataResult value, $Res Function(SingleDataResult) _then) = _$SingleDataResultCopyWithImpl;
+@override @useResult
+$Res call({
+ RuleCode code, Object data
+});
 
-  @override
-  $RuleCodeCopyWith<$Res> get code;
+
+@override $RuleCodeCopyWith<$Res> get code;
+
+}
+/// @nodoc
+class _$SingleDataResultCopyWithImpl<$Res>
+    implements $SingleDataResultCopyWith<$Res> {
+  _$SingleDataResultCopyWithImpl(this._self, this._then);
+
+  final SingleDataResult _self;
+  final $Res Function(SingleDataResult) _then;
+
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? code = null,Object? data = null,}) {
+  return _then(SingleDataResult(
+code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
+as RuleCode,data: null == data ? _self.data : data ,
+  ));
 }
 
-/// @nodoc
-class __$$AssistResultCopyWithImpl<$Res>
-    extends _$AnalysisResultCopyWithImpl<$Res, _$AssistResult>
-    implements _$$AssistResultCopyWith<$Res> {
-  __$$AssistResultCopyWithImpl(
-      _$AssistResult _value, $Res Function(_$AssistResult) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? code = null,
-    Object? span = null,
-    Object? editsComputer = freezed,
-  }) {
-    return _then(_$AssistResult(
-      code: null == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as RuleCode,
-      span: null == span
-          ? _value.span
-          : span // ignore: cast_nullable_to_non_nullable
-              as SourceSpan,
-      editsComputer: freezed == editsComputer
-          ? _value.editsComputer
-          : editsComputer // ignore: cast_nullable_to_non_nullable
-              as EditsComputer?,
-    ));
-  }
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RuleCodeCopyWith<$Res> get code {
+  
+  return $RuleCodeCopyWith<$Res>(_self.code, (value) {
+    return _then(_self.copyWith(code: value));
+  });
+}
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$AssistResult extends AssistResult {
-  const _$AssistResult(
-      {required this.code,
-      @Assert('span.sourceUrl != null')
-      @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-          required this.span,
-      @JsonKey(ignore: true)
-          this.editsComputer,
-      final String? $type})
-      : $type = $type ?? 'assist',
-        super._();
 
-  factory _$AssistResult.fromJson(Map<String, dynamic> json) =>
-      _$$AssistResultFromJson(json);
+class AssistResult extends AnalysisResult {
+  const AssistResult({required this.code, @Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson) required this.span, @JsonKey(includeFromJson: false, includeToJson: false) this.editsComputer,  String? $type}): $type = $type ?? 'assist',super._();
+  factory AssistResult.fromJson(Map<String, dynamic> json) => _$AssistResultFromJson(json);
 
-  @override
-  final RuleCode code;
-  @override
-  @Assert('span.sourceUrl != null')
-  @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-  final SourceSpan span;
-  @override
-  @JsonKey(ignore: true)
-  final EditsComputer? editsComputer;
+@override final  RuleCode code;
+@Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson) final  SourceSpan span;
+@JsonKey(includeFromJson: false, includeToJson: false) final  EditsComputer? editsComputer;
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
+@JsonKey(name: 'runtimeType')
+final String $type;
 
-  @override
-  String toString() {
+
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AssistResultCopyWith<AssistResult> get copyWith => _$AssistResultCopyWithImpl<AssistResult>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$AssistResultToJson(this, );
+}
+
+
+
+@override
+String toString() {
     return 'AnalysisResult.assist(code: $code, span: $span, editsComputer: $editsComputer)';
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$AssistResultCopyWith<_$AssistResult> get copyWith =>
-      __$$AssistResultCopyWithImpl<_$AssistResult>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)
-        lint,
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)
-        lintWithEdits,
-    required TResult Function(RuleCode code, List<Object> data) totalData,
-    required TResult Function(RuleCode code, Object data) singleData,
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)
-        assist,
-    required TResult Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)
-        assistWithEdits,
-  }) {
-    return assist(code, span, editsComputer);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        lint,
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)?
-        lintWithEdits,
-    TResult? Function(RuleCode code, List<Object> data)? totalData,
-    TResult? Function(RuleCode code, Object data)? singleData,
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        assist,
-    TResult? Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)?
-        assistWithEdits,
-  }) {
-    return assist?.call(code, span, editsComputer);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        lint,
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)?
-        lintWithEdits,
-    TResult Function(RuleCode code, List<Object> data)? totalData,
-    TResult Function(RuleCode code, Object data)? singleData,
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        assist,
-    TResult Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)?
-        assistWithEdits,
-    required TResult orElse(),
-  }) {
-    if (assist != null) {
-      return assist(code, span, editsComputer);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LintResult value) lint,
-    required TResult Function(LintWithEditsResult value) lintWithEdits,
-    required TResult Function(TotalDataResult value) totalData,
-    required TResult Function(SingleDataResult value) singleData,
-    required TResult Function(AssistResult value) assist,
-    required TResult Function(AssistWithEditsResult value) assistWithEdits,
-  }) {
-    return assist(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LintResult value)? lint,
-    TResult? Function(LintWithEditsResult value)? lintWithEdits,
-    TResult? Function(TotalDataResult value)? totalData,
-    TResult? Function(SingleDataResult value)? singleData,
-    TResult? Function(AssistResult value)? assist,
-    TResult? Function(AssistWithEditsResult value)? assistWithEdits,
-  }) {
-    return assist?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LintResult value)? lint,
-    TResult Function(LintWithEditsResult value)? lintWithEdits,
-    TResult Function(TotalDataResult value)? totalData,
-    TResult Function(SingleDataResult value)? singleData,
-    TResult Function(AssistResult value)? assist,
-    TResult Function(AssistWithEditsResult value)? assistWithEdits,
-    required TResult orElse(),
-  }) {
-    if (assist != null) {
-      return assist(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$AssistResultToJson(
-      this,
-    );
-  }
 }
 
-abstract class AssistResult extends AnalysisResult {
-  const factory AssistResult(
-      {required final RuleCode code,
-      @Assert('span.sourceUrl != null')
-      @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-          required final SourceSpan span,
-      @JsonKey(ignore: true)
-          final EditsComputer? editsComputer}) = _$AssistResult;
-  const AssistResult._() : super._();
 
-  factory AssistResult.fromJson(Map<String, dynamic> json) =
-      _$AssistResult.fromJson;
-
-  @override
-  RuleCode get code;
-  @Assert('span.sourceUrl != null')
-  @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-  SourceSpan get span;
-  @JsonKey(ignore: true)
-  EditsComputer? get editsComputer;
-  @override
-  @JsonKey(ignore: true)
-  _$$AssistResultCopyWith<_$AssistResult> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$AssistWithEditsResultCopyWith<$Res>
-    implements $AnalysisResultCopyWith<$Res> {
-  factory _$$AssistWithEditsResultCopyWith(_$AssistWithEditsResult value,
-          $Res Function(_$AssistWithEditsResult) then) =
-      __$$AssistWithEditsResultCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {RuleCode code,
-      @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-          SourceSpan span,
-      List<EditResult> edits});
+abstract mixin class $AssistResultCopyWith<$Res> implements $AnalysisResultCopyWith<$Res> {
+  factory $AssistResultCopyWith(AssistResult value, $Res Function(AssistResult) _then) = _$AssistResultCopyWithImpl;
+@override @useResult
+$Res call({
+ RuleCode code,@Assert('span.sourceUrl != null')@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson) SourceSpan span,@JsonKey(includeFromJson: false, includeToJson: false) EditsComputer? editsComputer
+});
 
-  @override
-  $RuleCodeCopyWith<$Res> get code;
+
+@override $RuleCodeCopyWith<$Res> get code;
+
+}
+/// @nodoc
+class _$AssistResultCopyWithImpl<$Res>
+    implements $AssistResultCopyWith<$Res> {
+  _$AssistResultCopyWithImpl(this._self, this._then);
+
+  final AssistResult _self;
+  final $Res Function(AssistResult) _then;
+
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? code = null,Object? span = null,Object? editsComputer = freezed,}) {
+  return _then(AssistResult(
+code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
+as RuleCode,span: null == span ? _self.span : span // ignore: cast_nullable_to_non_nullable
+as SourceSpan,editsComputer: freezed == editsComputer ? _self.editsComputer : editsComputer // ignore: cast_nullable_to_non_nullable
+as EditsComputer?,
+  ));
 }
 
-/// @nodoc
-class __$$AssistWithEditsResultCopyWithImpl<$Res>
-    extends _$AnalysisResultCopyWithImpl<$Res, _$AssistWithEditsResult>
-    implements _$$AssistWithEditsResultCopyWith<$Res> {
-  __$$AssistWithEditsResultCopyWithImpl(_$AssistWithEditsResult _value,
-      $Res Function(_$AssistWithEditsResult) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? code = null,
-    Object? span = null,
-    Object? edits = null,
-  }) {
-    return _then(_$AssistWithEditsResult(
-      code: null == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as RuleCode,
-      span: null == span
-          ? _value.span
-          : span // ignore: cast_nullable_to_non_nullable
-              as SourceSpan,
-      edits: null == edits
-          ? _value._edits
-          : edits // ignore: cast_nullable_to_non_nullable
-              as List<EditResult>,
-    ));
-  }
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RuleCodeCopyWith<$Res> get code {
+  
+  return $RuleCodeCopyWith<$Res>(_self.code, (value) {
+    return _then(_self.copyWith(code: value));
+  });
+}
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$AssistWithEditsResult extends AssistWithEditsResult {
-  const _$AssistWithEditsResult(
-      {required this.code,
-      @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-          required this.span,
-      final List<EditResult> edits = const <EditResult>[],
-      final String? $type})
-      : _edits = edits,
-        $type = $type ?? 'assistWithEdits',
-        super._();
 
-  factory _$AssistWithEditsResult.fromJson(Map<String, dynamic> json) =>
-      _$$AssistWithEditsResultFromJson(json);
+class AssistWithEditsResult extends AnalysisResult {
+  const AssistWithEditsResult({required this.code, @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson) required this.span,  List<EditResult> edits = const <EditResult>[],  String? $type}): _edits = edits,$type = $type ?? 'assistWithEdits',super._();
+  factory AssistWithEditsResult.fromJson(Map<String, dynamic> json) => _$AssistWithEditsResultFromJson(json);
 
-  @override
-  final RuleCode code;
-  @override
-  @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-  final SourceSpan span;
-  final List<EditResult> _edits;
-  @override
-  @JsonKey()
-  List<EditResult> get edits {
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_edits);
-  }
+@override final  RuleCode code;
+@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson) final  SourceSpan span;
+ final  List<EditResult> _edits;
+@JsonKey() List<EditResult> get edits {
+  if (_edits is EqualUnmodifiableListView) return _edits;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_edits);
+}
 
-  @JsonKey(name: 'runtimeType')
-  final String $type;
 
-  @override
-  String toString() {
+@JsonKey(name: 'runtimeType')
+final String $type;
+
+
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AssistWithEditsResultCopyWith<AssistWithEditsResult> get copyWith => _$AssistWithEditsResultCopyWithImpl<AssistWithEditsResult>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$AssistWithEditsResultToJson(this, );
+}
+
+
+
+@override
+String toString() {
     return 'AnalysisResult.assistWithEdits(code: $code, span: $span, edits: $edits)';
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$AssistWithEditsResultCopyWith<_$AssistWithEditsResult> get copyWith =>
-      __$$AssistWithEditsResultCopyWithImpl<_$AssistWithEditsResult>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)
-        lint,
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)
-        lintWithEdits,
-    required TResult Function(RuleCode code, List<Object> data) totalData,
-    required TResult Function(RuleCode code, Object data) singleData,
-    required TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)
-        assist,
-    required TResult Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)
-        assistWithEdits,
-  }) {
-    return assistWithEdits(code, span, edits);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        lint,
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)?
-        lintWithEdits,
-    TResult? Function(RuleCode code, List<Object> data)? totalData,
-    TResult? Function(RuleCode code, Object data)? singleData,
-    TResult? Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        assist,
-    TResult? Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)?
-        assistWithEdits,
-  }) {
-    return assistWithEdits?.call(code, span, edits);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        lint,
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            String message,
-            LintSeverity severity,
-            String? correction,
-            List<EditResult> edits)?
-        lintWithEdits,
-    TResult Function(RuleCode code, List<Object> data)? totalData,
-    TResult Function(RuleCode code, Object data)? singleData,
-    TResult Function(
-            RuleCode code,
-            @Assert('span.sourceUrl != null')
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            @JsonKey(ignore: true)
-                EditsComputer? editsComputer)?
-        assist,
-    TResult Function(
-            RuleCode code,
-            @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-                SourceSpan span,
-            List<EditResult> edits)?
-        assistWithEdits,
-    required TResult orElse(),
-  }) {
-    if (assistWithEdits != null) {
-      return assistWithEdits(code, span, edits);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(LintResult value) lint,
-    required TResult Function(LintWithEditsResult value) lintWithEdits,
-    required TResult Function(TotalDataResult value) totalData,
-    required TResult Function(SingleDataResult value) singleData,
-    required TResult Function(AssistResult value) assist,
-    required TResult Function(AssistWithEditsResult value) assistWithEdits,
-  }) {
-    return assistWithEdits(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(LintResult value)? lint,
-    TResult? Function(LintWithEditsResult value)? lintWithEdits,
-    TResult? Function(TotalDataResult value)? totalData,
-    TResult? Function(SingleDataResult value)? singleData,
-    TResult? Function(AssistResult value)? assist,
-    TResult? Function(AssistWithEditsResult value)? assistWithEdits,
-  }) {
-    return assistWithEdits?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(LintResult value)? lint,
-    TResult Function(LintWithEditsResult value)? lintWithEdits,
-    TResult Function(TotalDataResult value)? totalData,
-    TResult Function(SingleDataResult value)? singleData,
-    TResult Function(AssistResult value)? assist,
-    TResult Function(AssistWithEditsResult value)? assistWithEdits,
-    required TResult orElse(),
-  }) {
-    if (assistWithEdits != null) {
-      return assistWithEdits(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$AssistWithEditsResultToJson(
-      this,
-    );
-  }
 }
 
-abstract class AssistWithEditsResult extends AnalysisResult {
-  const factory AssistWithEditsResult(
-      {required final RuleCode code,
-      @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-          required final SourceSpan span,
-      final List<EditResult> edits}) = _$AssistWithEditsResult;
-  const AssistWithEditsResult._() : super._();
 
-  factory AssistWithEditsResult.fromJson(Map<String, dynamic> json) =
-      _$AssistWithEditsResult.fromJson;
-
-  @override
-  RuleCode get code;
-  @JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson)
-  SourceSpan get span;
-  List<EditResult> get edits;
-  @override
-  @JsonKey(ignore: true)
-  _$$AssistWithEditsResultCopyWith<_$AssistWithEditsResult> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class $AssistWithEditsResultCopyWith<$Res> implements $AnalysisResultCopyWith<$Res> {
+  factory $AssistWithEditsResultCopyWith(AssistWithEditsResult value, $Res Function(AssistWithEditsResult) _then) = _$AssistWithEditsResultCopyWithImpl;
+@override @useResult
+$Res call({
+ RuleCode code,@JsonKey(toJson: sourceSpanToJson, fromJson: sourceSpanFromJson) SourceSpan span, List<EditResult> edits
+});
+
+
+@override $RuleCodeCopyWith<$Res> get code;
+
+}
+/// @nodoc
+class _$AssistWithEditsResultCopyWithImpl<$Res>
+    implements $AssistWithEditsResultCopyWith<$Res> {
+  _$AssistWithEditsResultCopyWithImpl(this._self, this._then);
+
+  final AssistWithEditsResult _self;
+  final $Res Function(AssistWithEditsResult) _then;
+
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? code = null,Object? span = null,Object? edits = null,}) {
+  return _then(AssistWithEditsResult(
+code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
+as RuleCode,span: null == span ? _self.span : span // ignore: cast_nullable_to_non_nullable
+as SourceSpan,edits: null == edits ? _self._edits : edits // ignore: cast_nullable_to_non_nullable
+as List<EditResult>,
+  ));
+}
+
+/// Create a copy of AnalysisResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RuleCodeCopyWith<$Res> get code {
+  
+  return $RuleCodeCopyWith<$Res>(_self.code, (value) {
+    return _then(_self.copyWith(code: value));
+  });
+}
+}
+
+// dart format on

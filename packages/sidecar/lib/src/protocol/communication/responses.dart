@@ -6,7 +6,7 @@ part 'responses.freezed.dart';
 part 'responses.g.dart';
 
 @freezed
-class SidecarResponse with _$SidecarResponse {
+sealed class SidecarResponse with _$SidecarResponse {
   const SidecarResponse._();
   const factory SidecarResponse.contextCollection() = SetWorkspaceResponse;
 

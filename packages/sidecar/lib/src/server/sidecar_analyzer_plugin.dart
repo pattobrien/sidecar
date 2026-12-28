@@ -118,10 +118,6 @@ class SidecarAnalyzerPlugin extends plugin.ServerPlugin {
           final params = plugin.EditGetRefactoringParams.fromRequest(request);
           result = await handleEditGetRefactoring(params);
           break;
-        case plugin.KYTHE_REQUEST_GET_KYTHE_ENTRIES:
-          final params = plugin.KytheGetKytheEntriesParams.fromRequest(request);
-          result = await handleKytheGetKytheEntries(params);
-          break;
         case plugin.PLUGIN_REQUEST_SHUTDOWN:
           final params = plugin.PluginShutdownParams();
           result = await handlePluginShutdown(params);
@@ -162,7 +158,7 @@ class SidecarAnalyzerPlugin extends plugin.ServerPlugin {
       final runner = entry.key;
       final request = QuickFixRequest(file: file, offset: parameters.offset);
       return runner.asyncRequest<QuickFixResponse>(request);
-    })).then((value) => value.whereNotNull());
+    })).then((value) => value.nonNulls);
     // logger.info('handleEditGetFixes = responses: $responses');
 
     // we need to aggregate responses from all runners into one server response
@@ -193,9 +189,6 @@ class SidecarAnalyzerPlugin extends plugin.ServerPlugin {
           break;
         case plugin.WatchEventType.REMOVE:
           // TODO(brianwilkerson) Handle the event.
-          break;
-        default:
-          // Ignore unhandled watch event types.
           break;
       }
     }
@@ -355,8 +348,7 @@ class SidecarAnalyzerPlugin extends plugin.ServerPlugin {
     final service = ref.read(activeProjectServiceProvider);
     final activeContexts =
         service.getActivePackagesFromCollection(contextCollection);
-    ref.read(runnerActiveContextProvider.notifier).state =
-        activeContexts.toList();
+    ref.read(runnerActiveContextProvider.notifier).replace(activeContexts);
     final runners = ref.read(runnersProvider);
 
     await Future.wait(runners.map((runner) async {
@@ -440,8 +432,4 @@ class SidecarAnalyzerPlugin extends plugin.ServerPlugin {
 final analyzerPluginProvider = Provider<SidecarAnalyzerPlugin>(
   SidecarAnalyzerPlugin.new,
   name: 'analyzerPluginProvider',
-  dependencies: [
-    analyzerPluginChannelProvider,
-    serverResourceProvider,
-  ],
 );

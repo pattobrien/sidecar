@@ -16,6 +16,7 @@ import 'package:sidecar/sidecar.dart';
 import 'package:sidecar/src/configurations/sidecar_spec/sidecar_spec.dart';
 import 'package:sidecar/src/services/active_project_service.dart';
 import 'package:sidecar/src/server/server_providers.dart';
+import 'package:sidecar/src/utils/package_config_file.dart';
 
 import 'analysis_options.dart';
 import 'resource_mixin.dart';
@@ -64,12 +65,10 @@ class PackageResource with ResourceMixin {
       final sidecarYamlContents = sidecarProjectConfiguration!.toYamlContent();
       newSidecarOptionsFile(rootPath, sidecarYamlContents);
     }
-    final newFilePath = Uri.file(p.join(
-        io.Directory.current.uri.toFilePath(), kDartTool, kPackageConfigJson));
-    final contents =
-        resourceProvider.getFile(newFilePath.toFilePath()).readAsStringSync();
+    final packageConfigFile = findPackageConfigFile(
+        io.Directory.current.uri, resourceProvider);
     final newPackageConfig = PackageConfig.parseString(
-        contents, Uri(scheme: 'file', path: newFilePath.toFilePath()));
+        packageConfigFile.readAsStringSync(), packageConfigFile.toUri());
     addPackageConfig(newPackageConfig);
     newPubspecYamlFile(Pubspec(projectName));
     createRunner();
@@ -90,11 +89,13 @@ class PackageResource with ResourceMixin {
 
     if (activeContext == null) {
       // throw StateError('Invalid Sidecar directory: $rootPath');
-      workspaceContainer.read(runnerActiveContextProvider.notifier).state = [];
+      workspaceContainer
+          .read(runnerActiveContextProvider.notifier)
+          .replace([]);
     } else {
-      workspaceContainer.read(runnerActiveContextProvider.notifier).state = [
-        activeContext
-      ];
+      workspaceContainer
+          .read(runnerActiveContextProvider.notifier)
+          .replace([activeContext]);
     }
   }
 
@@ -108,7 +109,7 @@ class PackageResource with ResourceMixin {
 name: $projectName
 
 environment:
-  sdk: ">=2.17.5 <2.18.0"
+  sdk: ^3.13.0
 
 dependencies:
   path: ^1.8.0
@@ -119,6 +120,8 @@ dependencies:
 dependency_overrides:
   sidecar:
     path: $sidecarPackagePath
+  sidecar_test:
+    path: ${p.join(p.dirname(sidecarPackagePath), 'sidecar_test')}
 ''';
     return modifyFile(kPubspecYaml, content);
   }

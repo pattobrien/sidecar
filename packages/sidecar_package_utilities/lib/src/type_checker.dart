@@ -89,7 +89,8 @@ abstract class TypeChecker {
   }) {
     if (element == null) return false;
     final uri = Uri(scheme: isFromFile ? 'file' : 'package', path: sourcePath);
-    return element.name == type && element.source?.uri == uri;
+    return element.name == type &&
+        element.firstFragment.libraryFragment?.source.uri == uri;
   }
 
   /// This method is untested.
@@ -124,7 +125,7 @@ abstract class TypeChecker {
 
     final uri = Uri(scheme: isFromFile ? 'file' : 'package', path: sourcePath);
     return interfaceType.element.name == type &&
-        interfaceType.element.source.uri == uri;
+        interfaceType.element.firstFragment.libraryFragment.source.uri == uri;
   }
 
   static bool isThisOrSuperTypeMatch(
@@ -169,7 +170,7 @@ abstract class TypeChecker {
     Element element, {
     bool throwOnUnresolved = true,
   }) {
-    if (element.metadata.isEmpty) {
+    if (element.metadata.annotations.isEmpty) {
       return null;
     }
     final results =
@@ -191,7 +192,7 @@ abstract class TypeChecker {
     Element element, {
     bool throwOnUnresolved = true,
   }) {
-    if (element.metadata.isEmpty) {
+    if (element.metadata.annotations.isEmpty) {
       return null;
     }
     final results =
@@ -212,7 +213,7 @@ abstract class TypeChecker {
     int annotationIndex, {
     bool throwOnUnresolved = true,
   }) {
-    final annotation = element.metadata[annotationIndex];
+    final annotation = element.metadata.annotations[annotationIndex];
     final result = annotation.computeConstantValue();
     if (result == null && throwOnUnresolved) {
       throw UnresolvedAnnotationException._from(element, annotationIndex);
@@ -239,7 +240,7 @@ abstract class TypeChecker {
     bool Function(DartType) predicate, {
     bool throwOnUnresolved = true,
   }) sync* {
-    for (var i = 0; i < element.metadata.length; i++) {
+    for (var i = 0; i < element.metadata.annotations.length; i++) {
       final value = _computeConstantValue(
         element,
         i,
@@ -334,7 +335,7 @@ class _NamedChecker extends TypeChecker {
     if (element == null) return false;
     if (element.name != _name) return false;
 
-    final elementUri = element.librarySource?.uri;
+    final elementUri = element.library?.uri;
 
     return elementUri != null &&
         elementUri.scheme == 'package' &&
@@ -370,7 +371,7 @@ class _DartNamedChecker extends TypeChecker {
     if (element == null) return false;
     if (element.name != _name) return false;
 
-    final elementUri = element.librarySource?.uri;
+    final elementUri = element.library?.uri;
 
     return elementUri != null &&
         elementUri.scheme == 'dart' &&
@@ -495,7 +496,8 @@ class UnresolvedAnnotationException implements Exception {
       final parsedLibrary = annotatedElement.session!
               .getParsedLibraryByElement(annotatedElement.library!)
           as ParsedLibraryResult;
-      final declaration = parsedLibrary.getElementDeclaration(annotatedElement);
+      final declaration = parsedLibrary
+          .getFragmentDeclaration(annotatedElement.firstFragment);
       if (declaration == null) {
         return null;
       }
