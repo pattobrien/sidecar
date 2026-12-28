@@ -7,6 +7,7 @@ import 'package:riverpod/riverpod.dart';
 import '../../client/cli_client.dart';
 import '../../client/client.dart';
 import '../../client/hot_reloader.dart';
+import '../../reports/reporter.dart';
 import '../../reports/stdout_reporter.dart';
 
 /// Run Sidecar from CLI or Debugger.
@@ -18,11 +19,12 @@ Future<void> startSidecarCli(
   final isDebug = args.any((arg) => arg == 'debug' || arg == '--debug');
   final container = ProviderContainer(retry: (_, _) => null, overrides: [
     analyzerClientProvider.overrideWith((ref) => ref.watch(cliClientProvider)),
+    reporterProvider.overrideWith((ref) => ref.watch(stdoutReportProvider)),
   ]);
   await runZonedGuarded<Future<void>>(
     () async {
       final client = container.read(analyzerClientProvider);
-      final reporter = container.read(stdoutReportProvider);
+      final reporter = container.read(reporterProvider);
       await client.openWorkspace();
       final hasErrors = reporter.hasErrors(isStrictMode: isStrictMode);
       reporter.print();

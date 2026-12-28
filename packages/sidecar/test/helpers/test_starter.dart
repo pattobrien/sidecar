@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:riverpod/riverpod.dart';
 import 'package:sidecar/src/client/cli_client.dart';
 import 'package:sidecar/src/client/client.dart';
+import 'package:sidecar/src/reports/reporter.dart';
 import 'package:sidecar/src/reports/stdout_reporter.dart';
 import 'package:sidecar/src/server/starters/cli_starter.dart';
 import 'package:test/scaffolding.dart';
@@ -18,7 +19,7 @@ Future<AnalyzerClient> analyzeTestResources(
   container = ProviderContainer(retry: (_, _) => null, overrides: [
     analyzerClientProvider.overrideWith((ref) => ref.watch(cliClientProvider)),
     cliDirectoryProvider.overrideWithValue(root),
-    stdoutReportProvider.overrideWithValue(reporter),
+    reporterProvider.overrideWithValue(reporter),
   ]);
   final client = await runZoned<Future<AnalyzerClient>>(
     () async {

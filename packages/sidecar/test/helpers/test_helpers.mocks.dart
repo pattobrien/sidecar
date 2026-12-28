@@ -102,8 +102,8 @@ class MockStdoutReporter extends _i1.Mock implements _i3.StdoutReporter {
   );
 
   @override
-  void print() => super.noSuchMethod(
-    Invocation.method(#print, []),
+  void print({bool? toDisk = true}) => super.noSuchMethod(
+    Invocation.method(#print, [], {#toDisk: toDisk}),
     returnValueForMissingStub: null,
   );
 
@@ -121,6 +121,12 @@ class MockReporter extends _i1.Mock implements _i5.Reporter {
   MockReporter() {
     _i1.throwOnMissingStub(this);
   }
+
+  @override
+  void init(Uri? uri) => super.noSuchMethod(
+    Invocation.method(#init, [uri]),
+    returnValueForMissingStub: null,
+  );
 
   @override
   void handleLintNotification(_i4.LintNotification? notification) =>
@@ -147,4 +153,10 @@ class MockReporter extends _i1.Mock implements _i5.Reporter {
     Invocation.method(#hasErrors, [], {#isStrictMode: isStrictMode}),
     returnValue: false,
   ) as bool);
+
+  @override
+  void print({bool? toDisk = true}) => super.noSuchMethod(
+    Invocation.method(#print, [], {#toDisk: toDisk}),
+    returnValueForMissingStub: null,
+  );
 }
