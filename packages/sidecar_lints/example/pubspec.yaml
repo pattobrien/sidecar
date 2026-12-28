@@ -4,14 +4,14 @@ version: 1.0.0
 publish_to: none
 
 environment:
-  sdk: ">=2.18.0 <3.0.0"
+  sdk: ^3.13.0
 
 dependencies:
-  analyzer: ^5.0.0
+  analyzer: ^14.8.0
   sidecar: ^0.1.1
 
 dev_dependencies:
-  lints: ^2.0.0
+  lints: ^6.1.0
   sidecar_lints: ^0.1.0-dev.2
 
 sidecar:
@@ -24,3 +24,5 @@ dependency_overrides:
     path: ../
   sidecar:
     path: ../../sidecar/
+  sidecar_test:
+    path: ../../sidecar_test/

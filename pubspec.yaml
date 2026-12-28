@@ -1,0 +1,13 @@
+name: sidecar_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+workspace:
+  - packages/sidecar
+  - packages/sidecar/test/packages/intl_lints
+  - packages/sidecar_annotations
+  - packages/sidecar_lints
+  - packages/sidecar_package_utilities
+  - packages/sidecar_test
